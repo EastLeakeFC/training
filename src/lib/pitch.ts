@@ -10,8 +10,26 @@ export type PitchItem =
   | { id: string; type: "cone"; x: number; y: number; color?: ConeColor }
   | { id: string; type: "goal"; x: number; y: number; w: number; h: number }
   | { id: string; type: "zone"; x: number; y: number; w: number; h: number }
-  | { id: string; type: "line"; x: number; y: number; x2: number; y2: number; tone?: LineTone; dashed?: boolean }
-  | { id: string; type: "arrow"; x: number; y: number; x2: number; y2: number; kind?: ArrowKind; tone?: LineTone };
+  | {
+      id: string;
+      type: "line";
+      x: number;
+      y: number;
+      x2: number;
+      y2: number;
+      tone?: LineTone;
+      dashed?: boolean;
+    }
+  | {
+      id: string;
+      type: "arrow";
+      x: number;
+      y: number;
+      x2: number;
+      y2: number;
+      kind?: ArrowKind;
+      tone?: LineTone;
+    };
 
 /** How the sheets draw movement: pass is solid, run is dashed, dribble is a dashed wave. */
 export const ARROW_KINDS = ["pass", "run", "dribble"] as const;
@@ -44,7 +62,13 @@ export function arrowDash(kind: ArrowKind | undefined) {
  * The drawn path for an arrow. A dribble is a sine wave along the segment that
  * settles to a straight tail so the arrowhead points along the move.
  */
-export function arrowPath(x: number, y: number, x2: number, y2: number, kind: ArrowKind | undefined) {
+export function arrowPath(
+  x: number,
+  y: number,
+  x2: number,
+  y2: number,
+  kind: ArrowKind | undefined,
+) {
   if (kind !== "dribble") return `M${x},${y} L${x2},${y2}`;
   const dx = x2 - x;
   const dy = y2 - y;
@@ -96,7 +120,14 @@ export type DrillLayout = {
 
 const layouts = raw as Record<string, DrillLayout>;
 
-const empty: DrillLayout = { shape: "rect", ratio: 1.45, items: [], trace: null, notes: [], pitch: false };
+const empty: DrillLayout = {
+  shape: "rect",
+  ratio: 1.45,
+  items: [],
+  trace: null,
+  notes: [],
+  pitch: false,
+};
 
 export function layoutFor(slug: string): DrillLayout {
   return layouts[slug] ?? empty;

@@ -79,16 +79,18 @@ def fit_arrow(xs, ys, raw):
     bins = np.zeros(int(length) + 1, bool)
     idx = np.clip((rt - lo).astype(int), 0, len(bins) - 1)
     bins[idx] = True
-    cover = float(bins.mean())
     body = (t > lo + k) & (t < hi - k)
     wobble = float(np.std(n[body])) if body.sum() > 10 else 0.0
-    if cover >= 0.86:
+    # A pass is one unbroken stroke (shaft plus head); runs and dribbles are dashed.
+    _, pieces = ndimage.label(raw)
+    if pieces <= 2:
         kind = "pass"
-    elif wobble > 2.6:
+    elif wobble > 2.6 and length > 40:
         kind = "dribble"
     else:
         kind = "run"
-    return tail, head, kind, length
+    head_ratio = (max(spread_lo, spread_hi) + 1) / (min(spread_lo, spread_hi) + 1)
+    return tail, head, kind, length, head_ratio, float(np.ptp(n[body])) if body.any() else 0.0
 
 
 def analyse(slug, layout):
@@ -101,6 +103,10 @@ def analyse(slug, layout):
         return None
     x0, y0, pw, ph = box
     h, w = green.shape
+    # Only the saturated PowerPoint pitches use the steel-blue arrow and white
+    # cone conventions. Pastel pitches draw boxes and markers in similar colours.
+    if float(np.median(rgb[..., 0][green])) > 90:
+        return None
     inside = np.zeros_like(green)
     inside[y0 : y0 + ph, x0 : x0 + pw] = True
 
@@ -162,7 +168,7 @@ def analyse(slug, layout):
         found = fit_arrow(xs, ys, raw)
         if not found:
             continue
-        tail, head, kind, _ = found
+        tail, head, kind = found[:3]
         arrows.append(
             {
                 "id": f"a{len(arrows)}",
@@ -175,6 +181,61 @@ def analyse(slug, layout):
                 "tone": "blue",
             }
         )
+
+    # Black arrows: thin dark strokes with a clear head.
+    dark_stroke = (mx < 60) & (sat < 50) & inside & ~green
+    black_boxes = []
+    grouped, count = ndimage.label(ndimage.binary_dilation(dark_stroke, iterations=2))
+    for index, sl in enumerate(ndimage.find_objects(grouped), 1):
+        comp = grouped == index
+        raw = comp & dark_stroke
+        ys, xs = np.where(raw)
+        if xs.size < 15:
+            continue
+        found = fit_arrow(xs, ys, raw)
+        if not found:
+            continue
+        tail, head, kind, length, head_ratio, body_ptp = found
+        if length < min(pw, ph) * 0.1 or head_ratio < 1.8 or body_ptp > max(6.0, length * 0.08):
+            continue
+        black_boxes.append((xs.min(), ys.min(), xs.max(), ys.max()))
+        arrows.append(
+            {
+                "id": f"a{len(arrows)}",
+                "type": "arrow",
+                "x": nx(tail[0]),
+                "y": ny(tail[1]),
+                "x2": nx(head[0]),
+                "y2": ny(head[1]),
+                "kind": kind,
+                "tone": "dark",
+            }
+        )
+
+    # The player pass boxed some black arrows as zones; drop those.
+    def zone_is_arrow(item):
+        if item["type"] != "zone":
+            return False
+        zx0 = x0 + item["x"] / 100 * pw
+        zy0 = y0 + item["y"] / 100 * ph
+        zx1 = zx0 + item["w"] / 100 * pw
+        zy1 = zy0 + item["h"] / 100 * ph
+        for bx0, by0, bx1, by1 in black_boxes:
+            ix = max(0, min(zx1, bx1) - max(zx0, bx0))
+            iy = max(0, min(zy1, by1) - max(zy0, by0))
+            inter = ix * iy
+            # Mutual overlap: the zone is the arrow's own bounding box.
+            if inter > 0.6 * (zx1 - zx0) * (zy1 - zy0) and inter > 0.5 * max(1.0, (bx1 - bx0) * (by1 - by0)):
+                return True
+        return False
+
+    for arrow in arrows:
+        if arrow["tone"] != "blue":
+            continue
+        ax0, ax1 = sorted((x0 + arrow["x"] / 100 * pw, x0 + arrow["x2"] / 100 * pw))
+        ay0, ay1 = sorted((y0 + arrow["y"] / 100 * ph, y0 + arrow["y2"] / 100 * ph))
+        black_boxes.append((ax0 - 3, ay0 - 3, ax1 + 3, ay1 + 3))
+    kept = [item for item in kept if not zone_is_arrow(item)]
 
     white = (sat < 40) & (mx > 215) & inside
     cluster, ccount = ndimage.label(ndimage.binary_dilation(white, iterations=4))
@@ -206,20 +267,38 @@ def analyse(slug, layout):
         base = comp[-max(1, bh // 3) :].sum(1).mean()
         if base < top * 1.8:
             continue
+        if not (3 < nx(cx) < 97 and 3 < ny(cy) < 97):
+            continue
         cones.append({"id": f"c{len(cones)}", "type": "cone", "x": nx(cx), "y": ny(cy), "color": "white"})
+
+    def on_edge(seg):
+        for key_a, key_b in (("x", "x2"), ("y", "y2")):
+            a, b = seg[key_a], seg[key_b]
+            if (a < 4 and b < 4) or (a > 96 and b > 96):
+                return True
+        return False
+
+    arrows = [seg for seg in arrows if not on_edge(seg)]
 
     def near_stroke(item):
         for seg in lines + arrows:
             ax, ay, bx, by = seg["x"], seg["y"], seg["x2"], seg["y2"]
             vx, vy = bx - ax, by - ay
             t = max(0.0, min(1.0, ((item["x"] - ax) * vx + (item["y"] - ay) * vy) / max(vx * vx + vy * vy, 1e-6)))
-            if np.hypot(item["x"] - ax - t * vx, item["y"] - ay - t * vy) < 2.5:
+            if np.hypot(item["x"] - ax - t * vx, item["y"] - ay - t * vy) < 4.0:
                 return True
         return False
 
+    suspects = [item for item in kept if item.get("_suspect")]
+
+    def in_chain(item):
+        # Several "players" packed along one stroke are the stroke, not a squad.
+        close = [o for o in suspects if o is not item and np.hypot(o["x"] - item["x"], o["y"] - item["y"]) < 6.5]
+        return len(close) >= 2
+
     final = []
     for item in kept:
-        if item.pop("_suspect", False) and near_stroke(item):
+        if item.pop("_suspect", False) and (near_stroke(item) or in_chain(item)):
             removed += 1
             continue
         final.append(item)
