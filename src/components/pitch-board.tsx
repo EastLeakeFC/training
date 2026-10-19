@@ -252,7 +252,7 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
           }}
           className={
             editing
-              ? "min-h-11 rounded-full bg-ink px-4 text-sm font-semibold text-surface"
+              ? "min-h-11 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink"
               : "min-h-11 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink"
           }
         >
@@ -312,7 +312,7 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
                 }}
                 className={
                   tool === entry.id
-                    ? "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-3 text-sm font-semibold text-surface"
+                    ? "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-3 text-sm font-semibold text-accent-ink"
                     : "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line px-3 text-sm font-medium text-ink"
                 }
               >
@@ -471,7 +471,7 @@ function PitchMark({
         )}
         <circle cx={item.x} cy={item.y} r="3.05" fill={bibFill(item.color)} stroke={ring} strokeWidth={selected ? 0.7 : 0.4} />
         {item.label ? (
-          <text x={item.x} y={item.y + 0.9} textAnchor="middle" fontSize="2.2" fontWeight="700" fill="var(--color-ink)">
+          <text x={item.x} y={item.y + 0.9} textAnchor="middle" fontSize="2.2" fontWeight="700" fill="var(--color-bib-black)">
             {item.label}
           </text>
         ) : null}
@@ -482,8 +482,8 @@ function PitchMark({
     return (
       <g {...handlers}>
         <circle cx={item.x} cy={item.y} r="3" fill="transparent" />
-        <circle cx={item.x} cy={item.y} r="1.65" fill="var(--color-bib-white)" stroke="var(--color-ink)" strokeWidth="0.28" />
-        <circle cx={item.x} cy={item.y} r="0.45" fill="var(--color-ink)" />
+        <circle cx={item.x} cy={item.y} r="1.65" fill="var(--color-bib-white)" stroke="var(--color-bib-black)" strokeWidth="0.28" />
+        <circle cx={item.x} cy={item.y} r="0.45" fill="var(--color-bib-black)" />
       </g>
     );
   }
