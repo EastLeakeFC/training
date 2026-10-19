@@ -10,7 +10,7 @@ export type PitchItem =
   | { id: string; type: "cone"; x: number; y: number; color?: ConeColor }
   | { id: string; type: "goal"; x: number; y: number; w: number; h: number }
   | { id: string; type: "zone"; x: number; y: number; w: number; h: number }
-  | { id: string; type: "line"; x: number; y: number; x2: number; y2: number; tone?: LineTone }
+  | { id: string; type: "line"; x: number; y: number; x2: number; y2: number; tone?: LineTone; dashed?: boolean }
   | { id: string; type: "arrow"; x: number; y: number; x2: number; y2: number; kind?: ArrowKind; tone?: LineTone };
 
 /** How the sheets draw movement: pass is solid, run is dashed, dribble is a dashed wave. */

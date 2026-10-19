@@ -124,8 +124,7 @@ def analyse(slug, layout):
             patch_sat = sat[ya:yb, xa:xb]
             bright_blue = ((hue[ya:yb, xa:xb] > 195) & (hue[ya:yb, xa:xb] < 240) & (patch_sat >= 150)).sum()
             if bright_blue < 6 and amask[ya:yb, xa:xb].sum() >= 3:
-                removed += 1
-                continue
+                item = dict(item, _suspect=True)
         kept.append(item)
 
     lines = []
@@ -141,11 +140,13 @@ def analyse(slug, layout):
             along = np.where(band.any(axis=0 if axis_index == 1 else 1))[0]
             mid = (lo + hi) / 2
             a0, a1 = int(along.min()), int(along.max())
+            run = band.any(axis=0 if axis_index == 1 else 1)[a0 : a1 + 1]
+            dashed = bool(run.mean() < 0.85)
             if axis_index == 1:
-                lines.append({"type": "line", "x": nx(a0), "y": ny(mid), "x2": nx(a1), "y2": ny(mid), "tone": "blue"})
+                lines.append({"type": "line", "x": nx(a0), "y": ny(mid), "x2": nx(a1), "y2": ny(mid), "tone": "blue", "dashed": dashed})
                 amask[max(0, lo - 2) : hi + 3, :] = False
             else:
-                lines.append({"type": "line", "x": nx(mid), "y": ny(a0), "x2": nx(mid), "y2": ny(a1), "tone": "blue"})
+                lines.append({"type": "line", "x": nx(mid), "y": ny(a0), "x2": nx(mid), "y2": ny(a1), "tone": "blue", "dashed": dashed})
                 amask[:, max(0, lo - 2) : hi + 3] = False
     for index, line in enumerate(lines):
         line["id"] = f"l{index}"
@@ -207,7 +208,22 @@ def analyse(slug, layout):
             continue
         cones.append({"id": f"c{len(cones)}", "type": "cone", "x": nx(cx), "y": ny(cy), "color": "white"})
 
-    return kept, lines + arrows, cones, removed
+    def near_stroke(item):
+        for seg in lines + arrows:
+            ax, ay, bx, by = seg["x"], seg["y"], seg["x2"], seg["y2"]
+            vx, vy = bx - ax, by - ay
+            t = max(0.0, min(1.0, ((item["x"] - ax) * vx + (item["y"] - ay) * vy) / max(vx * vx + vy * vy, 1e-6)))
+            if np.hypot(item["x"] - ax - t * vx, item["y"] - ay - t * vy) < 2.5:
+                return True
+        return False
+
+    final = []
+    for item in kept:
+        if item.pop("_suspect", False) and near_stroke(item):
+            removed += 1
+            continue
+        final.append(item)
+    return final, lines + arrows, cones, removed
 
 
 def main():

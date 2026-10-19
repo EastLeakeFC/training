@@ -552,7 +552,7 @@ function PitchMark({
         strokeWidth={isArrow ? "0.6" : "0.45"}
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeDasharray={isArrow ? arrowDash(kind) : "1.4 0.9"}
+        strokeDasharray={isArrow ? arrowDash(kind) : item.type === "line" && item.dashed === false ? undefined : "1.4 0.9"}
         markerEnd={isArrow ? `url(#${markerId})` : undefined}
       />
       {isArrow ? (
