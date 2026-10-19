@@ -12,7 +12,11 @@ import {
 } from "lucide-react";
 import {
   BIB_COLORS,
+  arrowDash,
+  arrowPath,
   bibFill,
+  coneFill,
+  lineStroke,
   clearPitchOverride,
   readPitchOverride,
   writePitchOverride,
@@ -492,8 +496,8 @@ function PitchMark({
       <polygon
         {...handlers}
         points={`${item.x},${item.y - 2.5} ${item.x - 1.8},${item.y + 1.7} ${item.x + 1.8},${item.y + 1.7}`}
-        fill="var(--color-bib-orange)"
-        stroke={ring}
+        fill={coneFill(item.color)}
+        stroke={selected ? ring : "var(--color-pitch-deep)"}
         strokeWidth="0.3"
       />
     );
@@ -532,31 +536,38 @@ function PitchMark({
       />
     );
   }
-  const stroke = selected ? "var(--color-accent)" : item.type === "arrow" ? "var(--color-accent)" : "var(--color-pitch-line)";
+  const stroke = selected
+    ? "var(--color-accent)"
+    : lineStroke(item.tone, item.type === "arrow" ? "blue" : "light");
+  const isArrow = item.type === "arrow";
+  const kind = isArrow ? item.kind : undefined;
+  const d = isArrow ? arrowPath(item.x, item.y, item.x2, item.y2, kind) : `M${item.x},${item.y} L${item.x2},${item.y2}`;
   return (
     <g {...handlers}>
-      <line
-        x1={item.x}
-        y1={item.y}
-        x2={item.x2}
-        y2={item.y2}
-        stroke="transparent"
-        strokeWidth="3"
-      />
-      <line
-        x1={item.x}
-        y1={item.y}
-        x2={item.x2}
-        y2={item.y2}
+      <line x1={item.x} y1={item.y} x2={item.x2} y2={item.y2} stroke="transparent" strokeWidth="3" />
+      <path
+        d={d}
+        fill="none"
         stroke={stroke}
-        strokeWidth="0.7"
-        strokeDasharray={item.type === "line" ? "1.4 0.9" : undefined}
-        markerEnd={item.type === "arrow" ? `url(#${markerId})` : undefined}
+        strokeWidth={isArrow ? "0.6" : "0.45"}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray={isArrow ? arrowDash(kind) : "1.4 0.9"}
+        markerEnd={isArrow ? `url(#${markerId})` : undefined}
       />
-      {item.type === "arrow" ? (
+      {isArrow ? (
         <defs>
-          <marker id={markerId} markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
-            <path d="M0,0 L5,2.5 L0,5 Z" fill={stroke} />
+          <marker
+            id={markerId}
+            viewBox="0 0 6 6"
+            markerWidth="4.2"
+            markerHeight="4.2"
+            refX="5"
+            refY="3"
+            orient="auto"
+            markerUnits="strokeWidth"
+          >
+            <path d="M0,0.4 L6,3 L0,5.6 Z" fill={stroke} />
           </marker>
         </defs>
       ) : null}
