@@ -170,7 +170,10 @@ export default defineConfig(({ command, isPreview }) => ({
     ...(command === "build" || isPreview
       ? [
           nitro({
-            preset: "vercel",
+            // Cloudflare Workers by default (Workers Builds runs `wrangler`
+            // against .output). NITRO_PRESET overrides; a Vercel build (VERCEL=1)
+            // keeps the Vercel output.
+            preset: process.env.NITRO_PRESET ?? (process.env.VERCEL ? "vercel" : "cloudflare_module"),
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.

@@ -1,0 +1,19 @@
+{
+  // Cloudflare Workers config for the training board.
+  // `npm run build` (Nitro preset cloudflare_module) writes the Worker to
+  // .output/server and static files to .output/public, merges this file into
+  // .output/server/wrangler.json, and points Wrangler there through
+  // .wrangler/deploy/config.json. So `wrangler deploy` / `wrangler preview`
+  // run from the repo root after the build pick up the built output.
+  "name": "training",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true },
+  // Required by `wrangler preview` (Workers Builds non-production branches).
+  "previews": {}
+}
