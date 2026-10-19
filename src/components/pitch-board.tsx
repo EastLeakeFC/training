@@ -37,6 +37,8 @@ const TOOLS: { id: Tool; label: string }[] = [
   { id: "arrow", label: "Arrow" },
 ];
 
+const DARK_BIBS = new Set<string>(["green", "blue", "purple", "red"]);
+
 function newId() {
   return `m${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -187,9 +189,9 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
         if (item.type === "player" || item.type === "ball" || item.type === "cone") {
           return { ...item, x: clamp(active.item.x + dx), y: clamp(active.item.y + dy) };
         }
-        if (item.type === "goal" || item.type === "zone") {
+        if (item.type === "goal" || item.type === "zone" || item.type === "ring") {
           const origin = active.item;
-          if (origin.type !== "goal" && origin.type !== "zone") return item;
+          if (origin.type !== "goal" && origin.type !== "zone" && origin.type !== "ring") return item;
           return { ...item, x: clamp(origin.x + dx), y: clamp(origin.y + dy) };
         }
         const origin = active.item;
@@ -200,6 +202,9 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
           y: clamp(origin.y + dy),
           x2: clamp(origin.x2 + dx),
           y2: clamp(origin.y2 + dy),
+          ...(origin.type === "arrow" && origin.cx !== undefined && origin.cy !== undefined
+            ? { cx: clamp(origin.cx + dx), cy: clamp(origin.cy + dy) }
+            : {}),
         };
       });
       latest.current = next;
@@ -475,7 +480,7 @@ function PitchMark({
         )}
         <circle cx={item.x} cy={item.y} r="3.05" fill={bibFill(item.color)} stroke={ring} strokeWidth={selected ? 0.7 : 0.4} />
         {item.label ? (
-          <text x={item.x} y={item.y + 0.9} textAnchor="middle" fontSize="2.2" fontWeight="700" fill="var(--color-ink)">
+          <text x={item.x} y={item.y + 0.9} textAnchor="middle" fontSize="2.2" fontWeight="700" fill={DARK_BIBS.has(item.color) ? "var(--color-bib-white)" : "var(--color-bib-black)"}>
             {item.label}
           </text>
         ) : null}
@@ -520,6 +525,21 @@ function PitchMark({
       </g>
     );
   }
+  if (item.type === "ring") {
+    return (
+      <ellipse
+        {...handlers}
+        cx={item.x + item.w / 2}
+        cy={item.y + item.h / 2}
+        rx={item.w / 2}
+        ry={item.h / 2}
+        fill="none"
+        stroke={selected ? "var(--color-accent)" : "var(--color-pitch-line)"}
+        strokeWidth="0.45"
+        strokeDasharray={item.dashed ? "1.4 0.9" : undefined}
+      />
+    );
+  }
   if (item.type === "zone") {
     return (
       <rect
@@ -541,7 +561,7 @@ function PitchMark({
     : lineStroke(item.tone, item.type === "arrow" ? "blue" : "light");
   const isArrow = item.type === "arrow";
   const kind = isArrow ? item.kind : undefined;
-  const d = isArrow ? arrowPath(item.x, item.y, item.x2, item.y2, kind) : `M${item.x},${item.y} L${item.x2},${item.y2}`;
+  const d = isArrow ? arrowPath(item.x, item.y, item.x2, item.y2, kind, item.cx, item.cy) : `M${item.x},${item.y} L${item.x2},${item.y2}`;
   return (
     <g {...handlers}>
       <line x1={item.x} y1={item.y} x2={item.x2} y2={item.y2} stroke="transparent" strokeWidth="3" />

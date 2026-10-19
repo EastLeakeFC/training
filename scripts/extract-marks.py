@@ -21,6 +21,9 @@ from scipy import ndimage
 REPO = Path(__file__).resolve().parent.parent
 DRILLS = REPO / "public" / "drills"
 LAYOUTS = REPO / "src" / "data" / "layouts.json"
+# Hand-checked marks for sheets the detector cannot read reliably. Each entry keeps
+# the listed detected types (e.g. goals) and replaces everything else.
+OVERRIDES = REPO / "scripts" / "pitch-overrides.json"
 
 
 def hsv(rgb):
@@ -54,7 +57,8 @@ def arrow_mask(rgb):
     return (hue >= 195) & (hue <= 235) & (sat >= 55) & (sat < 145) & (b >= 140) & (b <= 225)
 
 
-def fit_arrow(xs, ys, raw):
+def fit_arrow(xs, ys, raw, min_length=22):
+    """Fit one stroke: tail, head, kind, and a quadratic bend when it curves."""
     pts = np.stack([xs, ys], 1).astype(np.float32)
     centre = pts.mean(0)
     _, _, vt = np.linalg.svd(pts - centre, full_matrices=False)
@@ -63,34 +67,58 @@ def fit_arrow(xs, ys, raw):
     n = (pts - centre) @ normal
     lo, hi = float(t.min()), float(t.max())
     length = hi - lo
-    if length < 22:
+    if length < min_length:
         return None
-    # Arrowhead end is the wider one.
     k = max(4.0, length * 0.12)
-    spread_lo = float(np.ptp(n[t < lo + k])) if (t < lo + k).any() else 0
-    spread_hi = float(np.ptp(n[t > hi - k])) if (t > hi - k).any() else 0
-    if spread_hi >= spread_lo:
-        tail, head = centre + axis * lo, centre + axis * hi
-    else:
-        tail, head = centre + axis * hi, centre + axis * lo
-    # Solid vs dashed: how much of the length the raw stroke covers.
-    rp = np.stack(np.where(raw)[::-1], 1).astype(np.float32)
-    rt = (rp - centre) @ axis
-    bins = np.zeros(int(length) + 1, bool)
-    idx = np.clip((rt - lo).astype(int), 0, len(bins) - 1)
-    bins[idx] = True
     body = (t > lo + k) & (t < hi - k)
-    wobble = float(np.std(n[body])) if body.sum() > 10 else 0.0
-    # A pass is one unbroken stroke (shaft plus head); runs and dribbles are dashed.
+    # The bend of the shaft, fitted on the body so the arrowhead does not skew it.
+    if body.sum() > 12:
+        coef = np.polyfit(t[body], n[body], 2)
+    else:
+        coef = np.array([0.0, 0.0, float(n.mean())])
+    q = np.poly1d(coef)
+    resid = n[body] - q(t[body]) if body.any() else np.zeros(1)
+    # Arrowhead end is the wider one, measured against the bend.
+    end_lo = t < lo + k
+    end_hi = t > hi - k
+    spread_lo = float(np.ptp(n[end_lo] - q(t[end_lo]))) if end_lo.any() else 0
+    spread_hi = float(np.ptp(n[end_hi] - q(t[end_hi]))) if end_hi.any() else 0
+    p_lo = centre + axis * lo + normal * q(lo)
+    p_hi = centre + axis * hi + normal * q(hi)
+    tm = (lo + hi) / 2
+    p_mid = centre + axis * tm + normal * q(tm)
+    sag = float(q(tm) - (q(lo) + q(hi)) / 2)
+    if spread_hi >= spread_lo:
+        tail, head = p_lo, p_hi
+    else:
+        tail, head = p_hi, p_lo
+    control = None
+    if abs(sag) > max(3.0, length * 0.06):
+        control = 2 * p_mid - (tail + head) / 2
+    # Waviness that the bend does not explain, with the sign flipping along the stroke.
+    order = np.argsort(t[body]) if body.any() else np.array([], int)
+    wave = resid[order] if order.size else resid
+    flips = int(np.sum(np.diff(np.sign(np.convolve(wave, np.ones(5) / 5, mode="same"))) != 0)) if wave.size > 10 else 0
+    wobble = float(np.std(resid))
     _, pieces = ndimage.label(raw)
-    if pieces <= 2:
-        kind = "pass"
-    elif wobble > 2.6 and length > 40:
+    wavy = wobble > 1.7 and flips >= 4 and length > 35
+    if wavy:
         kind = "dribble"
+    elif pieces <= 2:
+        kind = "pass"
     else:
         kind = "run"
     head_ratio = (max(spread_lo, spread_hi) + 1) / (min(spread_lo, spread_hi) + 1)
-    return tail, head, kind, length, head_ratio, float(np.ptp(n[body])) if body.any() else 0.0
+    body_ptp = float(np.ptp(resid)) if resid.size else 0.0
+    return {
+        "tail": tail,
+        "head": head,
+        "kind": kind,
+        "length": length,
+        "head_ratio": head_ratio,
+        "body_ptp": body_ptp,
+        "control": control,
+    }
 
 
 def analyse(slug, layout):
@@ -158,6 +186,25 @@ def analyse(slug, layout):
         line["id"] = f"l{index}"
 
     arrows = []
+
+    def add_arrow(found, tone):
+        tail, head = found["tail"], found["head"]
+        item = {
+            "id": f"a{len(arrows)}",
+            "type": "arrow",
+            "x": nx(tail[0]),
+            "y": ny(tail[1]),
+            "x2": nx(head[0]),
+            "y2": ny(head[1]),
+            "kind": found["kind"],
+            "tone": tone,
+        }
+        if found["control"] is not None:
+            item["cx"] = nx(found["control"][0])
+            item["cy"] = ny(found["control"][1])
+        arrows.append(item)
+        return item
+
     grouped, count = ndimage.label(ndimage.binary_dilation(amask, iterations=4))
     for index in range(1, count + 1):
         comp = grouped == index
@@ -168,19 +215,7 @@ def analyse(slug, layout):
         found = fit_arrow(xs, ys, raw)
         if not found:
             continue
-        tail, head, kind = found[:3]
-        arrows.append(
-            {
-                "id": f"a{len(arrows)}",
-                "type": "arrow",
-                "x": nx(tail[0]),
-                "y": ny(tail[1]),
-                "x2": nx(head[0]),
-                "y2": ny(head[1]),
-                "kind": kind,
-                "tone": "blue",
-            }
-        )
+        add_arrow(found, "blue")
 
     # Black arrows: thin dark strokes with a clear head.
     dark_stroke = (mx < 60) & (sat < 50) & inside & ~green
@@ -195,22 +230,94 @@ def analyse(slug, layout):
         found = fit_arrow(xs, ys, raw)
         if not found:
             continue
-        tail, head, kind, length, head_ratio, body_ptp = found
-        if length < min(pw, ph) * 0.1 or head_ratio < 1.8 or body_ptp > max(6.0, length * 0.08):
+        bend_ok = found["control"] is not None or found["body_ptp"] <= max(6.0, found["length"] * 0.08)
+        if found["length"] < min(pw, ph) * 0.1 or found["head_ratio"] < 1.8 or not bend_ok:
             continue
         black_boxes.append((xs.min(), ys.min(), xs.max(), ys.max()))
-        arrows.append(
-            {
-                "id": f"a{len(arrows)}",
-                "type": "arrow",
-                "x": nx(tail[0]),
-                "y": ny(tail[1]),
-                "x2": nx(head[0]),
-                "y2": ny(head[1]),
-                "kind": kind,
-                "tone": "dark",
-            }
-        )
+        add_arrow(found, "dark")
+
+    # Coloured arrows and cones. A bib is a filled disc; an arrow is a thin stroke
+    # with a head; a cone is a small triangle. Tell them apart by shape, not colour.
+    bib_r = max(3, int(round(pw * 0.0055)))
+    yy, xx = np.mgrid[-bib_r : bib_r + 1, -bib_r : bib_r + 1]
+    disc = (xx * xx + yy * yy) <= bib_r * bib_r
+    vivid = (sat > 90) & (mx > 110) & inside & ~green
+    families = {
+        "red": (hue >= 340) | (hue < 16),
+        "orange": (hue >= 16) & (hue < 42),
+        "yellow": (hue >= 42) & (hue < 70),
+        "blue": (hue >= 195) & (hue < 250) & (sat >= 150),
+        "purple": (hue >= 255) & (hue < 340),
+    }
+    solid_any = np.zeros_like(vivid)
+    colour_cones = []
+    for name, fam in families.items():
+        mask = vivid & fam
+        if mask.sum() < 20:
+            continue
+        solid = ndimage.binary_opening(mask, structure=disc)
+        lab, cnt = ndimage.label(solid)
+        if cnt:
+            sizes = ndimage.sum(solid, lab, range(1, cnt + 1))
+            keep_ids = np.where(sizes >= disc.sum() * 1.6)[0] + 1
+            solid = np.isin(lab, keep_ids)
+        solid_any |= solid
+        thin = mask & ~ndimage.binary_dilation(solid, iterations=2)
+        # Small triangles (cones) first, so they are not read as strokes.
+        tl, tc = ndimage.label(mask & ~solid)
+        for index, sl in enumerate(ndimage.find_objects(tl), 1):
+            comp = tl[sl] == index
+            bh, bw = comp.shape
+            area = int(comp.sum())
+            if not (bh >= max(4, ph * 0.012) and bh <= ph * 0.05 and bw <= bh * 1.8 and area >= 10):
+                continue
+            density = area / float(bh * bw)
+            top = comp[: max(1, bh // 3)].sum(1).mean()
+            base = comp[-max(1, bh // 3) :].sum(1).mean()
+            if base >= top * 1.8 and 0.3 < density < 0.75:
+                cy, cx = ndimage.center_of_mass(tl == index)
+                colour_cones.append((name, cx, cy))
+                thin[sl][comp] = False
+        gl, gc = ndimage.label(ndimage.binary_dilation(thin, iterations=3))
+        for index in range(1, gc + 1):
+            raw = (gl == index) & thin
+            ys, xs = np.where(raw)
+            if xs.size < 15:
+                continue
+            found = fit_arrow(xs, ys, raw, min_length=max(22, min(pw, ph) * 0.06))
+            if not found:
+                continue
+            bend_ok = found["control"] is not None or found["body_ptp"] <= max(7.0, found["length"] * 0.1)
+            if found["head_ratio"] < 1.5 or not bend_ok:
+                continue
+            black_boxes.append((xs.min(), ys.min(), xs.max(), ys.max()))
+            add_arrow(found, "royal" if name == "blue" else name)
+
+    # Players are only real where a filled disc sits under them.
+    probe = int(round(pw * 0.012))
+    bib_checked = []
+    for item in kept:
+        if item["type"] == "player" and item.get("color") in families:
+            px = int(x0 + item["x"] / 100 * pw)
+            py = int(y0 + item["y"] / 100 * ph)
+            ya, yb, xa, xb = max(0, py - probe), min(h, py + probe + 1), max(0, px - probe), min(w, px + probe + 1)
+            if not solid_any[ya:yb, xa:xb].any():
+                removed += 1
+                continue
+        bib_checked.append(item)
+    kept = bib_checked
+
+    # Keepers: a dark green disc with white "GK" lettering.
+    for item in kept:
+        if item["type"] == "player" and item.get("color") in ("green", "black") and not item.get("label"):
+            px = int(x0 + item["x"] / 100 * pw)
+            py = int(y0 + item["y"] / 100 * ph)
+            r = max(3, int(round(pw * 0.01)))
+            patch = rgb[max(0, py - r) : py + r + 1, max(0, px - r) : px + r + 1].astype(int)
+            whiteish = ((patch.min(axis=-1) > 200)).sum()
+            darkgreen = ((patch[..., 1] > 60) & (patch[..., 1] < 150) & (patch[..., 0] < 60)).sum()
+            if whiteish >= 4 and darkgreen >= 10:
+                item["label"] = "GK"
 
     # The player pass boxed some black arrows as zones; drop those.
     def zone_is_arrow(item):
@@ -270,6 +377,9 @@ def analyse(slug, layout):
         if not (3 < nx(cx) < 97 and 3 < ny(cy) < 97):
             continue
         cones.append({"id": f"c{len(cones)}", "type": "cone", "x": nx(cx), "y": ny(cy), "color": "white"})
+    for name, cx, cy in colour_cones:
+        if name in ("orange", "yellow", "red", "blue") and 3 < nx(cx) < 97 and 3 < ny(cy) < 97:
+            cones.append({"id": f"c{len(cones)}", "type": "cone", "x": nx(cx), "y": ny(cy), "color": name})
 
     def on_edge(seg):
         for key_a, key_b in (("x", "x2"), ("y", "y2")):
@@ -320,6 +430,14 @@ def main():
         kept, arrows, cones, removed = found
         layout["items"] = kept + cones + arrows
         report[slug] = {"arrows": len(arrows), "cones": len(cones), "dropped_blue": removed}
+    overrides = json.loads(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
+    for slug, fix in overrides.items():
+        if slug not in layouts or (only and slug not in only):
+            continue
+        keep = [i for i in layouts[slug]["items"] if i["type"] in fix.get("keep", [])]
+        added = [dict(item, id=f"h{index}") for index, item in enumerate(fix["items"])]
+        layouts[slug]["items"] = keep + added
+        report[slug] = {"hand": len(added)}
     LAYOUTS.write_text(json.dumps(layouts, separators=(",", ":"), ensure_ascii=False))
     print(json.dumps(report, indent=0))
 

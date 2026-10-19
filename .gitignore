@@ -17,3 +17,4 @@ eng.traineddata
 
 # Sandbox agent notes, not part of the board.
 AGENTS.md
+scripts/__pycache__/

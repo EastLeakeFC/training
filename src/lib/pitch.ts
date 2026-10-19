@@ -10,6 +10,8 @@ export type PitchItem =
   | { id: string; type: "cone"; x: number; y: number; color?: ConeColor }
   | { id: string; type: "goal"; x: number; y: number; w: number; h: number }
   | { id: string; type: "zone"; x: number; y: number; w: number; h: number }
+  /** A circular or oval playing area, drawn by its bounding box. */
+  | { id: string; type: "ring"; x: number; y: number; w: number; h: number; dashed?: boolean }
   | {
       id: string;
       type: "line";
@@ -29,14 +31,20 @@ export type PitchItem =
       y2: number;
       kind?: ArrowKind;
       tone?: LineTone;
+      /** Quadratic control point, when the arrow bends. */
+      cx?: number;
+      cy?: number;
     };
 
 /** How the sheets draw movement: pass is solid, run is dashed, dribble is a dashed wave. */
 export const ARROW_KINDS = ["pass", "run", "dribble"] as const;
 export type ArrowKind = (typeof ARROW_KINDS)[number];
 
-/** Stroke colour of a line or arrow on the sheet: steel blue, black, or white. */
-export type LineTone = "blue" | "dark" | "light";
+/**
+ * Stroke colour of a line or arrow on the sheet: steel blue (the usual pass and
+ * run colour), black, white, or a bib colour ("royal" is the bib blue).
+ */
+export type LineTone = "blue" | "dark" | "light" | "red" | "orange" | "yellow" | "purple" | "royal";
 
 export const CONE_COLORS = ["white", "orange", "yellow", "red", "blue"] as const;
 export type ConeColor = (typeof CONE_COLORS)[number];
@@ -45,6 +53,11 @@ const LINE_STROKE: Record<LineTone, string> = {
   blue: "var(--color-pitch-arrow)",
   dark: "var(--color-pitch-ink)",
   light: "var(--color-pitch-line)",
+  red: "var(--color-bib-red)",
+  orange: "var(--color-bib-orange)",
+  yellow: "var(--color-bib-yellow)",
+  purple: "var(--color-bib-purple)",
+  royal: "var(--color-bib-blue)",
 };
 
 export function lineStroke(tone: LineTone | undefined, fallback: LineTone) {
@@ -58,9 +71,22 @@ export function arrowDash(kind: ArrowKind | undefined) {
   return undefined;
 }
 
+type Point = { x: number; y: number };
+
+/** Point on the arrow: a straight segment, or a quadratic curve through the control point. */
+function along(start: Point, end: Point, control: Point | null, t: number): Point {
+  if (!control) return { x: start.x + (end.x - start.x) * t, y: start.y + (end.y - start.y) * t };
+  const u = 1 - t;
+  return {
+    x: u * u * start.x + 2 * u * t * control.x + t * t * end.x,
+    y: u * u * start.y + 2 * u * t * control.y + t * t * end.y,
+  };
+}
+
 /**
- * The drawn path for an arrow. A dribble is a sine wave along the segment that
- * settles to a straight tail so the arrowhead points along the move.
+ * The drawn path for an arrow. A bent arrow is a quadratic curve. A dribble is a
+ * sine wave along the move that settles before the head, so the arrowhead points
+ * along the move.
  */
 export function arrowPath(
   x: number,
@@ -68,23 +94,37 @@ export function arrowPath(
   x2: number,
   y2: number,
   kind: ArrowKind | undefined,
+  cx?: number,
+  cy?: number,
 ) {
-  if (kind !== "dribble") return `M${x},${y} L${x2},${y2}`;
-  const dx = x2 - x;
-  const dy = y2 - y;
-  const length = Math.hypot(dx, dy);
-  if (length < 2) return `M${x},${y} L${x2},${y2}`;
-  const ux = dx / length;
-  const uy = dy / length;
-  const amp = Math.min(1.4, length * 0.08);
+  const control = cx === undefined || cy === undefined ? null : { x: cx, y: cy };
+  if (kind !== "dribble") {
+    return control ? `M${x},${y} Q${cx},${cy} ${x2},${y2}` : `M${x},${y} L${x2},${y2}`;
+  }
+  const start = { x, y };
+  const end = { x: x2, y: y2 };
+  // Sample the centre line, then offset it sideways by a sine wave.
+  const samples = 120;
+  const centre: Point[] = [];
+  for (let i = 0; i <= samples; i += 1) centre.push(along(start, end, control, i / samples));
+  const lengths = [0];
+  for (let i = 1; i < centre.length; i += 1) {
+    lengths.push(lengths[i - 1] + Math.hypot(centre[i].x - centre[i - 1].x, centre[i].y - centre[i - 1].y));
+  }
+  const total = lengths[lengths.length - 1];
+  if (total < 2) return `M${x},${y} L${x2},${y2}`;
+  const amp = Math.min(1.4, total * 0.08);
   const wave = 4.5;
-  const body = Math.max(0, length - 2.5);
-  const steps = Math.max(8, Math.round(body * 1.5));
+  const body = Math.max(0, total - 2.5);
   const parts = [`M${x},${y}`];
-  for (let i = 1; i <= steps; i += 1) {
-    const t = (i / steps) * body;
-    const off = Math.sin((t / wave) * Math.PI * 2) * amp * Math.min(1, (body - t) / 2 + 0.2);
-    parts.push(`L${(x + ux * t - uy * off).toFixed(2)},${(y + uy * t + ux * off).toFixed(2)}`);
+  for (let i = 1; i < centre.length; i += 1) {
+    const s = lengths[i];
+    if (s > body) break;
+    const dx = centre[i].x - centre[i - 1].x;
+    const dy = centre[i].y - centre[i - 1].y;
+    const norm = Math.hypot(dx, dy) || 1;
+    const off = Math.sin((s / wave) * Math.PI * 2) * amp * Math.min(1, (body - s) / 2 + 0.2);
+    parts.push(`L${(centre[i].x - (dy / norm) * off).toFixed(2)},${(centre[i].y + (dx / norm) * off).toFixed(2)}`);
   }
   parts.push(`L${x2},${y2}`);
   return parts.join(" ");
