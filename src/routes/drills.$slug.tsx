@@ -80,8 +80,17 @@ function DrillPage() {
 
             <div className={showPitch ? "mt-6 grid items-start gap-4 lg:grid-cols-2" : "mt-6"}>
               {showPitch ? (
-                <div className="min-w-0 lg:sticky lg:top-4">
-                  <PitchBoard slug={slug} layout={layout} />
+                <div className="min-w-0">
+                  <div className="lg:sticky lg:top-4">
+                    <PitchBoard slug={slug} layout={layout} />
+                  </div>
+                  <OriginalDiagram
+                    name={displayName(drill.short)}
+                    images={drill.images}
+                    title="Original diagram"
+                    open={layout.notes.length === 0}
+                    className="mt-3"
+                  />
                 </div>
               ) : (
                 <p className="mb-4 text-sm text-pretty text-muted">
@@ -95,22 +104,47 @@ function DrillPage() {
               </div>
             </div>
 
-            {drill.images.length > 0 ? (
-              <details
-                className="mt-4 rounded-card border border-line bg-surface px-4 py-3"
-                open={!showPitch || layout.notes.length === 0}
-              >
-                <summary className="min-h-11 cursor-pointer text-sm font-semibold">Original sheet</summary>
-                <div className="mt-3 space-y-3">
-                  {drill.images.map((src) => (
-                    <img key={src} src={src} alt={`${displayName(drill.short)} original sheet`} className="w-full" />
-                  ))}
-                </div>
-              </details>
+            {!showPitch ? (
+              <OriginalDiagram
+                name={displayName(drill.short)}
+                images={drill.images}
+                title="Original sheet"
+                open
+                className="mt-4"
+              />
             ) : null}
           </>
         )}
       </main>
     </div>
+  );
+}
+
+function OriginalDiagram({
+  name,
+  images,
+  title,
+  open,
+  className,
+}: {
+  name: string;
+  images: string[];
+  title: string;
+  open: boolean;
+  className: string;
+}) {
+  if (images.length === 0) return null;
+  return (
+    <details
+      className={`min-w-0 rounded-card border border-line bg-surface px-4 py-3 ${className}`}
+      {...(open ? { open: true } : {})}
+    >
+      <summary className="min-h-11 cursor-pointer text-sm font-semibold">{title}</summary>
+      <div className="mt-3 space-y-3">
+        {images.map((src) => (
+          <img key={src} src={src} alt={`${name} original diagram`} className="w-full" />
+        ))}
+      </div>
+    </details>
   );
 }

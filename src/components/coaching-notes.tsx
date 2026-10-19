@@ -7,7 +7,7 @@ export function CoachingNotes({ notes, pitch, sheet }: { notes: NoteSection[]; p
         <h2 className="font-display text-sm font-bold tracking-widest text-muted uppercase">How to run it</h2>
         <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">
           {sheet
-            ? "This sheet didn’t give us a coaching card we could read. Open the original below for the wording."
+            ? "This sheet didn’t give us a coaching card we could read. The original sheet on this page has the wording."
             : "This sheet didn’t give us a coaching card we could read."}
           {pitch ? " The pitch can still be edited, and those changes stay on this device." : ""}
         </p>
