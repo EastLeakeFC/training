@@ -17,6 +17,7 @@ eng.traineddata
 
 # Sandbox agent notes, not part of the board.
 AGENTS.md
+scripts/__pycache__/
 
 # Cloudflare build output (Nitro cloudflare_module) and Wrangler state.
 .output
