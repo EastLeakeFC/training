@@ -28,6 +28,7 @@ function DrillPage() {
   const drill = findDrill(slug);
   const selected = selectedIds(search);
   const layout = drill ? layoutFor(slug) : null;
+  const showPitch = Boolean(layout?.pitch && layout.items.length > 0);
 
   return (
     <div className="min-h-screen">
@@ -77,17 +78,28 @@ function DrillPage() {
               <p className="mt-4 text-sm text-muted">This drill has no coaching elements tagged yet.</p>
             )}
 
-            <div className="mt-6 grid items-start gap-4 lg:grid-cols-2">
-              <div className="min-w-0 lg:sticky lg:top-4">
-                <PitchBoard slug={slug} layout={layout} />
-              </div>
+            <div className={showPitch ? "mt-6 grid items-start gap-4 lg:grid-cols-2" : "mt-6"}>
+              {showPitch ? (
+                <div className="min-w-0 lg:sticky lg:top-4">
+                  <PitchBoard slug={slug} layout={layout} />
+                </div>
+              ) : (
+                <p className="mb-4 text-sm text-pretty text-muted">
+                  {drill.images.length > 0
+                    ? "This one isn’t a single pitch, so the original sheet is the diagram."
+                    : "This drill has no pitch diagram in the workbook."}
+                </p>
+              )}
               <div className="min-w-0">
-                <CoachingNotes notes={layout.notes} />
+                <CoachingNotes notes={layout.notes} pitch={showPitch} sheet={drill.images.length > 0} />
               </div>
             </div>
 
             {drill.images.length > 0 ? (
-              <details className="mt-4 rounded-card border border-line bg-surface px-4 py-3" open={layout.notes.length === 0}>
+              <details
+                className="mt-4 rounded-card border border-line bg-surface px-4 py-3"
+                open={!showPitch || layout.notes.length === 0}
+              >
                 <summary className="min-h-11 cursor-pointer text-sm font-semibold">Original sheet</summary>
                 <div className="mt-3 space-y-3">
                   {drill.images.map((src) => (

@@ -76,7 +76,8 @@ def analyse(path: Path) -> dict | None:
     pitch_green = (g > 145) & (g.astype(int) > r.astype(int) + 30) & (g.astype(int) > b.astype(int) + 18)
     if pitch_green.sum() < 2500:
         return None
-    labeled, count = ndimage.label(pitch_green)
+    closed = ndimage.binary_closing(pitch_green, iterations=3)
+    labeled, count = ndimage.label(closed)
     if count == 0:
         return None
     sizes = ndimage.sum(pitch_green, labeled, range(1, count + 1))
@@ -107,12 +108,13 @@ def analyse(path: Path) -> dict | None:
         patch_green(x0, y0 + ph // 2 - corner // 2, corner),
         patch_green(x1 - corner, y0 + ph // 2 - corner // 2, corner),
     ]
-    diamond = max(corners) < 0.2 and min(mids) > 0.45
+    fill = float(region[y0 : y1 + 1, x0 : x1 + 1].mean())
+    diamond = fill < 0.62 and max(corners) < 0.25 and min(mids) > 0.4
 
     inside = np.zeros_like(region)
     inside[y0 : y1 + 1, x0 : x1 + 1] = True
     # Keep markers that sit on the grass, with a little bleed past the edge.
-    near = ndimage.binary_dilation(region, iterations=3)
+    near = ndimage.binary_dilation(region, iterations=14)
 
     marker_green = (g > 70) & (g < 150) & (g.astype(int) > r.astype(int) + 12) & (sat > 45) & ~pitch_green
     colored = (sat > 55) & (mx > 70) & ~pitch_green
@@ -121,13 +123,13 @@ def analyse(path: Path) -> dict | None:
     pitch_area = pw * ph
     players = []
     balls = []
-    for xs, ys in components(interesting, 18):
+    outline_zones = []
+    for xs, ys in components(interesting, 12):
         bx0, bx1, by0, by1 = bbox(xs, ys)
         bw, bh = bx1 - bx0 + 1, by1 - by0 + 1
         area = int(xs.size)
         aspect = bw / max(bh, 1)
-        if not (0.72 <= aspect <= 1.4):
-            continue
+        density = area / max(bw * bh, 1)
         share = area / pitch_area
         cx = float(xs.mean())
         cy = float(ys.mean())
@@ -136,14 +138,20 @@ def analyse(path: Path) -> dict | None:
         color = name_color(float(np.median(sh)), float(np.median(ss)), float(np.median(sv)))
         if color == "gray":
             continue
+        # A coloured square outline is a zone, not a player.
+        if density < 0.4 and min(bw, bh) >= 36 and bw < pw * 0.55 and bh < ph * 0.55:
+            outline_zones.append((bx0, by0, bw, bh, area))
+            continue
+        if not (0.55 <= aspect <= 1.85):
+            continue
         if color == "white":
             continue
-        if color == "black" and 0.00005 < share < 0.0012:
+        if color == "black" and 8 <= area <= 80:
             balls.append((cx, cy, area))
             continue
-        if color == "green" and share < 0.0004:
+        if color == "green" and area < 30:
             continue
-        if 0.00022 <= share <= 0.012:
+        if 12 <= area <= pitch_area * 0.02:
             players.append((cx, cy, color, area))
 
     def dedupe(points, gap):
@@ -154,8 +162,12 @@ def analyse(path: Path) -> dict | None:
             kept.append(point)
         return kept
 
-    players = dedupe(players, max(pw, ph) * 0.03)
-    balls = dedupe(balls, max(pw, ph) * 0.025)
+    players = dedupe(players, max(8, min(pw, ph) * 0.018))
+    balls = [
+        ball
+        for ball in balls
+        if not any(abs(ball[0] - player[0]) < 14 and abs(ball[1] - player[1]) < 14 for player in players)
+    ]
 
     gray = (sat < 32) & (mx > 105) & (mx < 205) & near & inside
     goals = []
@@ -172,19 +184,32 @@ def analyse(path: Path) -> dict | None:
         goals.append((bx0, by0, bw, bh))
 
     black = (mx < 55) & (sat < 50) & inside & ~region
-    zones = []
+    zones = list(outline_zones)
     lines = []
     dilated = ndimage.binary_dilation(black, iterations=4)
     for xs, ys in components(dilated, 40):
         bx0, bx1, by0, by1 = bbox(xs, ys)
         bw, bh = bx1 - bx0 + 1, by1 - by0 + 1
         density = float(black[by0 : by1 + 1, bx0 : bx1 + 1].mean())
-        if bh <= 10 and bw > pw * 0.4:
-            lines.append((bx0, (by0 + by1) / 2, bx1, (by0 + by1) / 2))
-        elif bw <= 10 and bh > ph * 0.4:
-            lines.append(((bx0 + bx1) / 2, by0, (bx0 + bx1) / 2, by1))
-        elif bw > pw * 0.15 and bh > ph * 0.08 and 0.2 < bw / bh < 5 and density < 0.2:
-            zones.append((bx0, by0, bw, bh))
+        if bw > pw * 0.15 and bh > ph * 0.08 and 0.2 < bw / bh < 5 and density < 0.2:
+            zones.append((bx0, by0, bw, bh, int(xs.size)))
+
+    def overlaps(left, right) -> bool:
+        ax, ay, aw, ah = left[:4]
+        bx, by, bw, bh = right[:4]
+        ix = max(0, min(ax + aw, bx + bw) - max(ax, bx))
+        iy = max(0, min(ay + ah, by + bh) - max(ay, by))
+        inter = ix * iy
+        return inter > 0.55 * min(aw * ah, bw * bh)
+
+    kept_zones = []
+    for zone in sorted(zones, key=lambda item: item[2] * item[3]):
+        if any(overlaps(zone, other) for other in kept_zones):
+            continue
+        if zone[2] > pw * 0.92 and zone[3] > ph * 0.92:
+            continue
+        kept_zones.append(zone)
+    zones = kept_zones
 
     if len(players) < 2 and not goals:
         return None
@@ -211,7 +236,8 @@ def analyse(path: Path) -> dict | None:
                 "h": round(gh / ph * 100, 1),
             }
         )
-    for index, (zx, zy, zw, zh) in enumerate(zones):
+    for index, zone in enumerate(zones):
+        zx, zy, zw, zh = zone[:4]
         items.append(
             {
                 "id": f"z{index}",
@@ -228,22 +254,32 @@ def analyse(path: Path) -> dict | None:
         )
 
     pad = 6
-    crop = Image.fromarray(rgb).crop(
-        (max(0, x0 - pad), max(0, y0 - pad), min(width, x1 + pad), min(height, y1 + pad))
-    )
     slug = path.parent.name
-    dest = path.parent / "pitch.png"
-    crop.save(dest)
     return {
         "file": path.name,
         "shape": "diamond" if diamond else "rect",
         "box": [x0, y0, x1, y1],
+        "crop": [max(0, x0 - pad), max(0, y0 - pad), min(width, x1 + pad), min(height, y1 + pad)],
         "width": width,
         "height": height,
         "items": items,
         "players": len(players),
         "trace": f"/drills/{slug}/pitch.png",
     }
+
+
+def pitch_area(found: dict) -> int:
+    x0, y0, x1, y1 = found["box"]
+    return (x1 - x0 + 1) * (y1 - y0 + 1)
+
+
+def prefer(found: dict, current: dict | None) -> bool:
+    if current is None:
+        return True
+    if found["players"] != current["players"]:
+        return found["players"] > current["players"]
+    # Same headcount: keep the larger diagram, not a second thumbnail of it.
+    return pitch_area(found) > pitch_area(current)
 
 
 def main():
@@ -259,9 +295,11 @@ def main():
             continue
         if not found:
             continue
-        current = result.get(slug)
-        if current is None or found["players"] > current["players"]:
-            result[slug] = found
+        if not prefer(found, result.get(slug)):
+            continue
+        crop_box = found.pop("crop")
+        result[slug] = found
+        Image.open(path).convert("RGB").crop(tuple(crop_box)).save(path.parent / "pitch.png")
         if index % 20 == 0:
             print(index, slug, found["players"], "players")
     OUT.write_text(json.dumps(result))

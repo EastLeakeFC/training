@@ -1,13 +1,15 @@
 import type { NoteSection } from "@/lib/pitch";
 
-export function CoachingNotes({ notes }: { notes: NoteSection[] }) {
+export function CoachingNotes({ notes, pitch, sheet }: { notes: NoteSection[]; pitch: boolean; sheet: boolean }) {
   if (notes.length === 0) {
     return (
       <section className="min-w-0 rounded-card border border-line bg-surface p-4">
         <h2 className="font-display text-sm font-bold tracking-widest text-muted uppercase">How to run it</h2>
         <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">
-          This sheet didn’t give us a coaching card we could read. Open the original below for the wording. The
-          pitch can still be edited, and those changes stay on this device.
+          {sheet
+            ? "This sheet didn’t give us a coaching card we could read. Open the original below for the wording."
+            : "This sheet didn’t give us a coaching card we could read."}
+          {pitch ? " The pitch can still be edited, and those changes stay on this device." : ""}
         </p>
       </section>
     );

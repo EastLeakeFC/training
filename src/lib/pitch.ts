@@ -25,17 +25,19 @@ export type DrillLayout = {
   items: PitchItem[];
   trace: string | null;
   notes: NoteSection[];
+  /** False when the sheet has no single pitch diagram worth drawing. */
+  pitch: boolean;
 };
 
 const layouts = raw as Record<string, DrillLayout>;
 
-const empty: DrillLayout = { shape: "rect", ratio: 1.45, items: [], trace: null, notes: [] };
+const empty: DrillLayout = { shape: "rect", ratio: 1.45, items: [], trace: null, notes: [], pitch: false };
 
 export function layoutFor(slug: string): DrillLayout {
   return layouts[slug] ?? empty;
 }
 
-const storageKey = (slug: string) => `elfc-pitch:${slug}`;
+const storageKey = (slug: string) => `elfc-pitch:v2:${slug}`;
 
 export function readPitchOverride(slug: string): PitchItem[] | null {
   if (typeof window === "undefined") return null;
