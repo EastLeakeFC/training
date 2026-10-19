@@ -163,7 +163,7 @@ function Home() {
                   onClick={() => update({ phase: phase.id })}
                   className={
                     on
-                      ? "min-h-11 rounded-full bg-ink px-3 text-sm font-semibold text-surface"
+                      ? "min-h-11 rounded-full bg-accent px-3 text-sm font-semibold text-accent-ink"
                       : "min-h-11 rounded-full px-3 text-sm font-medium text-muted"
                   }
                 >
@@ -179,7 +179,7 @@ function Home() {
           <button
             type="button"
             onClick={() => update({ match: search.match === "all" ? "any" : "all" })}
-            className="min-h-11 font-semibold text-accent-ink underline decoration-accent decoration-2 underline-offset-4"
+            className="min-h-11 font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4"
           >
             {search.match === "all" ? "Show partial matches" : "Only full matches"}
           </button>
