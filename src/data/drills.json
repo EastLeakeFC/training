@@ -1,0 +1,2104 @@
+{
+  "elements": [
+    {
+      "id": "penetration",
+      "label": "Penetration",
+      "group": "principle",
+      "side": "attack"
+    },
+    {
+      "id": "creating-space",
+      "label": "Creating space",
+      "group": "principle",
+      "side": "attack"
+    },
+    {
+      "id": "movement",
+      "label": "Movement",
+      "group": "principle",
+      "side": "attack"
+    },
+    {
+      "id": "creativity",
+      "label": "Creativity",
+      "group": "principle",
+      "side": "attack"
+    },
+    {
+      "id": "control",
+      "label": "Control & restraint",
+      "group": "principle",
+      "side": "attack"
+    },
+    {
+      "id": "delay",
+      "label": "Delay",
+      "group": "principle",
+      "side": "defend"
+    },
+    {
+      "id": "cover-balance",
+      "label": "Cover & balance",
+      "group": "principle",
+      "side": "defend"
+    },
+    {
+      "id": "support",
+      "label": "Support",
+      "group": "principle",
+      "side": "defend"
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "group": "principle",
+      "side": "defend"
+    },
+    {
+      "id": "compactness",
+      "label": "Compactness",
+      "group": "principle",
+      "side": "defend"
+    },
+    {
+      "id": "passing",
+      "label": "Passing",
+      "group": "technical",
+      "side": "attack"
+    },
+    {
+      "id": "receiving",
+      "label": "Receiving",
+      "group": "technical",
+      "side": "attack"
+    },
+    {
+      "id": "turning",
+      "label": "Turning",
+      "group": "technical",
+      "side": "attack"
+    },
+    {
+      "id": "dribbling",
+      "label": "Dribbling",
+      "group": "technical",
+      "side": "attack"
+    },
+    {
+      "id": "finishing",
+      "label": "Finishing",
+      "group": "technical",
+      "side": "attack"
+    },
+    {
+      "id": "marking",
+      "label": "Marking",
+      "group": "technical",
+      "side": "defend"
+    },
+    {
+      "id": "intercepting",
+      "label": "Intercepting",
+      "group": "technical",
+      "side": "defend"
+    },
+    {
+      "id": "pressing",
+      "label": "Pressing",
+      "group": "technical",
+      "side": "defend"
+    },
+    {
+      "id": "covering",
+      "label": "Covering",
+      "group": "technical",
+      "side": "defend"
+    }
+  ],
+  "drills": [
+    {
+      "slug": "arrival-activities-team-tag",
+      "name": "ARRIVAL ACTIVITIES - TEAM TAG",
+      "short": "TEAM TAG",
+      "phase": "arrival",
+      "elements": [
+        "creating-space",
+        "movement",
+        "cover-balance",
+        "press",
+        "compactness",
+        "turning",
+        "pressing"
+      ],
+      "images": [
+        "/drills/arrival-activities-team-tag/1.png",
+        "/drills/arrival-activities-team-tag/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-team-tag-safe-ball",
+      "name": "ARRIVAL ACTIVITIES - TEAM TAG (safe ball)",
+      "short": "TEAM TAG (safe ball)",
+      "phase": "arrival",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "movement",
+        "cover-balance",
+        "support",
+        "press",
+        "compactness",
+        "passing",
+        "receiving",
+        "turning",
+        "marking",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/arrival-activities-team-tag-safe-ball/1.png",
+        "/drills/arrival-activities-team-tag-safe-ball/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-handall-endzones",
+      "name": "ARRIVAL ACTIVITIES - HANDALL 'ENDZONES'",
+      "short": "HANDALL 'ENDZONES'",
+      "phase": "arrival",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "movement",
+        "creativity",
+        "delay",
+        "cover-balance",
+        "support",
+        "press",
+        "compactness",
+        "passing",
+        "receiving",
+        "turning",
+        "dribbling",
+        "marking",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-handall-endzones/1.png",
+        "/drills/arrival-activities-handall-endzones/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-handball-goals",
+      "name": "ARRIVAL ACTIVITIES - HANDBALL 'GOALS'",
+      "short": "HANDBALL 'GOALS'",
+      "phase": "arrival",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "movement",
+        "creativity",
+        "cover-balance",
+        "support",
+        "compactness",
+        "passing",
+        "receiving",
+        "turning",
+        "finishing",
+        "marking",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-handball-goals/1.png",
+        "/drills/arrival-activities-handball-goals/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-handball-2-game",
+      "name": "ARRIVAL ACTIVITIES - HANDBALL '2 GAME'",
+      "short": "HANDBALL '2 GAME'",
+      "phase": "arrival",
+      "elements": [
+        "creativity",
+        "delay",
+        "cover-balance",
+        "support",
+        "press",
+        "compactness",
+        "passing",
+        "receiving",
+        "turning",
+        "dribbling",
+        "marking",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-handball-2-game/1.png",
+        "/drills/arrival-activities-handball-2-game/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-handball-zone-2-goal",
+      "name": "ARRIVAL ACTIVITIES - HANDBALL ZONE 2 GOAL",
+      "short": "HANDBALL ZONE 2 GOAL",
+      "phase": "arrival",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "movement",
+        "cover-balance",
+        "support",
+        "passing",
+        "receiving",
+        "turning",
+        "marking",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-handball-zone-2-goal/1.png",
+        "/drills/arrival-activities-handball-zone-2-goal/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-king-of-the-ring",
+      "name": "ARRIVAL ACTIVITIES - KING OF THE RING",
+      "short": "KING OF THE RING",
+      "phase": "arrival",
+      "elements": [
+        "creating-space",
+        "movement",
+        "support",
+        "press",
+        "compactness",
+        "passing",
+        "receiving",
+        "turning",
+        "dribbling",
+        "marking",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-king-of-the-ring/1.png",
+        "/drills/arrival-activities-king-of-the-ring/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-3-s-up",
+      "name": "ARRIVAL ACTIVITIES - 3'S UP!",
+      "short": "3'S UP!",
+      "phase": "arrival",
+      "elements": [
+        "movement",
+        "creativity",
+        "passing",
+        "receiving",
+        "turning",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/arrival-activities-3-s-up/1.png",
+        "/drills/arrival-activities-3-s-up/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-split-2",
+      "name": "ARRIVAL ACTIVITIES - SPLIT - 2",
+      "short": "SPLIT - 2",
+      "phase": "arrival",
+      "elements": [
+        "control",
+        "support",
+        "press",
+        "passing",
+        "receiving",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-split-2/1.png",
+        "/drills/arrival-activities-split-2/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-play-in-play-out",
+      "name": "ARRIVAL ACTIVITIES - PLAY IN - PLAY OUT",
+      "short": "PLAY IN - PLAY OUT",
+      "phase": "arrival",
+      "elements": [
+        "movement",
+        "creativity",
+        "receiving",
+        "turning",
+        "pressing"
+      ],
+      "images": [
+        "/drills/arrival-activities-play-in-play-out/1.png",
+        "/drills/arrival-activities-play-in-play-out/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-king-of-the-ring-2",
+      "name": "ARRIVAL ACTIVITIES - KING OF THE RING 2",
+      "short": "KING OF THE RING 2",
+      "phase": "arrival",
+      "elements": [
+        "creativity",
+        "control",
+        "press",
+        "turning",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/arrival-activities-king-of-the-ring-2/1.png",
+        "/drills/arrival-activities-king-of-the-ring-2/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-skills-corridor-1",
+      "name": "ARRIVAL ACTIVITIES - SKILLS CORRIDOR 1",
+      "short": "SKILLS CORRIDOR 1",
+      "phase": "arrival",
+      "elements": [
+        "penetration",
+        "delay",
+        "cover-balance",
+        "passing",
+        "receiving",
+        "dribbling",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/arrival-activities-skills-corridor-1/1.png",
+        "/drills/arrival-activities-skills-corridor-1/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-skills-corridor-2",
+      "name": "ARRIVAL ACTIVITIES - SKILLS CORRIDOR 2",
+      "short": "SKILLS CORRIDOR 2",
+      "phase": "arrival",
+      "elements": [
+        "movement",
+        "creativity",
+        "cover-balance",
+        "passing",
+        "dribbling",
+        "finishing",
+        "intercepting"
+      ],
+      "images": [
+        "/drills/arrival-activities-skills-corridor-2/1.png",
+        "/drills/arrival-activities-skills-corridor-2/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-pass-and-follow",
+      "name": "ARRIVAL ACTIVITIES - PASS & FOLLOW",
+      "short": "PASS & FOLLOW",
+      "phase": "arrival",
+      "elements": [
+        "movement",
+        "control",
+        "passing",
+        "receiving"
+      ],
+      "images": [
+        "/drills/arrival-activities-pass-and-follow/1.png",
+        "/drills/arrival-activities-pass-and-follow/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-through-the-gap",
+      "name": "ARRIVAL ACTIVITIES - THROUGH THE GAP",
+      "short": "THROUGH THE GAP",
+      "phase": "arrival",
+      "elements": [
+        "control",
+        "passing",
+        "receiving"
+      ],
+      "images": [
+        "/drills/arrival-activities-through-the-gap/1.png",
+        "/drills/arrival-activities-through-the-gap/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-football-tennis",
+      "name": "ARRIVAL ACTIVITIES - FOOTBALL TENNIS",
+      "short": "FOOTBALL TENNIS",
+      "phase": "arrival",
+      "elements": [
+        "movement",
+        "creativity",
+        "control",
+        "support",
+        "compactness",
+        "passing",
+        "receiving",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-football-tennis/1.png",
+        "/drills/arrival-activities-football-tennis/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-pass-and-move",
+      "name": "ARRIVAL ACTIVITIES - PASS & MOVE",
+      "short": "PASS & MOVE",
+      "phase": "arrival",
+      "elements": [
+        "movement",
+        "creativity",
+        "control",
+        "cover-balance",
+        "support",
+        "passing",
+        "receiving",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-pass-and-move/1.png",
+        "/drills/arrival-activities-pass-and-move/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-keepy-uppy",
+      "name": "ARRIVAL ACTIVITIES - KEEPY UPPY",
+      "short": "KEEPY UPPY",
+      "phase": "arrival",
+      "elements": [
+        "control",
+        "receiving"
+      ],
+      "images": [
+        "/drills/arrival-activities-keepy-uppy/1.png",
+        "/drills/arrival-activities-keepy-uppy/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-one-bounce",
+      "name": "ARRIVAL ACTIVITIES - ONE BOUNCE",
+      "short": "ONE BOUNCE",
+      "phase": "arrival",
+      "elements": [
+        "movement",
+        "control",
+        "support",
+        "compactness",
+        "receiving",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-one-bounce/1.png",
+        "/drills/arrival-activities-one-bounce/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-through-the-gates",
+      "name": "ARRIVAL ACTIVITIES - THROUGH THE GATES",
+      "short": "THROUGH THE GATES",
+      "phase": "arrival",
+      "elements": [
+        "penetration",
+        "cover-balance",
+        "passing",
+        "receiving",
+        "finishing",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-through-the-gates/1.png",
+        "/drills/arrival-activities-through-the-gates/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-wallie-rebound",
+      "name": "ARRIVAL ACTIVITIES - WALLIE REBOUND",
+      "short": "WALLIE REBOUND",
+      "phase": "arrival",
+      "elements": [
+        "movement",
+        "creativity",
+        "cover-balance",
+        "compactness",
+        "passing",
+        "receiving",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-wallie-rebound/1.png",
+        "/drills/arrival-activities-wallie-rebound/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-world-cup-ko",
+      "name": "ARRIVAL ACTIVITIES - WORLD CUP KO",
+      "short": "WORLD CUP KO",
+      "phase": "arrival",
+      "elements": [
+        "creating-space",
+        "movement",
+        "cover-balance",
+        "support",
+        "passing",
+        "receiving",
+        "turning",
+        "dribbling",
+        "finishing",
+        "marking",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/arrival-activities-world-cup-ko/1.png",
+        "/drills/arrival-activities-world-cup-ko/2.png"
+      ]
+    },
+    {
+      "slug": "arrival-activities-find-a-friend",
+      "name": "ARRIVAL ACTIVITIES - FIND A FRIEND",
+      "short": "FIND A FRIEND",
+      "phase": "arrival",
+      "elements": [
+        "movement",
+        "control",
+        "passing",
+        "receiving",
+        "turning",
+        "finishing"
+      ],
+      "images": [
+        "/drills/arrival-activities-find-a-friend/1.png",
+        "/drills/arrival-activities-find-a-friend/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-1-v-2-and-2-v-1",
+      "name": "GAME RELATED PRACTICE - 1 v 2 & 2 v 1",
+      "short": "1 v 2 & 2 v 1",
+      "phase": "game",
+      "elements": [],
+      "images": [
+        "/drills/game-related-practice-1-v-2-and-2-v-1/1.png",
+        "/drills/game-related-practice-1-v-2-and-2-v-1/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-through-the-3rds",
+      "name": "GAME RELATED PRACTICE - THROUGH THE 3RDS",
+      "short": "THROUGH THE 3RDS",
+      "phase": "game",
+      "elements": [
+        "penetration",
+        "movement",
+        "creativity",
+        "control",
+        "cover-balance",
+        "press",
+        "compactness",
+        "passing",
+        "receiving",
+        "turning",
+        "dribbling",
+        "marking",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-through-the-3rds/1.png",
+        "/drills/game-related-practice-through-the-3rds/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-break-out",
+      "name": "GAME RELATED PRACTICE - BREAK-OUT'",
+      "short": "BREAK-OUT'",
+      "phase": "game",
+      "elements": [
+        "creating-space",
+        "movement",
+        "control",
+        "cover-balance",
+        "support",
+        "press",
+        "passing",
+        "receiving",
+        "turning",
+        "marking",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-break-out/1.png",
+        "/drills/game-related-practice-break-out/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-split-4",
+      "name": "GAME RELATED PRACTICE - SPLIT 4",
+      "short": "SPLIT 4",
+      "phase": "game",
+      "elements": [
+        "control",
+        "cover-balance",
+        "compactness",
+        "passing",
+        "receiving",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-split-4/1.png",
+        "/drills/game-related-practice-split-4/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-targets",
+      "name": "GAME RELATED PRACTICE - TARGETS",
+      "short": "TARGETS",
+      "phase": "game",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "movement",
+        "cover-balance",
+        "support",
+        "compactness",
+        "passing",
+        "receiving",
+        "finishing",
+        "marking",
+        "pressing"
+      ],
+      "images": [
+        "/drills/game-related-practice-targets/1.png",
+        "/drills/game-related-practice-targets/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-build-or-break",
+      "name": "GAME RELATED PRACTICE - BUILD OR BREAK",
+      "short": "BUILD OR BREAK",
+      "phase": "game",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "movement",
+        "creativity",
+        "delay",
+        "cover-balance",
+        "support",
+        "compactness",
+        "passing",
+        "receiving",
+        "turning",
+        "finishing",
+        "marking",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-build-or-break/1.png",
+        "/drills/game-related-practice-build-or-break/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-diamonds",
+      "name": "GAME RELATED PRACTICE - DIAMONDS",
+      "short": "DIAMONDS",
+      "phase": "game",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "creativity",
+        "cover-balance",
+        "compactness",
+        "passing",
+        "receiving",
+        "finishing",
+        "marking",
+        "intercepting"
+      ],
+      "images": [
+        "/drills/game-related-practice-diamonds/1.png",
+        "/drills/game-related-practice-diamonds/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-numbers-up",
+      "name": "GAME RELATED PRACTICE - NUMBERS UP",
+      "short": "NUMBERS UP",
+      "phase": "game",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "movement",
+        "creativity",
+        "cover-balance",
+        "support",
+        "compactness",
+        "turning",
+        "dribbling",
+        "finishing",
+        "marking",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-numbers-up/1.png",
+        "/drills/game-related-practice-numbers-up/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-retain-and-build",
+      "name": "GAME RELATED PRACTICE - RETAIN & BUILD",
+      "short": "RETAIN & BUILD",
+      "phase": "game",
+      "elements": [
+        "creating-space",
+        "movement",
+        "creativity",
+        "cover-balance",
+        "compactness",
+        "passing",
+        "receiving",
+        "finishing",
+        "marking",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-retain-and-build/1.png",
+        "/drills/game-related-practice-retain-and-build/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-1-v-1-to-score",
+      "name": "GAME RELATED PRACTICE - 1 v 1 TO SCORE",
+      "short": "1 v 1 TO SCORE",
+      "phase": "game",
+      "elements": [
+        "penetration",
+        "movement",
+        "control",
+        "cover-balance",
+        "press",
+        "receiving",
+        "dribbling",
+        "finishing",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-1-v-1-to-score/1.png",
+        "/drills/game-related-practice-1-v-1-to-score/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-1-v-2-and-3-v-2",
+      "name": "GAME RELATED PRACTICE - 1 v 2 & 3 v 2",
+      "short": "1 v 2 & 3 v 2",
+      "phase": "game",
+      "elements": [
+        "penetration",
+        "movement",
+        "cover-balance",
+        "press",
+        "receiving",
+        "dribbling",
+        "finishing",
+        "marking",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-1-v-2-and-3-v-2/1.png",
+        "/drills/game-related-practice-1-v-2-and-3-v-2/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-break-out-2",
+      "name": "GAME RELATED PRACTICE - BREAK-OUT",
+      "short": "BREAK-OUT",
+      "phase": "game",
+      "elements": [
+        "control",
+        "cover-balance",
+        "support",
+        "compactness",
+        "passing",
+        "receiving",
+        "finishing",
+        "marking",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-break-out-2/1.png",
+        "/drills/game-related-practice-break-out-2/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-wingers",
+      "name": "GAME RELATED PRACTICE - WINGERS",
+      "short": "WINGERS",
+      "phase": "game",
+      "elements": [
+        "penetration",
+        "cover-balance",
+        "press",
+        "compactness",
+        "passing",
+        "receiving",
+        "dribbling",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-wingers/1.png",
+        "/drills/game-related-practice-wingers/2.png"
+      ]
+    },
+    {
+      "slug": "game-related-practice-build-or-break2",
+      "name": "GAME RELATED PRACTICE - BUILD OR BREAK2",
+      "short": "BUILD OR BREAK2",
+      "phase": "game",
+      "elements": [
+        "movement",
+        "creativity",
+        "cover-balance",
+        "support",
+        "passing",
+        "receiving",
+        "turning",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/game-related-practice-build-or-break2/1.png",
+        "/drills/game-related-practice-build-or-break2/2.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-possession-progression",
+      "name": "ADVANCED GAME RELATED PRACTICE - POSSESSION PROGRESSION",
+      "short": "POSSESSION PROGRESSION",
+      "phase": "advanced",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "movement",
+        "delay",
+        "cover-balance",
+        "passing",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-possession-progression/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-one-direction",
+      "name": "ADVANCED GAME RELATED PRACTICE - ONE DIRECTION",
+      "short": "ONE DIRECTION",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "creativity",
+        "delay",
+        "cover-balance",
+        "passing",
+        "receiving",
+        "finishing",
+        "intercepting",
+        "pressing"
+      ],
+      "images": []
+    },
+    {
+      "slug": "advanced-game-related-practice-housebreaker",
+      "name": "ADVANCED GAME RELATED PRACTICE - HOUSEBREAKER",
+      "short": "HOUSEBREAKER",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "press",
+        "passing",
+        "receiving",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-housebreaker/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-recovery-runs",
+      "name": "ADVANCED GAME RELATED PRACTICE - RECOVERY RUNS",
+      "short": "RECOVERY RUNS",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "creativity",
+        "cover-balance",
+        "support",
+        "passing",
+        "receiving",
+        "finishing",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-recovery-runs/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-pass-or-dribble",
+      "name": "ADVANCED GAME RELATED PRACTICE - PASS OR DRIBBLE",
+      "short": "PASS OR DRIBBLE",
+      "phase": "advanced",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "movement",
+        "cover-balance",
+        "press",
+        "passing",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-pass-or-dribble/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-points-make-prizes",
+      "name": "ADVANCED GAME RELATED PRACTICE - POINTS MAKE PRIZES",
+      "short": "POINTS MAKE PRIZES",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "delay",
+        "cover-balance",
+        "press",
+        "dribbling",
+        "finishing",
+        "marking",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-points-make-prizes/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-islands-of-adventure",
+      "name": "ADVANCED GAME RELATED PRACTICE - ISLANDS OF ADVENTURE",
+      "short": "ISLANDS OF ADVENTURE",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "creativity",
+        "receiving",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-islands-of-adventure/1.png",
+        "/drills/advanced-game-related-practice-islands-of-adventure/2.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-call-of-duty",
+      "name": "ADVANCED GAME RELATED PRACTICE - CALL OF DUTY",
+      "short": "CALL OF DUTY",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "cover-balance",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-call-of-duty/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-a-b-c",
+      "name": "ADVANCED GAME RELATED PRACTICE - A - B - C",
+      "short": "A - B - C",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "control",
+        "turning",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-a-b-c/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-pool-table",
+      "name": "ADVANCED GAME RELATED PRACTICE - POOL TABLE",
+      "short": "POOL TABLE",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "creativity",
+        "control",
+        "cover-balance",
+        "passing",
+        "receiving",
+        "turning",
+        "dribbling",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-pool-table/1.png",
+        "/drills/advanced-game-related-practice-pool-table/2.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-decisions-decisions",
+      "name": "ADVANCED GAME RELATED PRACTICE - DECISIONS DECISIONS",
+      "short": "DECISIONS DECISIONS",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "delay",
+        "cover-balance",
+        "dribbling",
+        "finishing",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-decisions-decisions/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-score-first",
+      "name": "ADVANCED GAME RELATED PRACTICE - SCORE FIRST",
+      "short": "SCORE FIRST",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "support",
+        "compactness",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-score-first/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-risky-business",
+      "name": "ADVANCED GAME RELATED PRACTICE - RISKY BUSINESS",
+      "short": "RISKY BUSINESS",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "control",
+        "delay",
+        "cover-balance",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-risky-business/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-the-great-escape",
+      "name": "ADVANCED GAME RELATED PRACTICE - THE GREAT ESCAPE",
+      "short": "THE GREAT ESCAPE",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "cover-balance",
+        "dribbling",
+        "finishing",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-the-great-escape/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-dribble-or-pass",
+      "name": "ADVANCED GAME RELATED PRACTICE - DRIBBLE OR PASS",
+      "short": "DRIBBLE OR PASS",
+      "phase": "advanced",
+      "elements": [
+        "creativity",
+        "delay",
+        "cover-balance",
+        "passing",
+        "dribbling",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-dribble-or-pass/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-space-recognition",
+      "name": "ADVANCED GAME RELATED PRACTICE - SPACE RECOGNITION",
+      "short": "SPACE RECOGNITION",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "passing",
+        "receiving",
+        "turning",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-space-recognition/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-pass-and-move",
+      "name": "ADVANCED GAME RELATED PRACTICE - PASS & MOVE",
+      "short": "PASS & MOVE",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "creativity",
+        "cover-balance",
+        "press",
+        "passing",
+        "dribbling",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-pass-and-move/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-50p-challenge",
+      "name": "ADVANCED GAME RELATED PRACTICE - 50p CHALLENGE",
+      "short": "50p CHALLENGE",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "cover-balance",
+        "passing",
+        "dribbling",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-50p-challenge/1.png",
+        "/drills/advanced-game-related-practice-50p-challenge/2.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-in-the-box",
+      "name": "ADVANCED GAME RELATED PRACTICE - IN THE BOX",
+      "short": "IN THE BOX",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "creativity",
+        "delay",
+        "cover-balance",
+        "support",
+        "passing",
+        "receiving",
+        "finishing",
+        "marking",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-in-the-box/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-simon-says",
+      "name": "ADVANCED GAME RELATED PRACTICE - SIMON SAYS",
+      "short": "SIMON SAYS",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "cover-balance",
+        "passing",
+        "receiving",
+        "intercepting"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-simon-says/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-the-compass",
+      "name": "ADVANCED GAME RELATED PRACTICE - THE COMPASS",
+      "short": "THE COMPASS",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "support",
+        "press",
+        "compactness",
+        "passing",
+        "receiving",
+        "dribbling",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-the-compass/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-the-clock-face",
+      "name": "ADVANCED GAME RELATED PRACTICE - THE CLOCK FACE",
+      "short": "THE CLOCK FACE",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "creativity",
+        "cover-balance",
+        "press",
+        "passing",
+        "receiving",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-the-clock-face/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-the-clock-face-2",
+      "name": "ADVANCED GAME RELATED PRACTICE - THE CLOCK FACE 2",
+      "short": "THE CLOCK FACE 2",
+      "phase": "advanced",
+      "elements": [
+        "penetration",
+        "creating-space",
+        "creativity",
+        "cover-balance",
+        "press",
+        "passing",
+        "receiving",
+        "finishing",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-the-clock-face-2/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-diamond-gate",
+      "name": "ADVANCED GAME RELATED PRACTICE - DIAMOND GATE",
+      "short": "DIAMOND GATE",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "control",
+        "turning",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-diamond-gate/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-driving-school",
+      "name": "ADVANCED GAME RELATED PRACTICE - DRIVING SCHOOL",
+      "short": "DRIVING SCHOOL",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "control",
+        "turning",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-driving-school/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-explosion",
+      "name": "ADVANCED GAME RELATED PRACTICE - EXPLOSION",
+      "short": "EXPLOSION",
+      "phase": "advanced",
+      "elements": [
+        "creativity",
+        "control",
+        "delay",
+        "passing",
+        "dribbling",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-explosion/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-around-town",
+      "name": "ADVANCED GAME RELATED PRACTICE - AROUND TOWN",
+      "short": "AROUND TOWN",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "turning",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-around-town/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-licence-to-pass",
+      "name": "ADVANCED GAME RELATED PRACTICE - LICENCE TO PASS",
+      "short": "LICENCE TO PASS",
+      "phase": "advanced",
+      "elements": [
+        "penetration",
+        "cover-balance",
+        "passing",
+        "receiving",
+        "intercepting"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-licence-to-pass/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-turn-turn-turn",
+      "name": "ADVANCED GAME RELATED PRACTICE - TURN TURN TURN",
+      "short": "TURN TURN TURN",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "cover-balance",
+        "turning",
+        "dribbling",
+        "marking",
+        "intercepting"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-turn-turn-turn/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-fruit-and-veg",
+      "name": "ADVANCED GAME RELATED PRACTICE - FRUIT AND VEG",
+      "short": "FRUIT AND VEG",
+      "phase": "advanced",
+      "elements": [
+        "creativity",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-fruit-and-veg/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-golden-balls",
+      "name": "ADVANCED GAME RELATED PRACTICE - GOLDEN BALLS",
+      "short": "GOLDEN BALLS",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "cover-balance",
+        "support",
+        "press",
+        "passing",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-golden-balls/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-gareth-gates",
+      "name": "ADVANCED GAME RELATED PRACTICE - GARETH GATES",
+      "short": "GARETH GATES",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "passing",
+        "receiving"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-gareth-gates/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-pele-melee",
+      "name": "ADVANCED GAME RELATED PRACTICE - PELE MELEE",
+      "short": "PELE MELEE",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "delay",
+        "cover-balance",
+        "finishing",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-pele-melee/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-abc-s",
+      "name": "ADVANCED GAME RELATED PRACTICE - ABC's",
+      "short": "ABC's",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "press",
+        "turning",
+        "dribbling",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-abc-s/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-mayhem",
+      "name": "ADVANCED GAME RELATED PRACTICE - MAYHEM",
+      "short": "MAYHEM",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "delay",
+        "press",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-mayhem/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-scrambled-egg",
+      "name": "ADVANCED GAME RELATED PRACTICE - SCRAMBLED EGG",
+      "short": "SCRAMBLED EGG",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "creativity",
+        "passing",
+        "receiving"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-scrambled-egg/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-moon-and-back",
+      "name": "ADVANCED GAME RELATED PRACTICE - MOON & BACK",
+      "short": "MOON & BACK",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "cover-balance",
+        "passing",
+        "dribbling",
+        "intercepting"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-moon-and-back/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-muller-corner",
+      "name": "ADVANCED GAME RELATED PRACTICE - MULLER CORNER",
+      "short": "MULLER CORNER",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "control",
+        "press",
+        "passing",
+        "receiving",
+        "finishing",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-muller-corner/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-dribblers",
+      "name": "ADVANCED GAME RELATED PRACTICE - DRIBBLERS",
+      "short": "DRIBBLERS",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "support",
+        "dribbling",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-dribblers/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-fundamental-movements",
+      "name": "ADVANCED GAME RELATED PRACTICE - FUNDAMENTAL MOVEMENTS",
+      "short": "FUNDAMENTAL MOVEMENTS",
+      "phase": "advanced",
+      "elements": [
+        "press",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-fundamental-movements/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-snakes-and-ladders",
+      "name": "ADVANCED GAME RELATED PRACTICE - SNAKES & LADDERS",
+      "short": "SNAKES & LADDERS",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "passing",
+        "receiving"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-snakes-and-ladders/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-juggernought",
+      "name": "ADVANCED GAME RELATED PRACTICE - JUGGERNOUGHT",
+      "short": "JUGGERNOUGHT",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "passing",
+        "receiving",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-juggernought/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-land-mines",
+      "name": "ADVANCED GAME RELATED PRACTICE - LAND MINES",
+      "short": "LAND MINES",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "press",
+        "dribbling",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-land-mines/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-creating-space",
+      "name": "ADVANCED GAME RELATED PRACTICE - CREATING SPACE",
+      "short": "CREATING SPACE",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "press",
+        "passing",
+        "receiving",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-creating-space/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-numbers-pass-and-move",
+      "name": "ADVANCED GAME RELATED PRACTICE - NUMBERS PASS & MOVE",
+      "short": "NUMBERS PASS & MOVE",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "passing",
+        "receiving"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-numbers-pass-and-move/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-007-shoot-to-kill",
+      "name": "ADVANCED GAME RELATED PRACTICE - 007 SHOOT TO KILL",
+      "short": "007 SHOOT TO KILL",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "control",
+        "passing",
+        "receiving",
+        "finishing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-007-shoot-to-kill/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-space-invaders",
+      "name": "ADVANCED GAME RELATED PRACTICE - SPACE INVADERS",
+      "short": "SPACE INVADERS",
+      "phase": "advanced",
+      "elements": [
+        "penetration",
+        "delay",
+        "cover-balance",
+        "press",
+        "passing",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-space-invaders/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-dribbling",
+      "name": "ADVANCED GAME RELATED PRACTICE - DRIBBLING",
+      "short": "DRIBBLING",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "delay",
+        "cover-balance",
+        "press",
+        "dribbling",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-dribbling/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-youth-skills-corridor",
+      "name": "ADVANCED GAME RELATED PRACTICE - YOUTH SKILLS CORRIDOR",
+      "short": "YOUTH SKILLS CORRIDOR",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "passing",
+        "receiving",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-youth-skills-corridor/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-beat-the-box",
+      "name": "ADVANCED GAME RELATED PRACTICE - BEAT THE BOX",
+      "short": "BEAT THE BOX",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "press",
+        "passing",
+        "receiving",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-beat-the-box/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-breakoiut",
+      "name": "ADVANCED GAME RELATED PRACTICE - BREAKOIUT",
+      "short": "BREAKOIUT",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "delay",
+        "press",
+        "passing",
+        "receiving",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-breakoiut/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-out-of-control",
+      "name": "ADVANCED GAME RELATED PRACTICE - OUT OF CONTROL",
+      "short": "OUT OF CONTROL",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "cover-balance",
+        "press",
+        "passing",
+        "receiving",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-out-of-control/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-ready-aim-fire",
+      "name": "ADVANCED GAME RELATED PRACTICE - READY AIM FIRE",
+      "short": "READY AIM FIRE",
+      "phase": "advanced",
+      "elements": [
+        "creativity",
+        "control",
+        "cover-balance",
+        "press",
+        "dribbling",
+        "finishing",
+        "marking",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-ready-aim-fire/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-box-m-up",
+      "name": "ADVANCED GAME RELATED PRACTICE - BOX 'M' UP",
+      "short": "BOX 'M' UP",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "passing",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-box-m-up/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-polar-island",
+      "name": "ADVANCED GAME RELATED PRACTICE - POLAR ISLAND",
+      "short": "POLAR ISLAND",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "press",
+        "dribbling",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-polar-island/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-3-s-a-crowd",
+      "name": "ADVANCED GAME RELATED PRACTICE - 3's A CROWD",
+      "short": "3's A CROWD",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "cover-balance",
+        "press",
+        "passing",
+        "receiving",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-3-s-a-crowd/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-circle-of-control",
+      "name": "ADVANCED GAME RELATED PRACTICE - CIRCLE OF CONTROL",
+      "short": "CIRCLE OF CONTROL",
+      "phase": "advanced",
+      "elements": [
+        "control",
+        "passing",
+        "receiving"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-circle-of-control/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-run-forest-run",
+      "name": "ADVANCED GAME RELATED PRACTICE - RUN FOREST RUN",
+      "short": "RUN FOREST RUN",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "control",
+        "cover-balance",
+        "press",
+        "passing",
+        "receiving",
+        "dribbling",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-run-forest-run/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-stuck-in-the-mud",
+      "name": "ADVANCED GAME RELATED PRACTICE - STUCK IN THE MUD",
+      "short": "STUCK IN THE MUD",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "press",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-stuck-in-the-mud/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-the-gauntlet",
+      "name": "ADVANCED GAME RELATED PRACTICE - THE GAUNTLET",
+      "short": "THE GAUNTLET",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "press",
+        "turning",
+        "dribbling",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-the-gauntlet/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-glory-hunters",
+      "name": "ADVANCED GAME RELATED PRACTICE - GLORY HUNTERS",
+      "short": "GLORY HUNTERS",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "control",
+        "cover-balance",
+        "press",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-glory-hunters/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-the-hive",
+      "name": "ADVANCED GAME RELATED PRACTICE - THE HIVE",
+      "short": "THE HIVE",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "control",
+        "cover-balance",
+        "press",
+        "passing",
+        "receiving",
+        "dribbling",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-the-hive/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-feed-me-baby",
+      "name": "ADVANCED GAME RELATED PRACTICE - FEED ME BABY",
+      "short": "FEED ME BABY",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "control",
+        "delay",
+        "cover-balance",
+        "press",
+        "passing",
+        "receiving",
+        "dribbling",
+        "finishing",
+        "intercepting",
+        "pressing",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-feed-me-baby/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-hotbox",
+      "name": "ADVANCED GAME RELATED PRACTICE - HOTBOX",
+      "short": "HOTBOX",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "control",
+        "passing",
+        "receiving",
+        "dribbling"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-hotbox/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-run-for-the-money",
+      "name": "ADVANCED GAME RELATED PRACTICE - RUN FOR THE MONEY",
+      "short": "RUN FOR THE MONEY",
+      "phase": "advanced",
+      "elements": [
+        "creating-space",
+        "movement",
+        "creativity",
+        "control",
+        "delay",
+        "cover-balance",
+        "compactness",
+        "turning",
+        "dribbling",
+        "intercepting",
+        "covering"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-run-for-the-money/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-gladiator",
+      "name": "ADVANCED GAME RELATED PRACTICE - GLADIATOR",
+      "short": "GLADIATOR",
+      "phase": "advanced",
+      "elements": [
+        "movement",
+        "creativity",
+        "control",
+        "cover-balance",
+        "press",
+        "turning",
+        "dribbling",
+        "intercepting",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-gladiator/1.png"
+      ]
+    },
+    {
+      "slug": "advanced-game-related-practice-organised-chaos",
+      "name": "ADVANCED GAME RELATED PRACTICE - ORGANISED CHAOS",
+      "short": "ORGANISED CHAOS",
+      "phase": "advanced",
+      "elements": [
+        "penetration",
+        "press",
+        "passing",
+        "receiving",
+        "finishing",
+        "pressing"
+      ],
+      "images": [
+        "/drills/advanced-game-related-practice-organised-chaos/1.png"
+      ]
+    }
+  ]
+}

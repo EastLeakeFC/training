@@ -1,0 +1,565 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  Circle,
+  Minus,
+  MousePointer2,
+  RotateCcw,
+  Scan,
+  Square,
+  Trash2,
+  Triangle,
+} from "lucide-react";
+import {
+  BIB_COLORS,
+  bibFill,
+  clearPitchOverride,
+  readPitchOverride,
+  writePitchOverride,
+  type BibColor,
+  type DrillLayout,
+  type PitchItem,
+} from "@/lib/pitch";
+
+type Tool = "select" | "player" | "ball" | "cone" | "goal" | "zone" | "arrow";
+
+const TOOLS: { id: Tool; label: string }[] = [
+  { id: "select", label: "Move" },
+  { id: "player", label: "Player" },
+  { id: "ball", label: "Ball" },
+  { id: "cone", label: "Cone" },
+  { id: "goal", label: "Goal" },
+  { id: "zone", label: "Zone" },
+  { id: "arrow", label: "Arrow" },
+];
+
+function newId() {
+  return `m${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function clamp(value: number) {
+  return Math.min(100, Math.max(0, value));
+}
+
+export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout }) {
+  const [items, setItems] = useState<PitchItem[]>(layout.items);
+  const [editing, setEditing] = useState(false);
+  const [tool, setTool] = useState<Tool>("select");
+  const [color, setColor] = useState<BibColor>("red");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [trace, setTrace] = useState(false);
+  const [draft, setDraft] = useState<PitchItem | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const drag = useRef<{ id: string; x: number; y: number; item: PitchItem } | null>(null);
+  const latest = useRef(items);
+  const arrowStart = useRef<{ x: number; y: number } | null>(null);
+  latest.current = items;
+
+  useEffect(() => {
+    const saved = readPitchOverride(slug);
+    setItems(saved ?? layout.items);
+    setEditing(false);
+    setSelected(null);
+    setTool("select");
+    setDraft(null);
+    setTrace(false);
+  }, [slug, layout.items]);
+
+  function commit(next: PitchItem[]) {
+    setItems(next);
+    writePitchOverride(slug, next);
+  }
+
+  function localPoint(event: React.PointerEvent) {
+    const svg = svgRef.current;
+    if (!svg) return { x: 0, y: 0 };
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return { x: 0, y: 0 };
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const local = point.matrixTransform(matrix.inverse());
+    return { x: clamp(local.x), y: clamp(local.y) };
+  }
+
+  function onBackgroundDown(event: React.PointerEvent) {
+    if (!editing) return;
+    const point = localPoint(event);
+    try {
+      svgRef.current?.setPointerCapture(event.pointerId);
+    } catch {
+      /* The point is already known; capture is only for drags that leave the pitch. */
+    }
+    if (tool === "select") {
+      setSelected(null);
+      return;
+    }
+    if (tool === "player" || tool === "ball" || tool === "cone") {
+      const item: PitchItem =
+        tool === "player"
+          ? { id: newId(), type: "player", x: point.x, y: point.y, color }
+          : tool === "ball"
+            ? { id: newId(), type: "ball", x: point.x, y: point.y }
+            : { id: newId(), type: "cone", x: point.x, y: point.y };
+      commit([...items, item]);
+      setSelected(item.id);
+      return;
+    }
+    if (tool === "arrow") {
+      if (!arrowStart.current) {
+        arrowStart.current = point;
+        setDraft({ id: "draft", type: "arrow", x: point.x, y: point.y, x2: point.x, y2: point.y });
+      } else {
+        const start = arrowStart.current;
+        arrowStart.current = null;
+        setDraft(null);
+        const item: PitchItem = { id: newId(), type: "arrow", x: start.x, y: start.y, x2: point.x, y2: point.y };
+        commit([...items, item]);
+        setSelected(item.id);
+      }
+      return;
+    }
+    const item: PitchItem =
+      tool === "goal"
+        ? { id: "draft", type: "goal", x: point.x, y: point.y, w: 0, h: 0 }
+        : { id: "draft", type: "zone", x: point.x, y: point.y, w: 0, h: 0 };
+    setDraft(item);
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      /* Drag still tracks while the pointer stays over the pitch. */
+    }
+  }
+
+  function onBackgroundMove(event: React.PointerEvent) {
+    if (!draft || (draft.type !== "goal" && draft.type !== "zone" && draft.type !== "arrow")) return;
+    const point = localPoint(event);
+    if (draft.type === "arrow") {
+      setDraft({ ...draft, x2: point.x, y2: point.y });
+      return;
+    }
+    setDraft({ ...draft, w: point.x - draft.x, h: point.y - draft.y });
+  }
+
+  function onBackgroundUp() {
+    if (!draft || draft.type === "arrow") return;
+    if (draft.type !== "goal" && draft.type !== "zone") return;
+    const w = draft.w;
+    const h = draft.h;
+    const x = w < 0 ? draft.x + w : draft.x;
+    const y = h < 0 ? draft.y + h : draft.y;
+    const width = Math.abs(w);
+    const height = Math.abs(h);
+    setDraft(null);
+    if (width < 3 || height < 3) return;
+    const item: PitchItem = { ...draft, id: newId(), x, y, w: width, h: height };
+    commit([...items, item]);
+    setSelected(item.id);
+    setTool("select");
+  }
+
+  function onItemDown(event: React.PointerEvent, item: PitchItem) {
+    event.stopPropagation();
+    if (!editing || tool !== "select") return;
+    setSelected(item.id);
+    const point = localPoint(event);
+    drag.current = { id: item.id, x: point.x, y: point.y, item };
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      /* Drag still tracks while the pointer stays over the pitch. */
+    }
+  }
+
+  function onItemMove(event: React.PointerEvent) {
+    const active = drag.current;
+    if (!active) return;
+    const point = localPoint(event);
+    const dx = point.x - active.x;
+    const dy = point.y - active.y;
+    setItems((current) => {
+      const next = current.map((item) => {
+        if (item.id !== active.id) return item;
+        if (item.type === "player" || item.type === "ball" || item.type === "cone") {
+          return { ...item, x: clamp(active.item.x + dx), y: clamp(active.item.y + dy) };
+        }
+        if (item.type === "goal" || item.type === "zone") {
+          const origin = active.item;
+          if (origin.type !== "goal" && origin.type !== "zone") return item;
+          return { ...item, x: clamp(origin.x + dx), y: clamp(origin.y + dy) };
+        }
+        const origin = active.item;
+        if (origin.type !== "line" && origin.type !== "arrow") return item;
+        return {
+          ...item,
+          x: clamp(origin.x + dx),
+          y: clamp(origin.y + dy),
+          x2: clamp(origin.x2 + dx),
+          y2: clamp(origin.y2 + dy),
+        };
+      });
+      latest.current = next;
+      return next;
+    });
+  }
+
+  function onItemUp() {
+    if (!drag.current) return;
+    drag.current = null;
+    writePitchOverride(slug, latest.current);
+  }
+
+  function removeSelected() {
+    if (!selected) return;
+    commit(items.filter((item) => item.id !== selected));
+    setSelected(null);
+  }
+
+  function recolor(next: BibColor) {
+    setColor(next);
+    if (!selected) return;
+    commit(
+      items.map((item) => (item.id === selected && item.type === "player" ? { ...item, color: next } : item)),
+    );
+  }
+
+  function reset() {
+    clearPitchOverride(slug);
+    setItems(layout.items);
+    setSelected(null);
+  }
+
+  const shown = draft ? [...items, draft] : items;
+  const ratio = layout.shape === "diamond" ? 1 : layout.ratio || 1.45;
+  const empty = items.length === 0;
+  const counts = countItems(items);
+
+  return (
+    <section className="min-w-0 rounded-card border border-line bg-surface p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 className="font-display text-sm font-bold tracking-widest text-muted uppercase">Pitch</h2>
+          <p className="mt-1 text-sm text-muted">{counts || "Nothing mapped yet"}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setEditing((value) => !value);
+            setTrace(false);
+            setTool("select");
+            setDraft(null);
+            arrowStart.current = null;
+          }}
+          className={
+            editing
+              ? "min-h-11 rounded-full bg-ink px-4 text-sm font-semibold text-surface"
+              : "min-h-11 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink"
+          }
+        >
+          {editing ? "Done" : empty ? "Map this pitch" : "Edit pitch"}
+        </button>
+      </div>
+
+      {editing ? (
+        <p className="mt-2 text-sm text-pretty text-muted">
+          Drag a marker to correct it. Add what the scan missed. Trace puts the original diagram underneath. Changes
+          stay on this device.
+        </p>
+      ) : null}
+
+      <div className="relative mt-3 overflow-hidden rounded-lg" style={{ aspectRatio: ratio }}>
+        {trace && layout.trace ? (
+          <img src={layout.trace} alt="" className="absolute inset-0 h-full w-full object-fill" />
+        ) : null}
+        <svg
+          ref={svgRef}
+          viewBox="0 0 100 100"
+          className="absolute inset-0 h-full w-full touch-none"
+          onPointerDown={onBackgroundDown}
+          onPointerMove={onBackgroundMove}
+          onPointerUp={onBackgroundUp}
+        >
+          <PitchSurface shape={layout.shape} ghost={trace && Boolean(layout.trace)} patternId={`${slug}-grass`} />
+          {shown.map((item) => (
+            <PitchMark
+              key={item.id}
+              item={item}
+              selected={item.id === selected && editing}
+              ghost={trace && Boolean(layout.trace)}
+              netId={`${slug}-grass-net`}
+              markerId={`${slug}-${item.id}`}
+              onPointerDown={(event) => onItemDown(event, item)}
+              onPointerMove={onItemMove}
+              onPointerUp={onItemUp}
+            />
+          ))}
+        </svg>
+      </div>
+
+      {editing ? (
+        <div className="mt-3 space-y-3">
+          <div className="max-w-full overflow-x-auto">
+            <div className="flex w-max gap-2">
+            {TOOLS.map((entry) => (
+              <button
+                key={entry.id}
+                type="button"
+                aria-pressed={tool === entry.id}
+                onClick={() => {
+                  setTool(entry.id);
+                  arrowStart.current = null;
+                  setDraft(null);
+                }}
+                className={
+                  tool === entry.id
+                    ? "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-3 text-sm font-semibold text-surface"
+                    : "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line px-3 text-sm font-medium text-ink"
+                }
+              >
+                <ToolIcon tool={entry.id} />
+                {entry.label}
+              </button>
+            ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {BIB_COLORS.map((bib) => (
+              <button
+                key={bib}
+                type="button"
+                aria-label={bib}
+                onClick={() => recolor(bib)}
+                className="size-11 rounded-full border-2"
+                style={{
+                  background: bibFill(bib),
+                  borderColor: color === bib ? "var(--color-ink)" : "var(--color-line)",
+                }}
+              />
+            ))}
+            <button
+              type="button"
+              onClick={() => setTrace((value) => !value)}
+              disabled={!layout.trace}
+              className={
+                trace
+                  ? "inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-3 text-sm font-semibold text-accent-ink"
+                  : "inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-3 text-sm font-medium text-ink disabled:opacity-40"
+              }
+            >
+              <Scan className="size-4" aria-hidden="true" />
+              Trace
+            </button>
+            <button
+              type="button"
+              onClick={removeSelected}
+              disabled={!selected}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-3 text-sm font-medium text-ink disabled:opacity-40"
+            >
+              <Trash2 className="size-4" aria-hidden="true" />
+              Delete
+            </button>
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-3 text-sm font-medium text-ink"
+            >
+              <RotateCcw className="size-4" aria-hidden="true" />
+              Reset
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function ToolIcon({ tool }: { tool: Tool }) {
+  const className = "size-4";
+  if (tool === "select") return <MousePointer2 className={className} aria-hidden="true" />;
+  if (tool === "player") return <Circle className={className} aria-hidden="true" />;
+  if (tool === "ball") return <Circle className={`${className} fill-current`} aria-hidden="true" />;
+  if (tool === "cone") return <Triangle className={className} aria-hidden="true" />;
+  if (tool === "goal" || tool === "zone") return <Square className={className} aria-hidden="true" />;
+  if (tool === "arrow") return <ArrowRight className={className} aria-hidden="true" />;
+  return <Minus className={className} aria-hidden="true" />;
+}
+
+function countItems(items: PitchItem[]) {
+  const labels: [PitchItem["type"], string, string][] = [
+    ["player", "player", "players"],
+    ["ball", "ball", "balls"],
+    ["cone", "cone", "cones"],
+    ["goal", "goal", "goals"],
+    ["zone", "zone", "zones"],
+    ["arrow", "arrow", "arrows"],
+    ["line", "line", "lines"],
+  ];
+  return labels
+    .map(([type, one, many]) => {
+      const count = items.filter((item) => item.type === type).length;
+      if (!count) return "";
+      return `${count} ${count === 1 ? one : many}`;
+    })
+    .filter(Boolean)
+    .join(" · ");
+}
+
+function PitchSurface({
+  shape,
+  ghost,
+  patternId,
+}: {
+  shape: DrillLayout["shape"];
+  ghost: boolean;
+  patternId: string;
+}) {
+  const fill = ghost ? "transparent" : `url(#${patternId})`;
+  const edge = (
+    <defs>
+      <pattern id={patternId} width="7" height="100" patternUnits="userSpaceOnUse">
+        <rect width="7" height="100" fill="var(--color-pitch)" />
+        <rect width="3.5" height="100" fill="var(--color-pitch-stripe)" />
+      </pattern>
+      <pattern id={`${patternId}-net`} width="1.8" height="1.8" patternUnits="userSpaceOnUse">
+        <path d="M0 1.8 L1.8 0 M0 0 L1.8 1.8" stroke="var(--color-pitch-line)" strokeWidth="0.12" />
+      </pattern>
+    </defs>
+  );
+  if (shape === "diamond") {
+    return (
+      <g>
+        {edge}
+        <polygon points="50,1.5 98.5,50 50,98.5 1.5,50" fill={fill} stroke="var(--color-pitch-line)" strokeWidth="0.8" />
+      </g>
+    );
+  }
+  return (
+    <g>
+      {edge}
+      <rect x="0.6" y="0.6" width="98.8" height="98.8" rx="1.2" fill={fill} stroke="var(--color-pitch-line)" strokeWidth="0.8" />
+    </g>
+  );
+}
+
+function PitchMark({
+  item,
+  selected,
+  ghost,
+  netId,
+  markerId,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+}: {
+  item: PitchItem;
+  selected: boolean;
+  ghost: boolean;
+  netId: string;
+  markerId: string;
+  onPointerDown: (event: React.PointerEvent) => void;
+  onPointerMove: (event: React.PointerEvent) => void;
+  onPointerUp: (event: React.PointerEvent) => void;
+}) {
+  const ring = selected ? "var(--color-accent)" : "var(--color-pitch-line)";
+  const handlers = { onPointerDown, onPointerMove, onPointerUp };
+  if (item.type === "player") {
+    return (
+      <g {...handlers}>
+        <circle cx={item.x} cy={item.y} r="4.4" fill="transparent" />
+        {ghost ? null : (
+          <ellipse cx={item.x} cy={item.y + 2.5} rx="2.1" ry="0.65" fill="var(--color-pitch-deep)" opacity="0.45" />
+        )}
+        <circle cx={item.x} cy={item.y} r="3.05" fill={bibFill(item.color)} stroke={ring} strokeWidth={selected ? 0.7 : 0.4} />
+        {item.label ? (
+          <text x={item.x} y={item.y + 0.9} textAnchor="middle" fontSize="2.2" fontWeight="700" fill="var(--color-ink)">
+            {item.label}
+          </text>
+        ) : null}
+      </g>
+    );
+  }
+  if (item.type === "ball") {
+    return (
+      <g {...handlers}>
+        <circle cx={item.x} cy={item.y} r="3" fill="transparent" />
+        <circle cx={item.x} cy={item.y} r="1.65" fill="var(--color-bib-white)" stroke="var(--color-ink)" strokeWidth="0.28" />
+        <circle cx={item.x} cy={item.y} r="0.45" fill="var(--color-ink)" />
+      </g>
+    );
+  }
+  if (item.type === "cone") {
+    return (
+      <polygon
+        {...handlers}
+        points={`${item.x},${item.y - 2.5} ${item.x - 1.8},${item.y + 1.7} ${item.x + 1.8},${item.y + 1.7}`}
+        fill="var(--color-bib-orange)"
+        stroke={ring}
+        strokeWidth="0.3"
+      />
+    );
+  }
+  if (item.type === "goal") {
+    return (
+      <g {...handlers}>
+        <rect
+          x={item.x}
+          y={item.y}
+          width={item.w}
+          height={item.h}
+          fill={`url(#${netId})`}
+          stroke="var(--color-pitch-line)"
+          strokeWidth="0.7"
+        />
+        {selected ? (
+          <rect x={item.x} y={item.y} width={item.w} height={item.h} fill="none" stroke="var(--color-accent)" strokeWidth="0.8" />
+        ) : null}
+      </g>
+    );
+  }
+  if (item.type === "zone") {
+    return (
+      <rect
+        {...handlers}
+        x={item.x}
+        y={item.y}
+        width={item.w}
+        height={item.h}
+        fill="var(--color-pitch-line)"
+        fillOpacity="0.08"
+        stroke={selected ? "var(--color-accent)" : "var(--color-pitch-line)"}
+        strokeWidth="0.55"
+        strokeDasharray="1.6 1.1"
+      />
+    );
+  }
+  const stroke = selected ? "var(--color-accent)" : item.type === "arrow" ? "var(--color-accent)" : "var(--color-pitch-line)";
+  return (
+    <g {...handlers}>
+      <line
+        x1={item.x}
+        y1={item.y}
+        x2={item.x2}
+        y2={item.y2}
+        stroke="transparent"
+        strokeWidth="3"
+      />
+      <line
+        x1={item.x}
+        y1={item.y}
+        x2={item.x2}
+        y2={item.y2}
+        stroke={stroke}
+        strokeWidth="0.7"
+        strokeDasharray={item.type === "line" ? "1.4 0.9" : undefined}
+        markerEnd={item.type === "arrow" ? `url(#${markerId})` : undefined}
+      />
+      {item.type === "arrow" ? (
+        <defs>
+          <marker id={markerId} markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+            <path d="M0,0 L5,2.5 L0,5 Z" fill={stroke} />
+          </marker>
+        </defs>
+      ) : null}
+    </g>
+  );
+}

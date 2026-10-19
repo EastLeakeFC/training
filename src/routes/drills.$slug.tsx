@@ -1,0 +1,104 @@
+import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import { CoachingNotes } from "@/components/coaching-notes";
+import { PitchBoard } from "@/components/pitch-board";
+import { SiteHeader } from "@/components/site-header";
+import {
+  defaultSearch,
+  displayName,
+  elementLabel,
+  findDrill,
+  parseBoardSearch,
+  phaseHeading,
+  selectedIds,
+} from "@/lib/catalog";
+import { layoutFor } from "@/lib/pitch";
+
+export const Route = createFileRoute("/drills/$slug")({
+  validateSearch: parseBoardSearch,
+  search: {
+    middlewares: [stripSearchParams(defaultSearch)],
+  },
+  component: DrillPage,
+});
+
+function DrillPage() {
+  const { slug } = Route.useParams();
+  const search = Route.useSearch();
+  const drill = findDrill(slug);
+  const selected = selectedIds(search);
+  const layout = drill ? layoutFor(slug) : null;
+
+  return (
+    <div className="min-h-screen">
+      <SiteHeader />
+      <main className="mx-auto max-w-5xl px-4 pt-4 pb-16">
+        <Link
+          to="/"
+          search={search}
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          Back to shortlist
+        </Link>
+
+        {!drill || !layout ? (
+          <div className="mt-6 rounded-card border border-line bg-surface px-5 py-8">
+            <h1 className="font-display text-2xl font-bold">That drill isn’t in the catalogue</h1>
+            <p className="mt-2 text-muted">It may have been renamed. Head back and pick from the shortlist.</p>
+          </div>
+        ) : (
+          <>
+            <p className="mt-4 text-xs font-semibold tracking-widest text-accent uppercase">
+              {phaseHeading(drill.phase)}
+            </p>
+            <h1 className="mt-1 font-display text-3xl font-extrabold text-balance sm:text-4xl">
+              {displayName(drill.short)}
+            </h1>
+            {drill.elements.length > 0 ? (
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {drill.elements.map((id) => {
+                  const on = selected.includes(id);
+                  return (
+                    <li
+                      key={id}
+                      className={
+                        on
+                          ? "rounded-full bg-accent px-3 py-2 text-sm font-semibold text-accent-ink"
+                          : "rounded-full border border-line bg-surface px-3 py-2 text-sm font-medium text-ink"
+                      }
+                    >
+                      {elementLabel(id)}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="mt-4 text-sm text-muted">This drill has no coaching elements tagged yet.</p>
+            )}
+
+            <div className="mt-6 grid items-start gap-4 lg:grid-cols-2">
+              <div className="min-w-0 lg:sticky lg:top-4">
+                <PitchBoard slug={slug} layout={layout} />
+              </div>
+              <div className="min-w-0">
+                <CoachingNotes notes={layout.notes} />
+              </div>
+            </div>
+
+            {drill.images.length > 0 ? (
+              <details className="mt-4 rounded-card border border-line bg-surface px-4 py-3" open={layout.notes.length === 0}>
+                <summary className="min-h-11 cursor-pointer text-sm font-semibold">Original sheet</summary>
+                <div className="mt-3 space-y-3">
+                  {drill.images.map((src) => (
+                    <img key={src} src={src} alt={`${displayName(drill.short)} original sheet`} className="w-full" />
+                  ))}
+                </div>
+              </details>
+            ) : null}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

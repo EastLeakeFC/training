@@ -1,0 +1,76 @@
+# East Leake Training
+
+Private coaching board for East Leake FC. Pick what you want to work on, and the catalogue shortlists the drills that train it.
+
+The club workbook is the source. Each drill is tagged with the same coaching elements, and the sheets have been turned into a pitch you can edit plus the coaching card in normal text. The original scan stays on the drill page.
+
+## Using it
+
+1. Tap a principle or a technique. The shortlist keeps drills tagged with that element.
+2. Tap another. By default a drill has to match **all** of them. Switch to **any** if you want the wider list, ranked by how many tags overlap.
+3. Narrow it with the search box or by phase: arrival, game related, or advanced.
+4. Open a drill. The pitch is drawn in club colours. The card beside it is the wording from the sheet: organisation, description, scoring, progressions, and the rest.
+5. **Edit pitch** if a marker is off. Drag what is there, or add a player, ball, cone, goal, zone, or arrow. Recolour a bib by selecting a player and tapping a colour. **Trace** lays the original diagram underneath. **Reset** puts the mapped version back.
+6. Open **Original sheet** if you want the scan.
+
+Pitch edits are saved in this browser only (`localStorage`, key `elfc-pitch:<slug>`). There are no accounts, and nothing is written to a database.
+
+## Run it
+
+Node 22.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open [http://localhost:8080](http://localhost:8080).
+
+`npm run typecheck` and `npm run build` check the project. Sign-in stays off. That flag lives in `.grok/app-env.json` (`VITE_AUTH_ENABLED` is `false`). Do not set a `DATABASE_URL` unless you mean to turn accounts on.
+
+## What is in the repo
+
+| Path | What it is |
+| --- | --- |
+| `src/data/drills.json` | The catalogue. 104 drills, their phase, and the elements tagged on each one. |
+| `src/data/layouts.json` | The mapped pitch (players, goals, zones, shape) and the coaching text read off the sheets. |
+| `public/drills/` | Original sheet images, plus a pitch crop used by Trace. |
+| `public/crest.webp` | Club crest. |
+| `attachments/` | The workbook the catalogue was converted from. |
+
+A drill’s phase comes from its name: arrival activities, game related practice, or advanced game related practice.
+
+The elements match the spreadsheet columns:
+
+- **Principles, attack.** Penetration, creating space, movement, creativity, control and restraint.
+- **Principles, defend.** Delay, cover and balance, support, press, compactness.
+- **Technical, attack.** Passing, receiving, turning, dribbling, finishing.
+- **Technical, defend.** Marking, intercepting, pressing, covering.
+
+Choosing several elements filters with AND. That is the same idea as the workbook macros, which kept rows where the chosen column was 1.
+
+## The pitch maps
+
+Coloured dots on a diagram become players. Boxes become zones. Goals become goals. A diamond-shaped area stays a diamond.
+
+Straight PowerPoint pitches map cleanly (Team Tag, Build or Break). Sheets with two pitches, hatched goals, or a lot of arrows are a starting point. Use Edit pitch and Trace to correct them. A few sheets had no coaching card we could read, and One Direction has no diagram in the workbook. The original image is on the page when there is one.
+
+The wording was read from the sheet images, so the odd line is still a little rough. The card is easier to scan than the scan itself.
+
+## Rebuilding the data
+
+You do not need these to run the board. They are how the workbook became the files above.
+
+```bash
+python3 scripts/extract-drills.py
+python3 scripts/extract-pitches.py
+python3 scripts/crop-notes.py
+node scripts/reocr-notes.mjs
+node scripts/tidy-notes.mjs
+```
+
+`extract-drills.py` expects the workbook at `attachments/FOOTBALL TRAINING FOR WEBSITE CONVERSION.xlsm`. Pitch detection needs Python with Pillow, numpy, and scipy. The notes scripts use `tesseract.js`, which is already a dependency.
+
+## Stack
+
+[TanStack Start](https://tanstack.com/start), React 19, and Tailwind CSS 4. Type is Plus Jakarta Sans for headings and Inter for body. The colours follow the club site: near-black `#0d0d0d`, orange `#f37b01`, warm off-white `#f6f4f1`.
