@@ -22,7 +22,7 @@ export type PitchItem =
   /** A goal at an angle: centre, width, depth and rotation in degrees. */
   | { id: string; type: "minigoal"; x: number; y: number; w: number; h: number; angle: number }
   /** A circular or oval playing area, drawn by its bounding box. */
-  | { id: string; type: "ring"; x: number; y: number; w: number; h: number; dashed?: boolean }
+  | { id: string; type: "ring"; x: number; y: number; w: number; h: number; dashed?: boolean; tone?: LineTone; fill?: boolean }
   | {
       id: string;
       type: "line";

@@ -634,8 +634,9 @@ function PitchMark({
         cy={item.y + item.h / 2}
         rx={item.w / 2}
         ry={item.h / 2}
-        fill="none"
-        stroke={selected ? "var(--color-accent)" : "var(--color-pitch-line)"}
+        fill={item.fill ? lineStroke(item.tone, "light") : "none"}
+        fillOpacity={item.fill ? (item.tone && item.tone !== "light" ? 0.55 : 0.3) : undefined}
+        stroke={selected ? "var(--color-accent)" : item.tone ? lineStroke(item.tone, "light") : "var(--color-pitch-line)"}
         strokeWidth="0.45"
         strokeDasharray={item.dashed ? "1.4 0.9" : undefined}
       />

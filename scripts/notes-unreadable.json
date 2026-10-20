@@ -58,12 +58,15 @@
    }
   ]
  },
- "advanced-game-related-practice-50p-challenge": [
-  {
-   "heading": "Start",
-   "text": "gate/goal."
-  }
- ],
+ "advanced-game-related-practice-50p-challenge": {
+  "replaced_by": "scripts/notes-overrides.json (hand transcription of the sheet image)",
+  "ocr": [
+   {
+    "heading": "Start",
+    "text": "gate/goal."
+   }
+  ]
+ },
  "advanced-game-related-practice-the-clock-face": [
   {
    "heading": "Progressions",
@@ -180,36 +183,39 @@
    "text": "on"
   }
  ],
- "advanced-game-related-practice-juggernought": [
-  {
-   "heading": "How to run it",
-   "text": "G% ® ° fr —"
-  },
-  {
-   "heading": "How to run it",
-   "text": "TE —"
-  },
-  {
-   "heading": "How to run it",
-   "text": "Ld Challenges:"
-  },
-  {
-   "heading": "How to run it",
-   "text": "<< a 2 Fp — f . Bh ro ta"
-  },
-  {
-   "heading": "How to run it",
-   "text": "° ee ere"
-  },
-  {
-   "heading": "How to run it",
-   "text": "Eat"
-  },
-  {
-   "heading": "How to run it",
-   "text": "bs"
-  }
- ],
+ "advanced-game-related-practice-juggernought": {
+  "replaced_by": "scripts/notes-overrides.json (hand transcription of the sheet image)",
+  "ocr": [
+   {
+    "heading": "How to run it",
+    "text": "G% ® ° fr —"
+   },
+   {
+    "heading": "How to run it",
+    "text": "TE —"
+   },
+   {
+    "heading": "How to run it",
+    "text": "Ld Challenges:"
+   },
+   {
+    "heading": "How to run it",
+    "text": "<< a 2 Fp — f . Bh ro ta"
+   },
+   {
+    "heading": "How to run it",
+    "text": "° ee ere"
+   },
+   {
+    "heading": "How to run it",
+    "text": "Eat"
+   },
+   {
+    "heading": "How to run it",
+    "text": "bs"
+   }
+  ]
+ },
  "advanced-game-related-practice-ready-aim-fire": [
   {
    "heading": "How to run it",
@@ -254,10 +260,13 @@
    "text": "Sai"
   }
  ],
- "advanced-game-related-practice-organised-chaos": [
-  {
-   "heading": "Progressions",
-   "text": "PY opportunity"
-  }
- ]
+ "advanced-game-related-practice-organised-chaos": {
+  "replaced_by": "scripts/notes-overrides.json (hand transcription of the sheet image)",
+  "ocr": [
+   {
+    "heading": "Progressions",
+    "text": "PY opportunity"
+   }
+  ]
+ }
 }
