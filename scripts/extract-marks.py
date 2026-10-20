@@ -450,7 +450,7 @@ def main():
                     "shape": extra.get("shape", "rect"),
                     "ratio": extra["ratio"],
                     "trace": extra.get("trace"),
-                    "title": extra.get("title"),
+                    **({"title": extra["title"]} if extra.get("title") else {}),
                     "items": [dict(item, id=f"d{n}h{index}") for index, item in enumerate(extra["items"])],
                 }
                 for n, extra in enumerate(fix["diagrams"])
@@ -461,6 +461,8 @@ def main():
                 target["trace"] = first.get("trace")
                 if first.get("title"):
                     target["title"] = first["title"]
+                else:
+                    target.pop("title", None)
             target["pitch"] = True
         report[slug] = {"hand": len(added)}
     LAYOUTS.write_text(json.dumps(layouts, separators=(",", ":"), ensure_ascii=False))
