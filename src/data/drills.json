@@ -459,7 +459,7 @@
     {
       "slug": "arrival-activities-pass-and-move",
       "name": "ARRIVAL ACTIVITIES - PASS & MOVE",
-      "short": "PASS & MOVE",
+      "short": "PASS & MOVE (ARRIVAL)",
       "phase": "arrival",
       "elements": [
         "movement",
@@ -629,7 +629,7 @@
     {
       "slug": "game-related-practice-break-out",
       "name": "GAME RELATED PRACTICE - BREAK-OUT'",
-      "short": "BREAK-OUT'",
+      "short": "BREAK-OUT",
       "phase": "game",
       "elements": [
         "creating-space",
@@ -837,7 +837,7 @@
     {
       "slug": "game-related-practice-break-out-2",
       "name": "GAME RELATED PRACTICE - BREAK-OUT",
-      "short": "BREAK-OUT",
+      "short": "BREAK-OUT 2",
       "phase": "game",
       "elements": [
         "control",
@@ -881,7 +881,7 @@
     {
       "slug": "game-related-practice-build-or-break2",
       "name": "GAME RELATED PRACTICE - BUILD OR BREAK2",
-      "short": "BUILD OR BREAK2",
+      "short": "BUILD OR BREAK 2",
       "phase": "game",
       "elements": [
         "movement",
@@ -937,7 +937,9 @@
         "intercepting",
         "pressing"
       ],
-      "images": []
+      "images": [
+        "/drills/advanced-game-related-practice-one-direction/1.png"
+      ]
     },
     {
       "slug": "advanced-game-related-practice-housebreaker",
@@ -1199,7 +1201,7 @@
     {
       "slug": "advanced-game-related-practice-pass-and-move",
       "name": "ADVANCED GAME RELATED PRACTICE - PASS & MOVE",
-      "short": "PASS & MOVE",
+      "short": "PASS & MOVE (ADVANCED)",
       "phase": "advanced",
       "elements": [
         "creating-space",
@@ -1637,7 +1639,7 @@
     {
       "slug": "advanced-game-related-practice-juggernought",
       "name": "ADVANCED GAME RELATED PRACTICE - JUGGERNOUGHT",
-      "short": "JUGGERNOUGHT",
+      "short": "JUGGERNAUT",
       "phase": "advanced",
       "elements": [
         "movement",
@@ -1786,7 +1788,7 @@
     {
       "slug": "advanced-game-related-practice-breakoiut",
       "name": "ADVANCED GAME RELATED PRACTICE - BREAKOIUT",
-      "short": "BREAKOIUT",
+      "short": "BREAKOUT 2",
       "phase": "advanced",
       "elements": [
         "movement",

@@ -2,6 +2,8 @@
 """Extract coaching drills and pitch diagrams from the training workbook."""
 
 import html
+import subprocess
+import tempfile
 import json
 import os
 import re
@@ -10,7 +12,11 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-SRC = "/workspace/attachments/FOOTBALL TRAINING FOR WEBSITE CONVERSION.xlsm"
+REPO = Path(__file__).resolve().parent.parent
+SRC = str(REPO / "attachments" / "FOOTBALL TRAINING FOR WEBSITE CONVERSION.xlsm")
+# EMF drawings (One Direction's whole sheet is one) are not web images. A
+# converted PNG committed here is used first; otherwise LibreOffice converts it.
+EMF_PNG = REPO / "attachments" / "emf-png"
 NSM = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 RNS = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 
@@ -37,6 +43,19 @@ ELEMENTS = [
 ]
 
 
+# Display names fixed by hand (typos and duplicate names in the Data sheet).
+# Keyed by slug so slugs and links stay the same.
+NAME_OVERRIDES = {
+    "game-related-practice-break-out": "BREAK-OUT",
+    "game-related-practice-break-out-2": "BREAK-OUT 2",
+    "advanced-game-related-practice-breakoiut": "BREAKOUT 2",
+    "advanced-game-related-practice-juggernought": "JUGGERNAUT",
+    "game-related-practice-build-or-break2": "BUILD OR BREAK 2",
+    "arrival-activities-pass-and-move": "PASS & MOVE (ARRIVAL)",
+    "advanced-game-related-practice-pass-and-move": "PASS & MOVE (ADVANCED)",
+}
+
+
 def unescape(value: str) -> str:
     return html.unescape(value).replace("''", "'")
 
@@ -47,6 +66,28 @@ def col_idx(ref: str) -> int:
     for char in match.group(1):
         number = number * 26 + ord(char) - 64
     return number
+
+
+def emf_to_png(archive, path: str):
+    """PNG bytes for an EMF in the workbook, or None if it cannot be converted."""
+    committed = EMF_PNG / (Path(path).stem + ".png")
+    if committed.exists():
+        return committed.read_bytes()
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / Path(path).name
+        src.write_bytes(archive.read(path))
+        try:
+            subprocess.run(
+                ["soffice", "--headless", "--convert-to", "png", "--outdir", tmp, str(src)],
+                check=True,
+                capture_output=True,
+                timeout=120,
+            )
+        except (OSError, subprocess.SubprocessError):
+            print("could not convert", path, "- commit a PNG to", EMF_PNG)
+            return None
+        out = src.with_suffix(".png")
+        return out.read_bytes() if out.exists() else None
 
 
 def slugify(name: str) -> str:
@@ -121,7 +162,7 @@ def main() -> None:
             {
                 "slug": slug,
                 "name": name.strip(),
-                "short": name.split(" - ", 1)[-1].strip(),
+                "short": NAME_OVERRIDES.get(slug, name.split(" - ", 1)[-1].strip()),
                 "phase": phase,
                 "sheet": link_by_row.get(index + 4),
                 "elements": elements,
@@ -134,7 +175,7 @@ def main() -> None:
         if target.startswith("worksheets/"):
             name_to_file[name] = target
 
-    out_img = Path("/workspace/public/drills")
+    out_img = REPO / "public" / "drills"
     if out_img.exists():
         shutil.rmtree(out_img)
     out_img.mkdir(parents=True)
@@ -170,10 +211,16 @@ def main() -> None:
                         count = 1
                         for _rid, path in media:
                             ext = os.path.splitext(path)[1].lower()
-                            if ext == ".emf" or path not in archive.namelist():
+                            if path not in archive.namelist():
                                 continue
+                            data = archive.read(path)
+                            if ext in (".emf", ".wmf"):
+                                data = emf_to_png(archive, path)
+                                if data is None:
+                                    continue
+                                ext = ".png"
                             filename = f"{count}{ext}"
-                            (dest / filename).write_bytes(archive.read(path))
+                            (dest / filename).write_bytes(data)
                             images.append(f"/drills/{drill['slug']}/{filename}")
                             count += 1
         drill["images"] = images
@@ -186,7 +233,7 @@ def main() -> None:
         ],
         "drills": drills,
     }
-    out = Path("/workspace/src/data/drills.json")
+    out = REPO / "src" / "data" / "drills.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2))
     print(

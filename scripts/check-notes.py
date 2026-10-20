@@ -41,6 +41,15 @@ def junk_score(line: str) -> float:
     return bad / len(tokens)
 
 
+# OCR reads the sheets' bullet glyphs as « » ® © §. At the start of a line they
+# are a bullet, so show a plain one; mid-line they are left for a hand fix.
+BULLET_GLYPH = re.compile(r"^[\u00ab\u00bb\u00ae\u00a9\u00a7]+\s*")
+
+
+def tidy_bullet(line: str) -> str:
+    return BULLET_GLYPH.sub("\u2022 ", line) if BULLET_GLYPH.match(line) else line
+
+
 def is_junk(line: str) -> bool:
     letters = sum(ch.isalpha() for ch in line)
     if len(line.strip()) < 4:
@@ -76,7 +85,7 @@ def main():
                         if isinstance(bucket, list) and entry not in bucket:
                             bucket.append(entry)
                         continue
-                    keep.append(line)
+                    keep.append(tidy_bullet(line) if strip else line)
                 if strip:
                     section[key] = keep
         if strip:

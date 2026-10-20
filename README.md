@@ -53,7 +53,7 @@ Choosing several elements filters with AND. That is the same idea as the workboo
 
 Coloured dots on a diagram become players. Boxes become zones. Goals become goals. A diamond-shaped area stays a diamond.
 
-Straight PowerPoint pitches map cleanly (Team Tag, Build or Break). Sheets with two pitches, hatched goals, or a lot of arrows are a starting point. Use Edit pitch and Trace to correct them. A few sheets had no coaching card we could read, and One Direction has no diagram in the workbook. The original image is on the page when there is one.
+Straight PowerPoint pitches map cleanly (Team Tag, Build or Break). Sheets with two pitches, hatched goals, or a lot of arrows are a starting point. Use Edit pitch and Trace to correct them. Coaching cards the OCR could not read cleanly are typed up by hand in `scripts/notes-overrides.json`, and drill names that needed fixing are in `NAME_OVERRIDES` in `scripts/extract-drills.py`. One Direction's sheet is an EMF drawing; `extract-drills.py` uses the converted PNG in `attachments/emf-png/` (or converts it with LibreOffice if that file is missing). The original image is on every drill page.
 
 The wording was read from the sheet images, so the odd line is still a little rough. The card is easier to scan than the scan itself.
 
