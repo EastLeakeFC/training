@@ -21,6 +21,7 @@ import {
   readPitchOverride,
   writePitchOverride,
   type BibColor,
+  type Diagram,
   type DrillLayout,
   type PitchItem,
 } from "@/lib/pitch";
@@ -47,7 +48,44 @@ function clamp(value: number) {
   return Math.min(100, Math.max(0, value));
 }
 
-export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout }) {
+/** Room around the pitch so markers on the touchline or in a corner draw in full. */
+const EDGE = 4;
+
+/**
+ * Items are stored in pitch percent (0–100 on both axes). The board draws them in
+ * a viewBox that is `100 * ratio` wide, so the pitch keeps the sheet's shape and
+ * players stay round. Only x-like values scale.
+ */
+function toView(item: PitchItem, ratio: number): PitchItem {
+  const k = ratio;
+  switch (item.type) {
+    case "player":
+    case "ball":
+    case "cone":
+      return { ...item, x: item.x * k };
+    case "goal":
+    case "zone":
+    case "ring":
+      return { ...item, x: item.x * k, w: item.w * k };
+    case "line":
+      return { ...item, x: item.x * k, x2: item.x2 * k };
+    case "arrow":
+      return {
+        ...item,
+        x: item.x * k,
+        x2: item.x2 * k,
+        ...(item.cx !== undefined ? { cx: item.cx * k } : {}),
+      };
+    case "outline":
+      return { ...item, points: item.points.map(([x, y]) => [x * k, y] as [number, number]) };
+    case "minigoal":
+      return { ...item, x: item.x * k };
+    default:
+      return item;
+  }
+}
+
+export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diagram; title?: string }) {
   const [items, setItems] = useState<PitchItem[]>(layout.items);
   const [editing, setEditing] = useState(false);
   const [tool, setTool] = useState<Tool>("select");
@@ -60,6 +98,7 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
   const latest = useRef(items);
   const arrowStart = useRef<{ x: number; y: number } | null>(null);
   latest.current = items;
+  const viewRatio = useRef(1);
 
   useEffect(() => {
     const saved = readPitchOverride(slug);
@@ -85,7 +124,7 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
     point.x = event.clientX;
     point.y = event.clientY;
     const local = point.matrixTransform(matrix.inverse());
-    return { x: clamp(local.x), y: clamp(local.y) };
+    return { x: clamp(local.x / viewRatio.current), y: clamp(local.y) };
   }
 
   function onBackgroundDown(event: React.PointerEvent) {
@@ -186,12 +225,19 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
     setItems((current) => {
       const next = current.map((item) => {
         if (item.id !== active.id) return item;
-        if (item.type === "player" || item.type === "ball" || item.type === "cone") {
-          return { ...item, x: clamp(active.item.x + dx), y: clamp(active.item.y + dy) };
+        const origin0 = active.item;
+        if (item.type === "outline") {
+          if (origin0.type !== "outline") return item;
+          return { ...item, points: origin0.points.map(([x, y]) => [clamp(x + dx), clamp(y + dy)] as [number, number]) };
         }
-        if (item.type === "goal" || item.type === "zone" || item.type === "ring") {
+        if (origin0.type === "outline") return item;
+        if (item.type === "player" || item.type === "ball" || item.type === "cone") {
+          return { ...item, x: clamp(origin0.x + dx), y: clamp(origin0.y + dy) };
+        }
+        if (item.type === "goal" || item.type === "zone" || item.type === "ring" || item.type === "minigoal") {
           const origin = active.item;
-          if (origin.type !== "goal" && origin.type !== "zone" && origin.type !== "ring") return item;
+          if (origin.type !== "goal" && origin.type !== "zone" && origin.type !== "ring" && origin.type !== "minigoal")
+            return item;
           return { ...item, x: clamp(origin.x + dx), y: clamp(origin.y + dy) };
         }
         const origin = active.item;
@@ -240,6 +286,8 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
 
   const shown = draft ? [...items, draft] : items;
   const ratio = layout.shape === "diamond" ? 1 : layout.ratio || 1.45;
+  viewRatio.current = ratio;
+  const viewWidth = 100 * ratio;
   const empty = items.length === 0;
   const counts = countItems(items);
 
@@ -247,7 +295,7 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
     <section className="min-w-0 rounded-card border border-line bg-surface p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-sm font-bold tracking-widest text-muted uppercase">Pitch</h2>
+          <h2 className="font-display text-sm font-bold tracking-widest text-muted uppercase">{title ?? "Pitch"}</h2>
           <p className="mt-1 text-sm text-muted">{counts || "Nothing mapped yet"}</p>
         </div>
         <button
@@ -276,23 +324,28 @@ export function PitchBoard({ slug, layout }: { slug: string; layout: DrillLayout
         </p>
       ) : null}
 
-      <div className="relative mt-3 overflow-hidden rounded-lg" style={{ aspectRatio: ratio }}>
-        {trace && layout.trace ? (
-          <img src={layout.trace} alt="" className="absolute inset-0 h-full w-full object-fill" />
-        ) : null}
+      <div className="relative mt-3" style={{ aspectRatio: `${viewWidth + EDGE * 2} / ${100 + EDGE * 2}` }}>
         <svg
           ref={svgRef}
-          viewBox="0 0 100 100"
-          className="absolute inset-0 h-full w-full touch-none"
+          viewBox={`${-EDGE} ${-EDGE} ${viewWidth + EDGE * 2} ${100 + EDGE * 2}`}
+          className="absolute inset-0 h-full w-full touch-none overflow-visible"
           onPointerDown={onBackgroundDown}
           onPointerMove={onBackgroundMove}
           onPointerUp={onBackgroundUp}
         >
-          <PitchSurface shape={layout.shape} ghost={trace && Boolean(layout.trace)} patternId={`${slug}-grass`} />
+          {trace && layout.trace ? (
+            <image href={layout.trace} x="0" y="0" width={viewWidth} height="100" preserveAspectRatio="none" />
+          ) : null}
+          <PitchSurface
+            shape={layout.shape}
+            width={viewWidth}
+            ghost={trace && Boolean(layout.trace)}
+            patternId={`${slug}-grass`}
+          />
           {shown.map((item) => (
             <PitchMark
               key={item.id}
-              item={item}
+              item={toView(item, ratio)}
               selected={item.id === selected && editing}
               ghost={trace && Boolean(layout.trace)}
               netId={`${slug}-grass-net`}
@@ -415,10 +468,12 @@ function countItems(items: PitchItem[]) {
 
 function PitchSurface({
   shape,
+  width,
   ghost,
   patternId,
 }: {
   shape: DrillLayout["shape"];
+  width: number;
   ghost: boolean;
   patternId: string;
 }) {
@@ -438,14 +493,28 @@ function PitchSurface({
     return (
       <g>
         {edge}
-        <polygon points="50,1.5 98.5,50 50,98.5 1.5,50" fill={fill} stroke="var(--color-pitch-line)" strokeWidth="0.8" />
+        <polygon
+          points={`${width / 2},1.5 ${width - 1.5},50 ${width / 2},98.5 1.5,50`}
+          fill={fill}
+          stroke="var(--color-pitch-line)"
+          strokeWidth="0.8"
+        />
       </g>
     );
   }
   return (
     <g>
       {edge}
-      <rect x="0.6" y="0.6" width="98.8" height="98.8" rx="1.2" fill={fill} stroke="var(--color-pitch-line)" strokeWidth="0.8" />
+      <rect
+        x="0.6"
+        y="0.6"
+        width={width - 1.2}
+        height="98.8"
+        rx="1.2"
+        fill={fill}
+        stroke="var(--color-pitch-line)"
+        strokeWidth="0.8"
+      />
     </g>
   );
 }
@@ -522,6 +591,38 @@ function PitchMark({
         {selected ? (
           <rect x={item.x} y={item.y} width={item.w} height={item.h} fill="none" stroke="var(--color-accent)" strokeWidth="0.8" />
         ) : null}
+      </g>
+    );
+  }
+  if (item.type === "minigoal") {
+    return (
+      <g {...handlers} transform={`rotate(${item.angle} ${item.x} ${item.y})`}>
+        <rect
+          x={item.x - item.w / 2}
+          y={item.y - item.h / 2}
+          width={item.w}
+          height={item.h}
+          fill={`url(#${netId})`}
+          stroke={selected ? "var(--color-accent)" : "var(--color-pitch-line)"}
+          strokeWidth="0.6"
+        />
+      </g>
+    );
+  }
+  if (item.type === "outline") {
+    const points = item.points.map(([x, y]) => `${x},${y}`).join(" ");
+    const stroke = selected ? "var(--color-accent)" : lineStroke(item.tone, "light");
+    return (
+      <g {...handlers}>
+        <polygon points={points} fill="transparent" stroke="transparent" strokeWidth="2.5" />
+        <polygon
+          points={points}
+          fill={item.fill ? (item.tone && item.tone !== "dark" ? lineStroke(item.tone, "light") : "var(--color-pitch-line)") : "none"}
+          fillOpacity={item.fill ? (item.tone === "light" ? 0.3 : item.tone && item.tone !== "dark" ? 0.5 : 0.08) : undefined}
+          stroke={stroke}
+          strokeWidth="0.5"
+          strokeDasharray={item.dashed ? "1.4 0.9" : undefined}
+        />
       </g>
     );
   }

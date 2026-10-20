@@ -416,11 +416,13 @@ def analyse(slug, layout):
 
 
 def main():
-    only = set(sys.argv[1:])
+    # --overrides-only re-applies scripts/pitch-overrides.json without re-detecting.
+    overrides_only = "--overrides-only" in sys.argv
+    only = {arg for arg in sys.argv[1:] if not arg.startswith("--")}
     layouts = json.loads(LAYOUTS.read_text())
     report = {}
     for slug, layout in layouts.items():
-        if only and slug not in only:
+        if overrides_only or (only and slug not in only):
             continue
         base = [i for i in layout["items"] if i["type"] not in ("arrow", "cone", "line")]
         layout["items"] = base
@@ -434,9 +436,32 @@ def main():
     for slug, fix in overrides.items():
         if slug not in layouts or (only and slug not in only):
             continue
-        keep = [i for i in layouts[slug]["items"] if i["type"] in fix.get("keep", [])]
-        added = [dict(item, id=f"h{index}") for index, item in enumerate(fix["items"])]
-        layouts[slug]["items"] = keep + added
+        target = layouts[slug]
+        keep = [i for i in target["items"] if i["type"] in fix.get("keep", [])]
+        added = [dict(item, id=f"h{index}") for index, item in enumerate(fix.get("items", []))]
+        target["items"] = keep + added
+        for key in ("ratio", "shape", "pitch", "trace"):
+            if key in fix:
+                target[key] = fix[key]
+        # Extra pitches on the same sheet.
+        if "diagrams" in fix:
+            target["diagrams"] = [
+                {
+                    "shape": extra.get("shape", "rect"),
+                    "ratio": extra["ratio"],
+                    "trace": extra.get("trace"),
+                    "title": extra.get("title"),
+                    "items": [dict(item, id=f"d{n}h{index}") for index, item in enumerate(extra["items"])],
+                }
+                for n, extra in enumerate(fix["diagrams"])
+            ]
+            if target["diagrams"] and not target["items"]:
+                first = target["diagrams"].pop(0)
+                target["items"], target["ratio"], target["shape"] = first["items"], first["ratio"], first["shape"]
+                target["trace"] = first.get("trace")
+                if first.get("title"):
+                    target["title"] = first["title"]
+            target["pitch"] = True
         report[slug] = {"hand": len(added)}
     LAYOUTS.write_text(json.dumps(layouts, separators=(",", ":"), ensure_ascii=False))
     print(json.dumps(report, indent=0))

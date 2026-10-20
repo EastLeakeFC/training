@@ -12,7 +12,7 @@ import {
   phaseHeading,
   selectedIds,
 } from "@/lib/catalog";
-import { layoutFor } from "@/lib/pitch";
+import { diagramsFor, layoutFor } from "@/lib/pitch";
 
 export const Route = createFileRoute("/drills/$slug")({
   validateSearch: parseBoardSearch,
@@ -28,7 +28,8 @@ function DrillPage() {
   const drill = findDrill(slug);
   const selected = selectedIds(search);
   const layout = drill ? layoutFor(slug) : null;
-  const showPitch = Boolean(layout?.pitch && layout.items.length > 0);
+  const diagrams = drill && layout && layout.pitch ? diagramsFor(slug, layout) : [];
+  const showPitch = diagrams.length > 0;
 
   return (
     <div className="min-h-screen">
@@ -81,8 +82,15 @@ function DrillPage() {
             <div className={showPitch ? "mt-6 grid items-start gap-4 lg:grid-cols-2" : "mt-6"}>
               {showPitch ? (
                 <div className="min-w-0">
-                  <div className="lg:sticky lg:top-4">
-                    <PitchBoard slug={slug} layout={layout} />
+                  <div className="space-y-4 lg:sticky lg:top-4">
+                    {diagrams.map(({ key, diagram }, index) => (
+                      <PitchBoard
+                        key={key}
+                        slug={key}
+                        layout={diagram}
+                        title={diagram.title ?? (diagrams.length > 1 ? `Pitch ${index + 1}` : undefined)}
+                      />
+                    ))}
                   </div>
                   <OriginalDiagram
                     name={displayName(drill.short)}
