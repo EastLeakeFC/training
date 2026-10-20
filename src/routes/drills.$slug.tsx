@@ -11,8 +11,19 @@ import {
   parseBoardSearch,
   phaseHeading,
   selectedIds,
+  type BoardSearch,
 } from "@/lib/catalog";
 import { diagramsFor, layoutFor } from "@/lib/pitch";
+
+/**
+ * A pill opens the shortlist with just that element picked (`?e=<id>`). The
+ * theme and the coach's part-of-session and match settings carry over, the
+ * same way the nav brand and Drills link keep them; the text search is
+ * cleared so it can't hide the drills the pill points at.
+ */
+const filterBy =
+  (id: string) =>
+  (prev: Partial<BoardSearch>): BoardSearch => ({ ...defaultSearch, ...prev, e: id, q: "" });
 
 export const Route = createFileRoute("/drills/$slug")({
   validateSearch: parseBoardSearch,
@@ -58,19 +69,23 @@ function DrillPage() {
               {displayName(drill.short)}
             </h1>
             {drill.elements.length > 0 ? (
-              <ul className="mt-4 flex flex-wrap gap-2">
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Coaching elements">
                 {drill.elements.map((id) => {
                   const on = selected.includes(id);
                   return (
-                    <li
-                      key={id}
-                      className={
-                        on
-                          ? "rounded-full bg-accent px-3 py-2 text-sm font-semibold text-accent-ink"
-                          : "rounded-full border border-line bg-surface px-3 py-2 text-sm font-medium text-ink"
-                      }
-                    >
-                      {elementLabel(id)}
+                    <li key={id}>
+                      <Link
+                        to="/"
+                        search={filterBy(id)}
+                        aria-label={`Show drills for ${elementLabel(id)}`}
+                        className={
+                          on
+                            ? "inline-flex min-h-11 items-center rounded-full border border-accent bg-accent px-3 text-sm font-semibold text-accent-ink motion-safe:transition-[filter,box-shadow] hover:brightness-110 hover:shadow-[0_0_0_2px_var(--color-accent)]"
+                            : "inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-3 text-sm font-medium text-ink motion-safe:transition-colors hover:border-accent hover:bg-bg hover:shadow-[inset_0_-2px_0_var(--color-accent)]"
+                        }
+                      >
+                        {elementLabel(id)}
+                      </Link>
                     </li>
                   );
                 })}
