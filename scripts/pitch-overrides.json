@@ -17956,7 +17956,8 @@
     "type": "player",
     "x": 7.8,
     "y": 51.1,
-    "color": "yellow"
+    "color": "yellow",
+    "label": "GK"
    },
    {
     "type": "player",
@@ -18367,7 +18368,8 @@
     "type": "player",
     "x": 8.4,
     "y": 52.8,
-    "color": "yellow"
+    "color": "yellow",
+    "label": "GK"
    },
    {
     "type": "player",
