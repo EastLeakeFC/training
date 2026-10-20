@@ -58,7 +58,7 @@ function Home() {
   return (
     <div className="min-h-screen">
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-4 pb-16 pt-6">
+      <main id="content" className="mx-auto max-w-5xl px-4 pb-16 pt-6">
         <h1 className="max-w-xl font-display text-3xl font-extrabold leading-tight text-balance sm:text-4xl">
           Choose what you want to work on
         </h1>

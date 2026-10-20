@@ -34,7 +34,7 @@ function DrillPage() {
   return (
     <div className="min-h-screen">
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-4 pt-4 pb-16">
+      <main id="content" className="mx-auto max-w-5xl px-4 pt-4 pb-16">
         <Link
           to="/"
           search={search}

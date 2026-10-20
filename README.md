@@ -35,7 +35,7 @@ Then open [http://localhost:8080](http://localhost:8080).
 | `src/data/drills.json` | The catalogue. 104 drills, their phase, and the elements tagged on each one. |
 | `src/data/layouts.json` | The mapped pitch (players, goals, zones, shape) and the coaching text read off the sheets. |
 | `public/drills/` | Original sheet images, plus a pitch crop used by Trace. |
-| `public/crest.webp` | Club crest. |
+| `public/images/` | Bantams, Ladies and Robins crests, copied from eastleakefc. The one in the header is the theme switch. |
 | `attachments/` | The workbook the catalogue was converted from. |
 
 A drill’s phase comes from its name: arrival activities, game related practice, or advanced game related practice.
