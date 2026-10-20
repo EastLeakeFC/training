@@ -82,6 +82,24 @@ def main():
         if strip:
             layout["notes"] = [s for s in layout.get("notes", []) if s.get("paragraphs") or s.get("bullets")]
     print(f"flagged {flagged} lines")
+    if "--suspect" in sys.argv:
+        # Words that recur across the notes are real; lines made mostly of
+        # one-off words are likely OCR noise that still needs a transcription.
+        tok = lambda t: [w.lower() for w in re.findall(r"[A-Za-z']+", t)]
+        seen = {}
+        for layout in layouts.values():
+            for section in layout.get("notes", []):
+                for line in section.get("paragraphs", []) + section.get("bullets", []):
+                    for w in set(tok(line)):
+                        seen[w] = seen.get(w, 0) + 1
+        for slug, layout in layouts.items():
+            if slug in overrides:
+                continue
+            for section in layout.get("notes", []):
+                for line in section.get("paragraphs", []) + section.get("bullets", []):
+                    words = [w for w in tok(line) if len(w) >= 3]
+                    if len(words) >= 2 and sum(seen.get(w, 0) >= 3 for w in words) / len(words) < 0.5:
+                        print(f"suspect {slug} | {section['heading']} | {line!r}")
     if strip:
         LAYOUTS.write_text(json.dumps(layouts, separators=(",", ":"), ensure_ascii=False))
         RECORD.write_text(json.dumps(record, indent=1, ensure_ascii=False))
