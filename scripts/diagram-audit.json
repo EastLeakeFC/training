@@ -1,10 +1,10 @@
 {
- "generated": "2026-10-20 09:22 BST",
+ "generated": "2026-10-20 09:26 BST",
  "method": "pass = sheet counts read from gridded high-zoom crops of the original sheet (scripts in elt-shots/zoom6.py, spec6/*.txt) and checked side-by-side against the app at 390px; app counts generated from src/data/layouts.json. Arrow kinds and paths compared visually. Drills not re-read at high zoom in pass 6 are marked fail so they are not presented as verified.",
  "summary": {
   "total": 104,
-  "pass": 68,
-  "fail": 36
+  "pass": 82,
+  "fail": 22
  },
  "drills": {
   "advanced-game-related-practice-007-shoot-to-kill": {
@@ -3254,9 +3254,9 @@
     "cones": {},
     "markers": {},
     "arrows": {
-     "dribble": 1,
-     "pass": 6,
-     "run": 2
+     "dribble": 3,
+     "pass": 3,
+     "run": 3
     },
     "areas_lines": 2,
     "goals": 6,
@@ -3264,10 +3264,28 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "green": 3,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 3,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "dribble": 3,
+     "pass": 3,
+     "run": 3
+    },
+    "areas_lines": 2,
+    "goals": 6,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass",
+   "note": "Wavy dribble arrows use the renderer's own wave rather than the sheet's exact curve."
   },
   "game-related-practice-1-v-2-and-2-v-1": {
    "app": {
@@ -3281,19 +3299,36 @@
     "cones": {},
     "markers": {},
     "arrows": {
-     "dribble": 3,
-     "pass": 2
+     "pass": 2,
+     "run": 3
     },
-    "areas_lines": 2,
+    "areas_lines": 3,
     "goals": 2,
     "off_pitch_items": 0,
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 2,
+     "red": 4
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2,
+     "run": 3
+    },
+    "areas_lines": 3,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass",
+   "note": "Wavy run paths are drawn as dashed curves through read via-points."
   },
   "game-related-practice-1-v-2-and-3-v-2": {
    "app": {
@@ -3317,10 +3352,27 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "green": 2,
+     "purple": 3,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2
+    },
+    "areas_lines": 1,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   },
   "game-related-practice-break-out": {
    "app": {
@@ -3342,10 +3394,25 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 2,
+     "red": 8
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 1
+    },
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   },
   "game-related-practice-break-out-2": {
    "app": {
@@ -3367,10 +3434,25 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "green": 2,
+     "red": 7
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 1
+    },
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   },
   "game-related-practice-build-or-break": {
    "app": {
@@ -3391,10 +3473,24 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 2,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   },
   "game-related-practice-build-or-break2": {
    "app": {
@@ -3415,10 +3511,24 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 2,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   },
   "game-related-practice-diamonds": {
    "app": {
@@ -3439,10 +3549,25 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "green": 1,
+     "red": 5,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass",
+   "note": "The dashed hexagon outline is drawn as an 8-point dashed polygon."
   },
   "game-related-practice-numbers-up": {
    "app": {
@@ -3463,10 +3588,24 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "green": 1,
+     "red": 6,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   },
   "game-related-practice-retain-and-build": {
    "app": {
@@ -3487,10 +3626,25 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "green": 1,
+     "red": 7,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 4,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass",
+   "note": "The two angled mini-goals are approximated with rotated mini-goal rectangles (~40 degrees)."
   },
   "game-related-practice-split-4": {
    "app": {
@@ -3512,10 +3666,25 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 7
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 3,
+     "run": 2
+    },
+    "areas_lines": 0,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   },
   "game-related-practice-targets": {
    "app": {
@@ -3538,10 +3707,26 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "green": 1,
+     "red": 5,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 1
+    },
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   },
   "game-related-practice-through-the-3rds": {
    "app": {
@@ -3562,10 +3747,24 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 7,
+     "green": 1,
+     "red": 7,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   },
   "game-related-practice-wingers": {
    "app": {
@@ -3588,10 +3787,26 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "green": 1,
+     "red": 6,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 1
+    },
+    "areas_lines": 3,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7g.txt",
+   "status": "pass"
   }
  }
 }
