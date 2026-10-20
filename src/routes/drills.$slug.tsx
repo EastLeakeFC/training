@@ -34,7 +34,7 @@ function DrillPage() {
   return (
     <div className="min-h-screen">
       <SiteHeader />
-      <main id="content" className="mx-auto max-w-5xl px-4 pt-4 pb-16">
+      <main id="content" className="mx-auto max-w-5xl px-4 pt-4 pb-16 lg:max-w-[1120px] lg:px-5">
         <Link
           to="/"
           search={search}
@@ -79,48 +79,63 @@ function DrillPage() {
               <p className="mt-4 text-sm text-muted">This drill has no coaching elements tagged yet.</p>
             )}
 
-            <div className={showPitch ? "mt-6 grid items-start gap-4 lg:grid-cols-2" : "mt-6"}>
-              {showPitch ? (
-                <div className="min-w-0">
-                  <div className="space-y-4 lg:sticky lg:top-4">
-                    {diagrams.map(({ key, diagram }, index) => (
-                      <PitchBoard
-                        key={key}
-                        slug={key}
-                        layout={diagram}
-                        title={diagram.title ?? (diagrams.length > 1 ? `Pitch ${index + 1}` : undefined)}
-                      />
-                    ))}
-                  </div>
-                  <OriginalDiagram
-                    name={displayName(drill.short)}
-                    images={drill.images}
-                    title="Original diagram"
-                    open={layout.notes.length === 0}
-                    className="mt-3"
-                  />
+            {/*
+              Mobile keeps one column: pitches, original sheet, then notes.
+              Desktop puts the pitches on the left (spanning both rows) and the
+              notes with the original sheet beside them on the right. Nothing is
+              sticky: the header already is, and a pinned board slid under it
+              and over the sheet.
+            */}
+            {showPitch ? (
+              <div className="mt-6 grid items-start gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-rows-[auto_1fr] lg:gap-6">
+                <div className="min-w-0 space-y-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+                  {diagrams.map(({ key, diagram }, index) => (
+                    <PitchBoard
+                      key={key}
+                      slug={key}
+                      layout={diagram}
+                      title={diagram.title ?? (diagrams.length > 1 ? `Pitch ${index + 1}` : undefined)}
+                    />
+                  ))}
                 </div>
-              ) : (
-                <p className="mb-4 text-sm text-pretty text-muted">
+                <OriginalDiagram
+                  name={displayName(drill.short)}
+                  images={drill.images}
+                  title="Original diagram"
+                  open={layout.notes.length === 0}
+                  className="lg:col-start-2 lg:row-start-2"
+                />
+                <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+                  <CoachingNotes notes={layout.notes} pitch sheet={drill.images.length > 0} />
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="mt-6 mb-4 text-sm text-pretty text-muted">
                   {drill.images.length > 0
                     ? "This one isn’t a single pitch, so the original sheet is the diagram."
                     : "This drill has no pitch diagram in the workbook."}
                 </p>
-              )}
-              <div className="min-w-0">
-                <CoachingNotes notes={layout.notes} pitch={showPitch} sheet={drill.images.length > 0} />
-              </div>
-            </div>
-
-            {!showPitch ? (
-              <OriginalDiagram
-                name={displayName(drill.short)}
-                images={drill.images}
-                title="Original sheet"
-                open
-                className="mt-4"
-              />
-            ) : null}
+                <div
+                  className={
+                    drill.images.length > 0
+                      ? "grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6"
+                      : "lg:max-w-3xl"
+                  }
+                >
+                  <div className="min-w-0">
+                    <CoachingNotes notes={layout.notes} pitch={false} sheet={drill.images.length > 0} />
+                  </div>
+                  <OriginalDiagram
+                    name={displayName(drill.short)}
+                    images={drill.images}
+                    title="Original sheet"
+                    open
+                    className=""
+                  />
+                </div>
+              </>
+            )}
           </>
         )}
       </main>
