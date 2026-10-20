@@ -1,10 +1,10 @@
 {
- "generated": "2026-10-20 09:35 BST",
+ "generated": "2026-10-20 09:37 BST",
  "method": "pass = sheet counts read from gridded high-zoom crops of the original sheet (scripts in elt-shots/zoom6.py, spec6/*.txt) and checked side-by-side against the app at 390px; app counts generated from src/data/layouts.json. Arrow kinds and paths compared visually. Drills not re-read at high zoom in pass 6 are marked fail so they are not presented as verified.",
  "summary": {
   "total": 104,
-  "pass": 96,
-  "fail": 8
+  "pass": 97,
+  "fail": 7
  },
  "drills": {
   "advanced-game-related-practice-007-shoot-to-kill": {
@@ -622,32 +622,54 @@
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 4,
+     "cyan": 4,
      "red": 4,
      "yellow": 4
     },
     "balls": 12,
-    "cones": {
-     "blue": 16,
-     "orange": 19,
-     "red": 7,
-     "white": 14,
-     "yellow": 11
+    "cones": {},
+    "markers": {
+     "blue dot": 16,
+     "orange dot": 20,
+     "red dot": 8,
+     "white dot": 13,
+     "yellow dot": 12
     },
-    "markers": {},
     "arrows": {
-     "pass": 6
+     "pass": 5
     },
-    "areas_lines": 4,
+    "areas_lines": 5,
     "goals": 0,
     "off_pitch_items": 0,
     "text": 4
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 12,
+    "cones": {},
+    "markers": {
+     "blue dot": 16,
+     "orange dot": 20,
+     "red dot": 8,
+     "white dot": 13,
+     "yellow dot": 12
+    },
+    "arrows": {
+     "pass": 5
+    },
+    "areas_lines": 5,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7v3.txt",
+   "status": "pass",
+   "note": "The 'Car Park' words are kept at the app's minimum readable size on a phone, so at 390px they cover the small white boxes they sit in."
   },
   "advanced-game-related-practice-explosion": {
    "app": {

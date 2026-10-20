@@ -1018,652 +1018,820 @@
  },
  "advanced-game-related-practice-driving-school": {
   "keep": [],
-  "items": [
-   {
-    "type": "player",
-    "x": 35,
-    "y": 37,
-    "color": "blue"
-   },
-   {
-    "type": "player",
-    "x": 47,
-    "y": 67,
-    "color": "blue"
-   },
-   {
-    "type": "player",
-    "x": 67,
-    "y": 38,
-    "color": "blue"
-   },
-   {
-    "type": "player",
-    "x": 79,
-    "y": 87,
-    "color": "blue"
-   },
-   {
-    "type": "player",
-    "x": 15,
-    "y": 17,
-    "color": "red"
-   },
-   {
-    "type": "player",
-    "x": 54,
-    "y": 47,
-    "color": "red"
-   },
-   {
-    "type": "player",
-    "x": 55,
-    "y": 27,
-    "color": "red"
-   },
-   {
-    "type": "player",
-    "x": 57,
-    "y": 72,
-    "color": "red"
-   },
-   {
-    "type": "player",
-    "x": 18,
-    "y": 73,
-    "color": "yellow"
-   },
-   {
-    "type": "player",
-    "x": 66,
-    "y": 18,
-    "color": "yellow"
-   },
-   {
-    "type": "player",
-    "x": 75,
-    "y": 30,
-    "color": "yellow"
-   },
-   {
-    "type": "player",
-    "x": 86,
-    "y": 73,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 49.4,
-    "y": 88.0,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 18.2,
-    "y": 21.2,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 23.0,
-    "y": 21.2,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 18.2,
-    "y": 32.3,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 81.6,
-    "y": 32.3,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 85.4,
-    "y": 32.3,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 18.2,
-    "y": 14.8,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 23.0,
-    "y": 14.8,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 18.2,
-    "y": 25.9,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 81.5,
-    "y": 13.2,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 85.4,
-    "y": 13.2,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 81.6,
-    "y": 19.6,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 85.4,
-    "y": 19.6,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 81.6,
-    "y": 26.0,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 85.4,
-    "y": 26.0,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 77.8,
-    "y": 32.3,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 74.0,
-    "y": 19.6,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 77.8,
-    "y": 19.6,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 74.0,
-    "y": 26.0,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 77.8,
-    "y": 26.0,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 46.6,
-    "y": 38.7,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 39.0,
-    "y": 49.8,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 42.8,
-    "y": 49.8,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 46.6,
-    "y": 49.8,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 46.6,
-    "y": 56.2,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 22.0,
-    "y": 80.1,
-    "color": "red"
-   },
-   {
-    "type": "cone",
-    "x": 74.0,
-    "y": 13.2,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 77.8,
-    "y": 13.2,
-    "color": "blue"
-   },
-   {
-    "type": "cone",
-    "x": 13.5,
-    "y": 21.1,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 27.7,
-    "y": 21.1,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 13.5,
-    "y": 32.2,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 51.3,
-    "y": 38.6,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 51.3,
-    "y": 49.8,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 58.9,
-    "y": 49.8,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 51.3,
-    "y": 56.2,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 23.0,
-    "y": 64.1,
-    "color": "red"
-   },
-   {
-    "type": "cone",
-    "x": 30.5,
-    "y": 76.8,
-    "color": "red"
-   },
-   {
-    "type": "cone",
-    "x": 26.8,
-    "y": 81.6,
-    "color": "red"
-   },
-   {
-    "type": "cone",
-    "x": 27.7,
-    "y": 14.8,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 13.5,
-    "y": 25.9,
-    "color": "yellow"
-   },
-   {
-    "type": "cone",
-    "x": 46.6,
-    "y": 33.8,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 51.3,
-    "y": 33.8,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 39.0,
-    "y": 43.5,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 42.8,
-    "y": 43.5,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 46.6,
-    "y": 43.5,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 51.3,
-    "y": 43.4,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 55.1,
-    "y": 43.4,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 58.9,
-    "y": 43.4,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 46.6,
-    "y": 61.0,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 51.3,
-    "y": 60.9,
-    "color": "orange"
-   },
-   {
-    "type": "cone",
-    "x": 27.7,
-    "y": 64.1,
-    "color": "red"
-   },
-   {
-    "type": "cone",
-    "x": 20.1,
-    "y": 68.9,
-    "color": "red"
-   },
-   {
-    "type": "cone",
-    "x": 30.5,
-    "y": 68.9,
-    "color": "red"
-   },
-   {
-    "type": "cone",
-    "x": 73,
-    "y": 54,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 78,
-    "y": 54,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 73,
-    "y": 62,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 78,
-    "y": 62,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 73,
-    "y": 68,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 78,
-    "y": 68,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 84,
-    "y": 62,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 88,
-    "y": 62,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 84,
-    "y": 68,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 88,
-    "y": 68,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 84,
-    "y": 75,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 88,
-    "y": 75,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 84,
-    "y": 81,
-    "color": "white"
-   },
-   {
-    "type": "cone",
-    "x": 88,
-    "y": 81,
-    "color": "white"
-   },
-   {
-    "type": "ball",
-    "x": 18,
-    "y": 18
-   },
-   {
-    "type": "ball",
-    "x": 57,
-    "y": 28
-   },
-   {
-    "type": "ball",
-    "x": 31,
-    "y": 39
-   },
-   {
-    "type": "ball",
-    "x": 64,
-    "y": 23
-   },
-   {
-    "type": "ball",
-    "x": 69,
-    "y": 42
-   },
-   {
-    "type": "ball",
-    "x": 51,
-    "y": 45
-   },
-   {
-    "type": "ball",
-    "x": 44,
-    "y": 68
-   },
-   {
-    "type": "ball",
-    "x": 59,
-    "y": 75
-   },
-   {
-    "type": "ball",
-    "x": 17,
-    "y": 67
-   },
-   {
-    "type": "ball",
-    "x": 76,
-    "y": 26
-   },
-   {
-    "type": "ball",
-    "x": 85,
-    "y": 69
-   },
-   {
-    "type": "ball",
-    "x": 82,
-    "y": 87
-   },
-   {
-    "type": "zone",
-    "x": 44,
-    "y": 4,
-    "w": 10,
-    "h": 8
-   },
-   {
-    "type": "zone",
-    "x": 44,
-    "y": 85,
-    "w": 10,
-    "h": 8
-   },
-   {
-    "type": "zone",
-    "x": 3.5,
-    "y": 44,
-    "w": 6,
-    "h": 17
-   },
-   {
-    "type": "zone",
-    "x": 90.5,
-    "y": 44,
-    "w": 6,
-    "h": 17
-   },
-   {
-    "type": "arrow",
-    "x": 75.5,
-    "y": 29,
-    "x2": 75.5,
-    "y2": 17,
-    "kind": "pass",
-    "tone": "light"
-   },
-   {
-    "type": "arrow",
-    "x": 77,
-    "y": 17,
-    "x2": 84,
-    "y2": 17,
-    "kind": "pass",
-    "tone": "light"
-   },
-   {
-    "type": "arrow",
-    "x": 84,
-    "y": 19,
-    "x2": 84,
-    "y2": 32,
-    "kind": "pass",
-    "tone": "light"
-   },
-   {
-    "type": "arrow",
-    "x": 75.5,
-    "y": 66,
-    "x2": 75.5,
-    "y2": 49,
-    "kind": "pass",
-    "tone": "light"
-   },
-   {
-    "type": "arrow",
-    "x": 85,
-    "y": 65,
-    "x2": 77,
-    "y2": 65,
-    "kind": "pass",
-    "tone": "light"
-   },
-   {
-    "type": "arrow",
-    "x": 87,
-    "y": 77,
-    "x2": 87,
-    "y2": 66,
-    "kind": "pass",
-    "tone": "light"
-   },
-   {
-    "type": "text",
-    "x": 50,
-    "y": 9,
-    "text": "Car Park",
-    "pill": true
-   },
-   {
-    "type": "text",
-    "x": 50,
-    "y": 88,
-    "text": "Car Park",
-    "pill": true
-   },
-   {
-    "type": "text",
-    "x": 7,
-    "y": 50,
-    "text": "Car Park",
-    "pill": true,
-    "angle": 90
-   },
-   {
-    "type": "text",
-    "x": 93,
-    "y": 50,
-    "text": "Car Park",
-    "pill": true,
-    "angle": 90
+  "diagrams": [
+   {
+    "ratio": 1.68,
+    "items": [
+     {
+      "type": "outline",
+      "points": [
+       [
+        3.1,
+        3.2
+       ],
+       [
+        97.4,
+        3.2
+       ],
+       [
+        97.4,
+        95.0
+       ],
+       [
+        3.1,
+        95.0
+       ]
+      ],
+      "tone": "light"
+     },
+     {
+      "type": "outline",
+      "points": [
+       [
+        44.4,
+        4.4
+       ],
+       [
+        54.7,
+        4.4
+       ],
+       [
+        54.7,
+        12.5
+       ],
+       [
+        44.4,
+        12.5
+       ]
+      ],
+      "tone": "light",
+      "fill": true
+     },
+     {
+      "type": "outline",
+      "points": [
+       [
+        44.4,
+        85.8
+       ],
+       [
+        54.7,
+        85.8
+       ],
+       [
+        54.7,
+        95.2
+       ],
+       [
+        44.4,
+        95.2
+       ]
+      ],
+      "tone": "light",
+      "fill": true
+     },
+     {
+      "type": "outline",
+      "points": [
+       [
+        3.7,
+        44.3
+       ],
+       [
+        9.3,
+        44.3
+       ],
+       [
+        9.3,
+        61.7
+       ],
+       [
+        3.7,
+        61.7
+       ]
+      ],
+      "tone": "light",
+      "fill": true
+     },
+     {
+      "type": "outline",
+      "points": [
+       [
+        90.6,
+        44.3
+       ],
+       [
+        96.2,
+        44.3
+       ],
+       [
+        96.2,
+        61.7
+       ],
+       [
+        90.6,
+        61.7
+       ]
+      ],
+      "tone": "light",
+      "fill": true
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 13.7,
+      "y": 14.8,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 18.4,
+      "y": 14.8,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 23.1,
+      "y": 14.8,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 27.8,
+      "y": 14.8,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 13.7,
+      "y": 21.2,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 18.4,
+      "y": 21.2,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 23.1,
+      "y": 21.2,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 27.8,
+      "y": 21.2,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 13.7,
+      "y": 26.0,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 18.4,
+      "y": 26.0,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 13.7,
+      "y": 32.4,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 18.4,
+      "y": 32.4,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 74.2,
+      "y": 13.2,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 77.9,
+      "y": 13.2,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 81.7,
+      "y": 13.2,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 85.5,
+      "y": 13.2,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 74.2,
+      "y": 19.6,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 77.9,
+      "y": 19.6,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 81.7,
+      "y": 19.6,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 85.5,
+      "y": 19.6,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 74.2,
+      "y": 26.2,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 77.9,
+      "y": 26.2,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 81.7,
+      "y": 26.2,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 85.5,
+      "y": 26.2,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 74.2,
+      "y": 32.4,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 77.9,
+      "y": 32.4,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 81.7,
+      "y": 32.4,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 85.5,
+      "y": 32.4,
+      "color": "blue"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 46.8,
+      "y": 33.8,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 51.5,
+      "y": 33.8,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 46.8,
+      "y": 38.6,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 51.5,
+      "y": 38.6,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 39.1,
+      "y": 43.6,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 42.9,
+      "y": 43.6,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 46.8,
+      "y": 43.6,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 51.5,
+      "y": 43.6,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 55.3,
+      "y": 43.6,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 59.1,
+      "y": 43.6,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 39.1,
+      "y": 49.8,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 42.9,
+      "y": 49.8,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 46.8,
+      "y": 49.8,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 51.5,
+      "y": 49.8,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 55.3,
+      "y": 49.8,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 59.1,
+      "y": 49.8,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 46.8,
+      "y": 56.2,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 51.5,
+      "y": 56.2,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 46.8,
+      "y": 61.0,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 51.5,
+      "y": 61.0,
+      "color": "orange"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 73.2,
+      "y": 54.6,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 78.0,
+      "y": 54.6,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 73.2,
+      "y": 62.8,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 83.5,
+      "y": 62.8,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 88.4,
+      "y": 62.8,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 73.2,
+      "y": 69.1,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 78.0,
+      "y": 69.1,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 83.5,
+      "y": 69.1,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 88.4,
+      "y": 69.1,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 83.5,
+      "y": 75.5,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 88.4,
+      "y": 75.5,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 83.5,
+      "y": 81.9,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 88.4,
+      "y": 81.9,
+      "color": "white"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 23.1,
+      "y": 64.2,
+      "color": "red"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 27.8,
+      "y": 64.2,
+      "color": "red"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 20.3,
+      "y": 69.0,
+      "color": "red"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 30.7,
+      "y": 69.0,
+      "color": "red"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 20.3,
+      "y": 75.4,
+      "color": "red"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 30.7,
+      "y": 77.0,
+      "color": "red"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 22.2,
+      "y": 80.2,
+      "color": "red"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 26.9,
+      "y": 81.9,
+      "color": "red"
+     },
+     {
+      "type": "player",
+      "x": 15.1,
+      "y": 17.4,
+      "color": "red"
+     },
+     {
+      "type": "player",
+      "x": 54.9,
+      "y": 26.9,
+      "color": "red"
+     },
+     {
+      "type": "player",
+      "x": 54.1,
+      "y": 47.5,
+      "color": "red"
+     },
+     {
+      "type": "player",
+      "x": 57.7,
+      "y": 71.7,
+      "color": "red"
+     },
+     {
+      "type": "player",
+      "x": 65.6,
+      "y": 17.8,
+      "color": "yellow"
+     },
+     {
+      "type": "player",
+      "x": 75.5,
+      "y": 30.8,
+      "color": "yellow"
+     },
+     {
+      "type": "player",
+      "x": 17.8,
+      "y": 73.8,
+      "color": "yellow"
+     },
+     {
+      "type": "player",
+      "x": 85.9,
+      "y": 73.8,
+      "color": "yellow"
+     },
+     {
+      "type": "player",
+      "x": 35.5,
+      "y": 36.7,
+      "color": "cyan"
+     },
+     {
+      "type": "player",
+      "x": 67.5,
+      "y": 38.6,
+      "color": "cyan"
+     },
+     {
+      "type": "player",
+      "x": 46.9,
+      "y": 67.4,
+      "color": "cyan"
+     },
+     {
+      "type": "player",
+      "x": 78.9,
+      "y": 87.0,
+      "color": "cyan"
+     },
+     {
+      "type": "ball",
+      "x": 18.4,
+      "y": 18.3
+     },
+     {
+      "type": "ball",
+      "x": 64.9,
+      "y": 23.1
+     },
+     {
+      "type": "ball",
+      "x": 57.3,
+      "y": 27.9
+     },
+     {
+      "type": "ball",
+      "x": 31.7,
+      "y": 39.0
+     },
+     {
+      "type": "ball",
+      "x": 68.5,
+      "y": 42.2
+     },
+     {
+      "type": "ball",
+      "x": 51.6,
+      "y": 47.2
+     },
+     {
+      "type": "ball",
+      "x": 76.3,
+      "y": 26.3
+     },
+     {
+      "type": "ball",
+      "x": 18.5,
+      "y": 67.8
+     },
+     {
+      "type": "ball",
+      "x": 44.0,
+      "y": 67.8
+     },
+     {
+      "type": "ball",
+      "x": 59.2,
+      "y": 75.8
+     },
+     {
+      "type": "ball",
+      "x": 85.7,
+      "y": 69.0
+     },
+     {
+      "type": "ball",
+      "x": 81.7,
+      "y": 87.0
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": 76.7,
+      "y": 17.3,
+      "x2": 84.0,
+      "y2": 17.3
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": 84.0,
+      "y": 20.5,
+      "x2": 84.0,
+      "y2": 32.9
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": 75.4,
+      "y": 61.4,
+      "x2": 75.4,
+      "y2": 49.3
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": 86.0,
+      "y": 65.3,
+      "x2": 76.9,
+      "y2": 65.3
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": 86.8,
+      "y": 82.4,
+      "x2": 86.8,
+      "y2": 67.1
+     },
+     {
+      "type": "text",
+      "x": 50,
+      "y": 9,
+      "text": "Car Park",
+      "pill": true,
+      "size": 1.6
+     },
+     {
+      "type": "text",
+      "x": 50,
+      "y": 88,
+      "text": "Car Park",
+      "pill": true,
+      "size": 1.6
+     },
+     {
+      "type": "text",
+      "x": 7,
+      "y": 50,
+      "text": "Car Park",
+      "pill": true,
+      "size": 1.6,
+      "angle": 90
+     },
+     {
+      "type": "text",
+      "x": 93,
+      "y": 50,
+      "text": "Car Park",
+      "pill": true,
+      "size": 1.6,
+      "angle": 90
+     }
+    ],
+    "trace": "/drills/advanced-game-related-practice-driving-school/pitch.png"
    }
   ]
  },
