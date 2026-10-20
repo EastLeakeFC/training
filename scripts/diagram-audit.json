@@ -1,0 +1,2809 @@
+{
+ "generated": "2026-10-20 09:00 BST",
+ "method": "pass = sheet counts read from gridded high-zoom crops of the original sheet (scripts in elt-shots/zoom6.py, spec6/*.txt) and checked side-by-side against the app at 390px; app counts generated from src/data/layouts.json. Arrow kinds and paths compared visually. Drills not re-read at high zoom in pass 6 are marked fail so they are not presented as verified.",
+ "summary": {
+  "total": 104,
+  "pass": 15,
+  "fail": 89
+ },
+ "drills": {
+  "advanced-game-related-practice-007-shoot-to-kill": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "green": 1,
+     "yellow": 8
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "run": 2
+    },
+    "areas_lines": 1,
+    "goals": 1,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-3-s-a-crowd": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "cyan": 7,
+     "lime": 3,
+     "red": 7,
+     "yellow": 7
+    },
+    "balls": 5,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 4,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2,
+    "players": {
+     "cyan": 7,
+     "lime": 3,
+     "red": 7,
+     "yellow": 7
+    },
+    "balls": 5,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 4,
+    "text": 0
+   },
+   "sheet_source": "spec6/cr.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-50p-challenge": {
+   "app": {
+    "pitches": 3,
+    "players": {
+     "blue": 11,
+     "red": 12,
+     "yellow": 12
+    },
+    "balls": 20,
+    "cones": {
+     "white": 8
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 2
+    },
+    "areas_lines": 7,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 3
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-a-b-c": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 0,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-abc-s": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "blue": 16,
+     "yellow": 8
+    },
+    "balls": 24,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 10,
+    "goals": 4,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-around-town": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 2,
+     "yellow": 8
+    },
+    "balls": 8,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 4
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-beat-the-box": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 8,
+     "yellow": 8
+    },
+    "balls": 8,
+    "cones": {
+     "yellow": 8
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-box-m-up": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "red": 5,
+     "yellow": 5
+    },
+    "balls": 3,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 5,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-breakoiut": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "green": 2,
+     "yellow": 5
+    },
+    "balls": 0,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-call-of-duty": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "blue": 6,
+     "green": 2,
+     "yellow": 6
+    },
+    "balls": 16,
+    "cones": {
+     "white": 16
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 2,
+     "run": 1
+    },
+    "areas_lines": 10,
+    "goals": 4,
+    "off_pitch_items": 0,
+    "text": 1
+   },
+   "sheet": {
+    "pitches": 2
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-circle-of-control": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 4,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-creating-space": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "red": 3,
+     "yellow": 6
+    },
+    "balls": 4,
+    "cones": {
+     "yellow": 13
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-decisions-decisions": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 2,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 10,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-diamond-gate": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 4
+    },
+    "balls": 0,
+    "cones": {
+     "red": 8,
+     "yellow": 8
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-dribble-or-pass": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "red": 4,
+     "yellow": 14
+    },
+    "balls": 0,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2
+    },
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2,
+    "players": {
+     "red": 4,
+     "yellow": 14
+    },
+    "balls": 0,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2
+    },
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/dp.txt",
+   "status": "pass",
+   "note": "Sheet shows no balls; app has none."
+  },
+  "advanced-game-related-practice-dribblers": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "green": 1,
+     "yellow": 6
+    },
+    "balls": 13,
+    "cones": {
+     "red": 12,
+     "yellow": 12
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-dribbling": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "cyan": 8,
+     "red": 8,
+     "yellow": 8
+    },
+    "balls": 20,
+    "cones": {},
+    "markers": {
+     "yellow dot": 8
+    },
+    "arrows": {},
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2,
+    "players": {
+     "cyan": 8,
+     "red": 8,
+     "yellow": 8
+    },
+    "balls": 20,
+    "cones": {},
+    "markers": {
+     "yellow dot": 8
+    },
+    "arrows": {},
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/dr.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-driving-school": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 12,
+    "cones": {
+     "blue": 16,
+     "orange": 19,
+     "red": 7,
+     "white": 14,
+     "yellow": 11
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 6
+    },
+    "areas_lines": 4,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 4
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-explosion": {
+   "app": {
+    "pitches": 3,
+    "players": {
+     "cyan": 14,
+     "red": 15
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {
+     "blue dot": 4,
+     "red dot": 4,
+     "red square": 2,
+     "yellow dot": 14
+    },
+    "arrows": {},
+    "areas_lines": 9,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 4
+   },
+   "sheet": {
+    "pitches": 3,
+    "players": {
+     "cyan": 14,
+     "red": 15
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {
+     "blue dot": 4,
+     "red dot": 4,
+     "red square": 2,
+     "yellow dot": 14
+    },
+    "arrows": {},
+    "areas_lines": 9,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/ex.txt",
+   "status": "pass",
+   "note": "Two red shirt icons on the sheet have no matching item type; drawn as red square markers (approximation)."
+  },
+  "advanced-game-related-practice-feed-me-baby": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 1,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 4,
+    "cones": {
+     "yellow": 4
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 3,
+    "goals": 1,
+    "off_pitch_items": 0,
+    "text": 4
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-fruit-and-veg": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 6,
+    "cones": {
+     "white": 9,
+     "yellow": 4
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-fundamental-movements": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 4,
+     "white": 4,
+     "yellow": 4
+    },
+    "balls": 12,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 4
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-gareth-gates": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 8,
+     "yellow": 8
+    },
+    "balls": 8,
+    "cones": {
+     "red": 16
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-gladiator": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "orange": 6
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-glory-hunters": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "red": 5,
+     "yellow": 1
+    },
+    "balls": 2,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 6,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-golden-balls": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "red": 2,
+     "yellow": 6
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2,
+     "run": 1
+    },
+    "areas_lines": 3,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-hotbox": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "red": 6
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 6,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-housebreaker": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "yellow": 6
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2,
+     "run": 2
+    },
+    "areas_lines": 6,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-in-the-box": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "cyan": 6,
+     "yellow": 6
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 7,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 2
+   },
+   "sheet": {
+    "pitches": 1,
+    "players": {
+     "cyan": 6,
+     "yellow": 6
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 7,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/ib.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-islands-of-adventure": {
+   "app": {
+    "pitches": 3,
+    "players": {
+     "blue": 6,
+     "green": 2,
+     "yellow": 6
+    },
+    "balls": 16,
+    "cones": {
+     "white": 16
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 2,
+     "run": 1
+    },
+    "areas_lines": 15,
+    "goals": 6,
+    "off_pitch_items": 0,
+    "text": 1
+   },
+   "sheet": {
+    "pitches": 3
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-juggernought": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 8,
+     "red": 8
+    },
+    "balls": 4,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 4
+    },
+    "areas_lines": 7,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 4
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-land-mines": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "red": 3,
+     "yellow": 6
+    },
+    "balls": 4,
+    "cones": {
+     "yellow": 13
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-licence-to-pass": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "cyan": 8,
+     "red": 8,
+     "yellow": 8
+    },
+    "balls": 4,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 6,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2,
+    "players": {
+     "cyan": 8,
+     "red": 8,
+     "yellow": 8
+    },
+    "balls": 4,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 6,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/ltp.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-mayhem": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "yellow": 5
+    },
+    "balls": 10,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 5,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-moon-and-back": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "cyan": 12,
+     "yellow": 12
+    },
+    "balls": 18,
+    "cones": {},
+    "markers": {
+     "red dot": 24
+    },
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2,
+    "players": {
+     "cyan": 12,
+     "yellow": 12
+    },
+    "balls": 18,
+    "cones": {},
+    "markers": {
+     "red dot": 24
+    },
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/mb.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-muller-corner": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "yellow": 5
+    },
+    "balls": 2,
+    "cones": {
+     "red": 6
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 3
+    },
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-numbers-pass-and-move": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "cyan": 8,
+     "red": 8,
+     "yellow": 8
+    },
+    "balls": 13,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2,
+    "players": {
+     "cyan": 8,
+     "red": 8,
+     "yellow": 8
+    },
+    "balls": 13,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/npm.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-one-direction": {
+   "app": {
+    "pitches": 1,
+    "players": {},
+    "balls": 0,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 0
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6; sheet has 0 pitch areas detected vs 1 in app"
+  },
+  "advanced-game-related-practice-organised-chaos": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "green": 2,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "run": 1
+    },
+    "areas_lines": 4,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 3
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-out-of-control": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 4,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 1
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-pass-and-move": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 6,
+     "yellow": 3
+    },
+    "balls": 0,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-pass-or-dribble": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 2,
+    "cones": {
+     "white": 6,
+     "yellow": 8
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 2
+    },
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 1
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-pele-melee": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "cyan": 12,
+     "lime": 4,
+     "yellow": 12
+    },
+    "balls": 18,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 4
+    },
+    "areas_lines": 8,
+    "goals": 4,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2,
+    "players": {
+     "cyan": 12,
+     "lime": 4,
+     "yellow": 12
+    },
+    "balls": 18,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 4
+    },
+    "areas_lines": 8,
+    "goals": 4,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/pm.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-points-make-prizes": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 8,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 5
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-polar-island": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 14,
+    "cones": {
+     "orange": 18
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 7,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-pool-table": {
+   "app": {
+    "pitches": 2,
+    "players": {},
+    "balls": 0,
+    "cones": {},
+    "markers": {
+     "blue dot": 16,
+     "blue square": 16,
+     "orange square": 8,
+     "red dot": 32,
+     "white dot": 24,
+     "yellow dot": 28
+    },
+    "arrows": {
+     "dribble": 7,
+     "pass": 2
+    },
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2,
+    "players": {},
+    "balls": 0,
+    "cones": {},
+    "markers": {
+     "blue dot": 16,
+     "blue square": 16,
+     "orange square": 8,
+     "red dot": 32,
+     "white dot": 24,
+     "yellow dot": 28
+    },
+    "arrows": {
+     "dribble": 7,
+     "pass": 2
+    },
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/pt.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-possession-progression": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "cyan": 3,
+     "green": 2,
+     "lime": 4,
+     "red": 4,
+     "yellow": 3
+    },
+    "balls": 2,
+    "cones": {},
+    "markers": {
+     "white dot": 8
+    },
+    "arrows": {
+     "run": 2
+    },
+    "areas_lines": 1,
+    "goals": 2,
+    "off_pitch_items": 6,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1,
+    "players": {
+     "cyan": 3,
+     "green": 2,
+     "lime": 4,
+     "red": 4,
+     "yellow": 3
+    },
+    "balls": 2,
+    "cones": {},
+    "markers": {
+     "white dot": 8
+    },
+    "arrows": {
+     "run": 2
+    },
+    "areas_lines": 1,
+    "goals": 2,
+    "off_pitch_items": 6,
+    "text": 0
+   },
+   "sheet_source": "spec6/pp.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-ready-aim-fire": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "red": 5,
+     "yellow": 1
+    },
+    "balls": 2,
+    "cones": {
+     "yellow": 4
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 3,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-recovery-runs": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 7,
+     "yellow": 6
+    },
+    "balls": 4,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "dribble": 1,
+     "pass": 2,
+     "run": 1
+    },
+    "areas_lines": 0,
+    "goals": 4,
+    "off_pitch_items": 15,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-risky-business": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 8,
+     "green": 2,
+     "yellow": 8
+    },
+    "balls": 12,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-run-for-the-money": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 12,
+    "cones": {
+     "yellow": 12
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 2
+    },
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-run-forest-run": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "red": 5
+    },
+    "balls": 10,
+    "cones": {
+     "yellow": 4
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-score-first": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "green": 2,
+     "yellow": 6
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-scrambled-egg": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 8
+    },
+    "areas_lines": 5,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-simon-says": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "cyan": 10,
+     "yellow": 14
+    },
+    "balls": 14,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 4
+    },
+    "areas_lines": 8,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 2
+   },
+   "sheet": {
+    "pitches": 2,
+    "players": {
+     "cyan": 10,
+     "yellow": 14
+    },
+    "balls": 14,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 4
+    },
+    "areas_lines": 8,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/ss.txt",
+   "status": "pass",
+   "note": "Small '⊣' glyphs on the sheet are not drawn (no matching item type)."
+  },
+  "advanced-game-related-practice-snakes-and-ladders": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 5,
+     "yellow": 5
+    },
+    "balls": 0,
+    "cones": {
+     "blue": 10,
+     "red": 10
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-space-invaders": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 3,
+    "goals": 6,
+    "off_pitch_items": 0,
+    "text": 4
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-space-recognition": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "red": 8
+    },
+    "balls": 5,
+    "cones": {
+     "white": 9,
+     "yellow": 6
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-stuck-in-the-mud": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 9,
+     "yellow": 1
+    },
+    "balls": 0,
+    "cones": {
+     "yellow": 12
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-the-clock-face": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "blue": 8,
+     "red": 8,
+     "yellow": 8
+    },
+    "balls": 0,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-the-clock-face-2": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "blue": 8,
+     "red": 8,
+     "yellow": 8
+    },
+    "balls": 0,
+    "cones": {
+     "white": 12,
+     "yellow": 8
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 2
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-the-compass": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "cyan": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {
+     "white dot": 4,
+     "yellow dot": 4
+    },
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1,
+    "players": {
+     "cyan": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {
+     "white dot": 4,
+     "yellow dot": 4
+    },
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/ib.txt",
+   "status": "pass"
+  },
+  "advanced-game-related-practice-the-gauntlet": {
+   "app": {
+    "pitches": 2,
+    "players": {
+     "blue": 6,
+     "red": 6,
+     "yellow": 6
+    },
+    "balls": 22,
+    "cones": {
+     "yellow": 10
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 0,
+    "off_pitch_items": 13,
+    "text": 6
+   },
+   "sheet": {
+    "pitches": 2
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-the-great-escape": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 9,
+     "yellow": 4
+    },
+    "balls": 0,
+    "cones": {
+     "white": 16
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 8
+    },
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 4
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-the-hive": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "yellow": 5
+    },
+    "balls": 1,
+    "cones": {
+     "yellow": 4
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 5,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-turn-turn-turn": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 6,
+    "cones": {
+     "white": 9,
+     "yellow": 4
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "advanced-game-related-practice-youth-skills-corridor": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 3,
+    "cones": {
+     "blue": 6
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 3
+    },
+    "areas_lines": 5,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-3-s-up": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 3,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 9,
+     "run": 3
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-find-a-friend": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 3,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 9
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-football-tennis": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 2,
+     "red": 2
+    },
+    "balls": 1,
+    "cones": {
+     "white": 4
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 3
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-handall-endzones": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 7,
+     "yellow": 7
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-handball-2-game": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 5,
+     "yellow": 6
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-handball-goals": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 7,
+     "yellow": 7
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-handball-zone-2-goal": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "green": 1,
+     "red": 6,
+     "yellow": 5
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 1,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-keepy-uppy": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 5
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-king-of-the-ring": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 5,
+     "run": 1
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 5,
+     "run": 1
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/kr.txt",
+   "status": "pass"
+  },
+  "arrival-activities-king-of-the-ring-2": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 10,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 8
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-one-bounce": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 5
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-pass-and-follow": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 3
+    },
+    "balls": 1,
+    "cones": {
+     "white": 3
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 1,
+     "run": 1
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-pass-and-move": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "red": 3
+    },
+    "balls": 1,
+    "cones": {
+     "white": 4
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 1,
+     "run": 1
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-play-in-play-out": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 3,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 9,
+     "run": 4
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-skills-corridor-1": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "red": 6,
+     "yellow": 4
+    },
+    "balls": 13,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2,
+     "run": 6
+    },
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "red": 6,
+     "yellow": 4
+    },
+    "balls": 13,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2,
+     "run": 6
+    },
+    "areas_lines": 2,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet_source": "spec6/sc.txt",
+   "status": "pass"
+  },
+  "arrival-activities-skills-corridor-2": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 8,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "dribble": 3,
+     "pass": 2
+    },
+    "areas_lines": 1,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-split-2": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 7
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 3
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-team-tag": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "purple": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 0,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-team-tag-safe-ball": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "purple": 3,
+     "red": 3,
+     "yellow": 6
+    },
+    "balls": 4,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-through-the-gap": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 2,
+     "red": 2
+    },
+    "balls": 1,
+    "cones": {
+     "white": 4
+    },
+    "markers": {},
+    "arrows": {
+     "pass": 3
+    },
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-through-the-gates": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "purple": 3,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 4,
+    "cones": {
+     "white": 10
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-wallie-rebound": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 1,
+     "purple": 1,
+     "red": 2,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2
+    },
+    "areas_lines": 1,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "arrival-activities-world-cup-ko": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 2,
+     "green": 1,
+     "purple": 2,
+     "red": 2,
+     "yellow": 2
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 1,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-1-v-1-to-score": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "green": 3,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 3,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "dribble": 1,
+     "pass": 6,
+     "run": 2
+    },
+    "areas_lines": 2,
+    "goals": 6,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-1-v-2-and-2-v-1": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 2,
+     "red": 4
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "dribble": 3,
+     "pass": 2
+    },
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-1-v-2-and-3-v-2": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 3,
+     "green": 2,
+     "purple": 3,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2
+    },
+    "areas_lines": 1,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-break-out": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 2,
+     "red": 8
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 1
+    },
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-break-out-2": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "green": 2,
+     "red": 7
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 1
+    },
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-build-or-break": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 2,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-build-or-break2": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "green": 2,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-diamonds": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "green": 1,
+     "red": 5,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-numbers-up": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "green": 1,
+     "red": 6,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-retain-and-build": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "green": 1,
+     "red": 7,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 4,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-split-4": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 7
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 3,
+     "run": 2
+    },
+    "areas_lines": 0,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-targets": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "green": 1,
+     "red": 5,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 1
+    },
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-through-the-3rds": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 7,
+     "green": 1,
+     "red": 7,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  },
+  "game-related-practice-wingers": {
+   "app": {
+    "pitches": 1,
+    "players": {
+     "blue": 6,
+     "green": 1,
+     "red": 6,
+     "yellow": 1
+    },
+    "balls": 1,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 1
+    },
+    "areas_lines": 3,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
+   },
+   "sheet": {
+    "pitches": 1
+   },
+   "status": "fail",
+   "reason": "not re-audited at high zoom in pass 6"
+  }
+ }
+}

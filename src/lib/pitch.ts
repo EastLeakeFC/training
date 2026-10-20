@@ -1,6 +1,6 @@
 import raw from "@/data/layouts.json";
 
-export const BIB_COLORS = ["red", "blue", "yellow", "green", "purple", "orange", "white"] as const;
+export const BIB_COLORS = ["red", "blue", "cyan", "yellow", "green", "lime", "purple", "orange", "white"] as const;
 
 export type BibColor = (typeof BIB_COLORS)[number];
 
@@ -8,6 +8,8 @@ export type PitchItem =
   | { id: string; type: "player"; x: number; y: number; color: BibColor; label?: string }
   | { id: string; type: "ball"; x: number; y: number }
   | { id: string; type: "cone"; x: number; y: number; color?: ConeColor }
+  /** A flat marker: a small dot (the sheets' white dots) or a small square. Not a cone. */
+  | { id: string; type: "marker"; x: number; y: number; shape?: "dot" | "square"; color?: ConeColor }
   | { id: string; type: "goal"; x: number; y: number; w: number; h: number }
   | { id: string; type: "zone"; x: number; y: number; w: number; h: number }
   /** A closed shape (a diamond, a wedge, an angled box), in pitch percent. */
@@ -61,6 +63,8 @@ export type PitchItem =
       /** Quadratic control point, when the arrow bends. */
       cx?: number;
       cy?: number;
+      /** Points the path passes through between start and end; drawn as a smooth curve. */
+      via?: [number, number][];
     };
 
 /** How the sheets draw movement: pass is solid, run is dashed, dribble is a dashed wave. */
@@ -85,7 +89,7 @@ export type LineTone =
   /** Plain grass, for a playing area drawn on top of a coloured ground. */
   | "grass";
 
-export const CONE_COLORS = ["white", "orange", "yellow", "red", "blue"] as const;
+export const CONE_COLORS = ["white", "orange", "yellow", "red", "blue", "black"] as const;
 export type ConeColor = (typeof CONE_COLORS)[number];
 
 const LINE_STROKE: Record<LineTone, string> = {
@@ -137,6 +141,34 @@ function along(start: Point, end: Point, control: Point | null, t: number): Poin
  * sine wave along the move that settles before the head, so the arrowhead points
  * along the move.
  */
+/** Centripetal-ish Catmull-Rom samples through every point, so a path bends smoothly. */
+function smoothThrough(points: Point[], perSegment = 24): Point[] {
+  if (points.length < 3) return points;
+  const out: Point[] = [points[0]];
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const p0 = points[Math.max(0, i - 1)];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[Math.min(points.length - 1, i + 2)];
+    for (let step = 1; step <= perSegment; step += 1) {
+      const t = step / perSegment;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      out.push({
+        x: 0.5 * (2 * p1.x + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
+        y: 0.5 * (2 * p1.y + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3),
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * The drawn path for an arrow. It runs from start to end, through any via points
+ * (as a smooth curve) or the single quadratic control point. A dribble is a sine
+ * wave along that whole path that settles before the head, so there is one
+ * arrowhead, pointing along the move.
+ */
 export function arrowPath(
   x: number,
   y: number,
@@ -145,35 +177,50 @@ export function arrowPath(
   kind: ArrowKind | undefined,
   cx?: number,
   cy?: number,
+  via?: [number, number][],
 ) {
-  const control = cx === undefined || cy === undefined ? null : { x: cx, y: cy };
-  if (kind !== "dribble") {
-    return control ? `M${x},${y} Q${cx},${cy} ${x2},${y2}` : `M${x},${y} L${x2},${y2}`;
-  }
   const start = { x, y };
   const end = { x: x2, y: y2 };
-  // Sample the centre line, then offset it sideways by a sine wave.
-  const samples = 120;
-  const centre: Point[] = [];
-  for (let i = 0; i <= samples; i += 1) centre.push(along(start, end, control, i / samples));
+  let centre: Point[];
+  if (via && via.length > 0) {
+    centre = smoothThrough([start, ...via.map(([px, py]) => ({ x: px, y: py })), end]);
+  } else {
+    const control = cx === undefined || cy === undefined ? null : { x: cx, y: cy };
+    if (kind !== "dribble") {
+      return control ? `M${x},${y} Q${cx},${cy} ${x2},${y2}` : `M${x},${y} L${x2},${y2}`;
+    }
+    centre = [];
+    for (let i = 0; i <= 120; i += 1) centre.push(along(start, end, control, i / 120));
+  }
+  if (kind !== "dribble") {
+    return centre.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
+  }
+  // Resample evenly so the wave keeps a steady wavelength along the path.
   const lengths = [0];
   for (let i = 1; i < centre.length; i += 1) {
     lengths.push(lengths[i - 1] + Math.hypot(centre[i].x - centre[i - 1].x, centre[i].y - centre[i - 1].y));
   }
   const total = lengths[lengths.length - 1];
   if (total < 2) return `M${x},${y} L${x2},${y2}`;
-  const amp = Math.min(1.4, total * 0.08);
-  const wave = 4.5;
+  const amp = Math.min(1.1, total * 0.08);
+  const wave = 3.6;
   const body = Math.max(0, total - 2.5);
   const parts = [`M${x},${y}`];
-  for (let i = 1; i < centre.length; i += 1) {
-    const s = lengths[i];
+  const steps = Math.max(40, Math.ceil(total * 4));
+  let j = 1;
+  for (let k = 1; k <= steps; k += 1) {
+    const s = (k / steps) * total;
     if (s > body) break;
-    const dx = centre[i].x - centre[i - 1].x;
-    const dy = centre[i].y - centre[i - 1].y;
+    while (j < lengths.length - 1 && lengths[j] < s) j += 1;
+    const seg = lengths[j] - lengths[j - 1] || 1;
+    const t = (s - lengths[j - 1]) / seg;
+    const px = centre[j - 1].x + (centre[j].x - centre[j - 1].x) * t;
+    const py = centre[j - 1].y + (centre[j].y - centre[j - 1].y) * t;
+    const dx = centre[j].x - centre[j - 1].x;
+    const dy = centre[j].y - centre[j - 1].y;
     const norm = Math.hypot(dx, dy) || 1;
     const off = Math.sin((s / wave) * Math.PI * 2) * amp * Math.min(1, (body - s) / 2 + 0.2);
-    parts.push(`L${(centre[i].x - (dy / norm) * off).toFixed(2)},${(centre[i].y + (dx / norm) * off).toFixed(2)}`);
+    parts.push(`L${(px - (dy / norm) * off).toFixed(2)},${(py + (dx / norm) * off).toFixed(2)}`);
   }
   parts.push(`L${x2},${y2}`);
   return parts.join(" ");
@@ -185,6 +232,7 @@ const CONE_FILL: Record<ConeColor, string> = {
   yellow: "var(--color-bib-yellow)",
   red: "var(--color-bib-red)",
   blue: "var(--color-bib-blue)",
+  black: "var(--color-bib-black)",
 };
 
 export function coneFill(color: ConeColor | undefined) {
@@ -204,9 +252,12 @@ export type Diagram = {
   items: PitchItem[];
   trace: string | null;
   title?: string;
+  /** Room outside the pitch line, in pitch percent, for players and balls the sheet puts beside it. */
+  margin?: number;
 };
 
 export type DrillLayout = {
+  margin?: number;
   shape: "rect" | "diamond";
   ratio: number;
   items: PitchItem[];
@@ -272,6 +323,8 @@ const BIB_FILL: Record<BibColor, string> = {
   purple: "var(--color-bib-purple)",
   orange: "var(--color-bib-orange)",
   white: "var(--color-bib-white)",
+  cyan: "var(--color-bib-cyan)",
+  lime: "var(--color-bib-lime)",
 };
 
 const BIB_FALLBACK = "var(--color-bib-black)";

@@ -47,8 +47,11 @@ function newId() {
   return `m${Math.random().toString(36).slice(2, 8)}`;
 }
 
+/** How far outside the pitch line items may go on the current board, in pitch percent. */
+let boardMargin = 0;
+
 function clamp(value: number) {
-  return Math.min(100, Math.max(0, value));
+  return Math.min(100 + boardMargin, Math.max(-boardMargin, value));
 }
 
 /** Room around the pitch so markers on the touchline or in a corner draw in full. */
@@ -65,6 +68,7 @@ function toView(item: PitchItem, ratio: number): PitchItem {
     case "player":
     case "ball":
     case "cone":
+    case "marker":
       return { ...item, x: item.x * k };
     case "goal":
     case "zone":
@@ -78,6 +82,7 @@ function toView(item: PitchItem, ratio: number): PitchItem {
         x: item.x * k,
         x2: item.x2 * k,
         ...(item.cx !== undefined ? { cx: item.cx * k } : {}),
+        ...(item.via ? { via: item.via.map(([x, y]) => [x * k, y] as [number, number]) } : {}),
       };
     case "outline":
       return { ...item, points: item.points.map(([x, y]) => [x * k, y] as [number, number]) };
@@ -111,7 +116,7 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
     if (!svg || typeof ResizeObserver === "undefined") return;
     const measure = () => {
       const width = svg.getBoundingClientRect().width;
-      if (width > 0) setUnitPx(width / (100 * viewRatio.current + EDGE * 2));
+      if (width > 0) setUnitPx(width / (viewRatio.current * (100 + (EDGE + boardMargin) * 2)));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -259,7 +264,7 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
           return { ...item, points: origin0.points.map(([x, y]) => [clamp(x + dx), clamp(y + dy)] as [number, number]) };
         }
         if (origin0.type === "outline") return item;
-        if (item.type === "player" || item.type === "ball" || item.type === "cone" || item.type === "text") {
+        if (item.type === "player" || item.type === "ball" || item.type === "cone" || item.type === "marker" || item.type === "text") {
           if (origin0.type !== item.type) return item;
           return { ...item, x: clamp(origin0.x + dx), y: clamp(origin0.y + dy) };
         }
@@ -279,6 +284,9 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
           y2: clamp(origin.y2 + dy),
           ...(origin.type === "arrow" && origin.cx !== undefined && origin.cy !== undefined
             ? { cx: clamp(origin.cx + dx), cy: clamp(origin.cy + dy) }
+            : {}),
+          ...(origin.type === "arrow" && origin.via
+            ? { via: origin.via.map(([x, y]) => [clamp(x + dx), clamp(y + dy)] as [number, number]) }
             : {}),
         };
       });
@@ -320,6 +328,9 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
   const shown = draft ? [...items, draft] : items;
   const ratio = layout.shape === "diamond" ? 1 : layout.ratio || 1.45;
   viewRatio.current = ratio;
+  const margin = layout.margin ?? 0;
+  boardMargin = margin;
+  const pad = EDGE + margin;
   const viewWidth = 100 * ratio;
   const empty = items.length === 0;
   const counts = countItems(items);
@@ -358,10 +369,10 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
         </p>
       ) : null}
 
-      <div className="relative mt-3" style={{ aspectRatio: `${viewWidth + EDGE * 2} / ${100 + EDGE * 2}` }}>
+      <div className="relative mt-3" style={{ aspectRatio: `${viewWidth + pad * 2 * ratio} / ${100 + pad * 2}` }}>
         <svg
           ref={svgRef}
-          viewBox={`${-EDGE} ${-EDGE} ${viewWidth + EDGE * 2} ${100 + EDGE * 2}`}
+          viewBox={`${-pad * ratio} ${-pad} ${viewWidth + pad * 2 * ratio} ${100 + pad * 2}`}
           className="absolute inset-0 h-full w-full touch-none overflow-visible"
           onPointerDown={onBackgroundDown}
           onPointerMove={onBackgroundMove}
@@ -499,6 +510,7 @@ function countItems(items: PitchItem[]) {
     ["player", "player", "players"],
     ["ball", "ball", "balls"],
     ["cone", "cone", "cones"],
+    ["marker", "marker", "markers"],
     ["goal", "goal", "goals"],
     ["zone", "zone", "zones"],
     ["arrow", "arrow", "arrows"],
@@ -615,8 +627,23 @@ function PitchMark({
     return (
       <g {...handlers}>
         <circle cx={item.x} cy={item.y} r="3" fill="transparent" />
-        <circle cx={item.x} cy={item.y} r="1.65" fill="var(--color-bib-white)" stroke="var(--color-ink)" strokeWidth="0.28" />
-        <circle cx={item.x} cy={item.y} r="0.45" fill="var(--color-ink)" />
+        <circle cx={item.x} cy={item.y} r="1.35" fill="var(--color-bib-white)" stroke="var(--color-ink)" strokeWidth="0.25" />
+        <circle cx={item.x} cy={item.y} r="0.38" fill="var(--color-ink)" />
+      </g>
+    );
+  }
+  if (item.type === "marker") {
+    const fill = coneFill(item.color ?? "white");
+    const stroke = selected ? ring : "var(--color-pitch-deep)";
+    return item.shape === "square" ? (
+      <g {...handlers}>
+        <circle cx={item.x} cy={item.y} r="2.4" fill="transparent" />
+        <rect x={item.x - 1} y={item.y - 0.8} width="2" height="1.6" fill={fill} stroke={stroke} strokeWidth="0.25" />
+      </g>
+    ) : (
+      <g {...handlers}>
+        <circle cx={item.x} cy={item.y} r="2.4" fill="transparent" />
+        <circle cx={item.x} cy={item.y} r="0.95" fill={fill} stroke={stroke} strokeWidth="0.25" />
       </g>
     );
   }
@@ -718,7 +745,7 @@ function PitchMark({
     : lineStroke(item.tone, item.type === "arrow" ? "blue" : "light");
   const isArrow = item.type === "arrow";
   const kind = isArrow ? item.kind : undefined;
-  const d = isArrow ? arrowPath(item.x, item.y, item.x2, item.y2, kind, item.cx, item.cy) : `M${item.x},${item.y} L${item.x2},${item.y2}`;
+  const d = isArrow ? arrowPath(item.x, item.y, item.x2, item.y2, kind, item.cx, item.cy, item.via) : `M${item.x},${item.y} L${item.x2},${item.y2}`;
   return (
     <g {...handlers}>
       <line x1={item.x} y1={item.y} x2={item.x2} y2={item.y2} stroke="transparent" strokeWidth="3" />

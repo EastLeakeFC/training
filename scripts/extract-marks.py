@@ -440,7 +440,7 @@ def main():
         keep = [i for i in target["items"] if i["type"] in fix.get("keep", [])]
         added = [dict(item, id=f"h{index}") for index, item in enumerate(fix.get("items", []))]
         target["items"] = keep + added
-        for key in ("ratio", "shape", "pitch", "trace"):
+        for key in ("ratio", "shape", "pitch", "trace", "margin"):
             if key in fix:
                 target[key] = fix[key]
         # Extra pitches on the same sheet.
@@ -451,6 +451,7 @@ def main():
                     "ratio": extra["ratio"],
                     "trace": extra.get("trace"),
                     **({"title": extra["title"]} if extra.get("title") else {}),
+                    **({"margin": extra["margin"]} if extra.get("margin") else {}),
                     "items": [dict(item, id=f"d{n}h{index}") for index, item in enumerate(extra["items"])],
                 }
                 for n, extra in enumerate(fix["diagrams"])
@@ -459,6 +460,10 @@ def main():
                 first = target["diagrams"].pop(0)
                 target["items"], target["ratio"], target["shape"] = first["items"], first["ratio"], first["shape"]
                 target["trace"] = first.get("trace")
+                if first.get("margin"):
+                    target["margin"] = first["margin"]
+                else:
+                    target.pop("margin", None)
                 if first.get("title"):
                     target["title"] = first["title"]
                 else:
