@@ -80,8 +80,8 @@
  "advanced-game-related-practice-in-the-box": [
   [
    0,
-   49,
-   11,
+   50.4,
+   10.8,
    "End Zone",
    {
     "angle": 180
@@ -89,19 +89,45 @@
   ],
   [
    0,
-   49,
-   86,
+   49.4,
+   88.3,
    "End Zone"
   ]
  ],
  "advanced-game-related-practice-explosion": [
   [
    0,
-   49.5,
-   48.7,
+   26.4,
+   44.4,
+   "1",
+   {
+    "pill": false
+   }
+  ],
+  [
+   0,
+   73.7,
+   44.4,
+   "2",
+   {
+    "pill": false
+   }
+  ],
+  [
+   1,
+   51.8,
+   44.6,
+   "3",
+   {
+    "pill": false
+   }
+  ],
+  [
+   2,
+   49.9,
+   49.1,
    "4",
    {
-    "size": 2.6,
     "pill": false
    }
   ]
@@ -372,6 +398,26 @@
    97,
    97,
    "0"
+  ]
+ ],
+ "advanced-game-related-practice-simon-says": [
+  [
+   0,
+   12.5,
+   55,
+   "End Zone",
+   {
+    "angle": -90
+   }
+  ],
+  [
+   0,
+   87.5,
+   56,
+   "End Zone",
+   {
+    "angle": 90
+   }
   ]
  ]
 }
