@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Circle,
@@ -369,7 +369,20 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
         </p>
       ) : null}
 
-      <div className="relative mt-3" style={{ aspectRatio: `${viewWidth + pad * 2 * ratio} / ${100 + pad * 2}` }}>
+      {/*
+        On desktop a portrait pitch sized to the column width grows very tall
+        (1,500px+ for Dribble or Pass), so cap its height to the viewport by
+        limiting width to height × aspect. Mobile is untouched.
+      */}
+      <div
+        className="relative mx-auto mt-3 w-full lg:max-w-[calc(max(100svh_-_15rem,26rem)*var(--board-ar))]"
+        style={
+          {
+            aspectRatio: `${viewWidth + pad * 2 * ratio} / ${100 + pad * 2}`,
+            "--board-ar": (viewWidth + pad * 2 * ratio) / (100 + pad * 2),
+          } as CSSProperties
+        }
+      >
         <svg
           ref={svgRef}
           viewBox={`${-pad * ratio} ${-pad} ${viewWidth + pad * 2 * ratio} ${100 + pad * 2}`}
