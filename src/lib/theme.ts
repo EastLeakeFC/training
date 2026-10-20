@@ -21,13 +21,6 @@ export const THEME_COLOR: Record<ThemeId, string> = {
   robins: "#f5f5f5",
 };
 
-/** Each team's crest, copied from adamsuk/eastleakefc (public/images). It is the theme switch. */
-export const THEME_CREST: Record<ThemeId, string> = {
-  bantams: "/images/bantams.webp",
-  ladies: "/images/ladies.png",
-  robins: "/images/robins.png",
-};
-
 export function isThemeId(value: string | null | undefined): value is ThemeId {
   return value === "bantams" || value === "ladies" || value === "robins";
 }
