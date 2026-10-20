@@ -3814,28 +3814,26 @@
   "keep": [],
   "diagrams": [
    {
-    "ratio": 0.81,
-    "title": "Treasure chest (from previous page)",
-    "trace": null,
+    "ratio": 0.71,
     "items": [
      {
       "type": "outline",
       "points": [
        [
-        0.9,
-        1.8
+        2.4,
+        2.4
        ],
        [
-        16.6,
-        1.8
+        20.9,
+        2.4
        ],
        [
-        16.6,
-        20.7
+        20.9,
+        20.8
        ],
        [
-        0.9,
-        20.7
+        2.4,
+        20.8
        ]
       ],
       "tone": "yellow",
@@ -3845,43 +3843,65 @@
       "type": "outline",
       "points": [
        [
-        67.7,
-        1.8
+        78.4,
+        2.4
        ],
        [
-        83.4,
-        1.8
+        97.0,
+        2.4
        ],
        [
-        83.4,
-        20.7
+        97.0,
+        20.8
        ],
        [
-        67.7,
-        20.7
+        78.4,
+        20.8
        ]
       ],
-      "tone": "light",
+      "tone": "grass",
       "fill": true
      },
      {
       "type": "outline",
       "points": [
        [
-        0.9,
-        80.0
+        78.4,
+        2.4
        ],
        [
-        16.6,
-        80.0
+        97.0,
+        2.4
        ],
        [
-        16.6,
-        98.9
+        97.0,
+        20.8
        ],
        [
-        0.9,
-        98.9
+        78.4,
+        20.8
+       ]
+      ],
+      "tone": "dark"
+     },
+     {
+      "type": "outline",
+      "points": [
+       [
+        2.4,
+        79.7
+       ],
+       [
+        20.9,
+        79.7
+       ],
+       [
+        20.9,
+        98.2
+       ],
+       [
+        2.4,
+        98.2
        ]
       ],
       "tone": "purple",
@@ -3891,43 +3911,43 @@
       "type": "outline",
       "points": [
        [
-        67.7,
-        80.0
+        78.4,
+        79.7
        ],
        [
-        83.4,
-        80.0
+        97.0,
+        79.7
        ],
        [
-        83.4,
-        98.9
+        97.0,
+        98.2
        ],
        [
-        67.7,
-        98.9
+        78.4,
+        98.2
        ]
       ],
-      "tone": "royal",
+      "tone": "sky",
       "fill": true
      },
      {
       "type": "outline",
       "points": [
        [
-        33.2,
-        41.1
+        39.5,
+        41.0
        ],
        [
-        49.8,
-        41.1
+        58.0,
+        41.0
        ],
        [
-        49.8,
-        60.0
+        58.0,
+        59.7
        ],
        [
-        33.2,
-        60.0
+        39.5,
+        59.7
        ]
       ],
       "tone": "red",
@@ -3935,219 +3955,268 @@
      },
      {
       "type": "goal",
-      "x": 29.1,
-      "y": -2.5,
-      "w": 26.1,
-      "h": 2.5
+      "x": 34.6,
+      "y": -2.2,
+      "w": 29.3,
+      "h": 2.2
      },
      {
       "type": "goal",
-      "x": 29.1,
-      "y": 100,
-      "w": 26.1,
-      "h": 2.5
+      "x": 34.6,
+      "y": 100.0,
+      "w": 29.3,
+      "h": 2.2
      },
      {
-      "type": "cone",
-      "x": 5.4,
-      "y": 7.6,
+      "type": "marker",
+      "shape": "square",
+      "x": 6.6,
+      "y": 7.0,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 8.1,
-      "y": 10.2,
+      "type": "marker",
+      "shape": "square",
+      "x": 9.9,
+      "y": 9.7,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 10.8,
-      "y": 12.7,
-      "color": "white"
-     },
-     {
-      "type": "cone",
+      "type": "marker",
+      "shape": "square",
       "x": 13.5,
-      "y": 15.3,
+      "y": 12.4,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 80.3,
-      "y": 7.6,
+      "type": "marker",
+      "shape": "square",
+      "x": 16.7,
+      "y": 15.0,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 77.6,
-      "y": 10.2,
+      "type": "marker",
+      "shape": "square",
+      "x": 92.6,
+      "y": 8.5,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 74.9,
-      "y": 12.7,
+      "type": "marker",
+      "shape": "square",
+      "x": 89.2,
+      "y": 10.7,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 72.2,
-      "y": 15.3,
+      "type": "marker",
+      "shape": "square",
+      "x": 85.7,
+      "y": 13.6,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 13.5,
-      "y": 85.8,
+      "type": "marker",
+      "shape": "square",
+      "x": 82.3,
+      "y": 16.1,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 10.8,
-      "y": 88.4,
+      "type": "marker",
+      "shape": "square",
+      "x": 16.9,
+      "y": 85.2,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 8.1,
-      "y": 90.9,
+      "type": "marker",
+      "shape": "square",
+      "x": 13.3,
+      "y": 87.4,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 5.4,
-      "y": 93.5,
+      "type": "marker",
+      "shape": "square",
+      "x": 9.6,
+      "y": 90.1,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 72.2,
-      "y": 85.8,
+      "type": "marker",
+      "shape": "square",
+      "x": 6.2,
+      "y": 92.6,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 74.9,
-      "y": 88.4,
+      "type": "marker",
+      "shape": "square",
+      "x": 81.6,
+      "y": 85.0,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 77.6,
-      "y": 90.9,
+      "type": "marker",
+      "shape": "square",
+      "x": 84.7,
+      "y": 87.4,
       "color": "white"
      },
      {
-      "type": "cone",
-      "x": 80.3,
-      "y": 93.5,
+      "type": "marker",
+      "shape": "square",
+      "x": 88.2,
+      "y": 90.2,
       "color": "white"
      },
      {
-      "type": "ball",
-      "x": 35.7,
-      "y": 44.0
+      "type": "marker",
+      "shape": "square",
+      "x": 91.7,
+      "y": 92.8,
+      "color": "white"
      },
      {
-      "type": "ball",
-      "x": 39.9,
-      "y": 44.0
+      "type": "marker",
+      "shape": "dot",
+      "x": 42.3,
+      "y": 43.4,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 44.2,
-      "y": 44.0
+      "type": "marker",
+      "shape": "dot",
+      "x": 50.1,
+      "y": 42.5,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 48.4,
-      "y": 44.0
+      "type": "marker",
+      "shape": "dot",
+      "x": 55.0,
+      "y": 44.4,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 35.7,
-      "y": 48.5
+      "type": "marker",
+      "shape": "dot",
+      "x": 46.2,
+      "y": 45.3,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 39.9,
-      "y": 48.5
+      "type": "marker",
+      "shape": "dot",
+      "x": 50.1,
+      "y": 47.2,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 44.2,
-      "y": 48.5
+      "type": "marker",
+      "shape": "dot",
+      "x": 54.3,
+      "y": 48.2,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 48.4,
-      "y": 48.5
+      "type": "marker",
+      "shape": "dot",
+      "x": 41.8,
+      "y": 48.4,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 35.7,
-      "y": 53.1
+      "type": "marker",
+      "shape": "dot",
+      "x": 45.7,
+      "y": 49.9,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 39.9,
-      "y": 53.1
+      "type": "marker",
+      "shape": "dot",
+      "x": 51.8,
+      "y": 50.6,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 44.2,
-      "y": 53.1
+      "type": "marker",
+      "shape": "dot",
+      "x": 41.8,
+      "y": 52.5,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 48.4,
-      "y": 53.1
+      "type": "marker",
+      "shape": "dot",
+      "x": 48.7,
+      "y": 53.1,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 35.7,
-      "y": 57.6
+      "type": "marker",
+      "shape": "dot",
+      "x": 55.6,
+      "y": 52.7,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 39.9,
-      "y": 57.6
+      "type": "marker",
+      "shape": "dot",
+      "x": 45.0,
+      "y": 55.0,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 44.2,
-      "y": 57.6
+      "type": "marker",
+      "shape": "dot",
+      "x": 50.6,
+      "y": 57.0,
+      "color": "black"
      },
      {
-      "type": "ball",
-      "x": 48.4,
-      "y": 57.6
+      "type": "marker",
+      "shape": "dot",
+      "x": 55.1,
+      "y": 56.8,
+      "color": "black"
+     },
+     {
+      "type": "marker",
+      "shape": "dot",
+      "x": 42.3,
+      "y": 58.1,
+      "color": "black"
      }
-    ]
+    ],
+    "margin": 4.0,
+    "title": "Treasure chest (from previous page)",
+    "trace": "/drills/advanced-game-related-practice-call-of-duty/pitch.png"
    },
    {
-    "ratio": 1.39,
-    "title": "6v6 game",
-    "trace": null,
+    "ratio": 1.41,
     "items": [
      {
       "type": "outline",
       "points": [
        [
-        2.2,
-        3.4
+        1.8,
+        2.4
        ],
        [
-        20.4,
-        3.4
+        20.5,
+        2.4
        ],
        [
-        20.4,
-        21.3
+        20.5,
+        20.6
        ],
        [
-        2.2,
-        21.3
+        1.8,
+        20.6
        ]
       ],
       "tone": "purple",
@@ -4157,20 +4226,20 @@
       "type": "outline",
       "points": [
        [
-        79.6,
-        3.4
+        79.4,
+        2.4
        ],
        [
-        97.8,
-        3.4
+        98.0,
+        2.4
        ],
        [
-        97.8,
-        21.3
+        98.0,
+        20.6
        ],
        [
-        79.6,
-        21.3
+        79.4,
+        20.6
        ]
       ],
       "tone": "yellow",
@@ -4180,66 +4249,88 @@
       "type": "outline",
       "points": [
        [
-        2.2,
-        78.7
+        1.8,
+        78.2
        ],
        [
-        20.4,
-        78.7
+        20.5,
+        78.2
        ],
        [
-        20.4,
+        20.5,
         96.6
        ],
        [
-        2.2,
+        1.8,
         96.6
        ]
       ],
-      "tone": "royal",
+      "tone": "sky",
       "fill": true
      },
      {
       "type": "outline",
       "points": [
        [
-        79.6,
-        78.7
+        79.4,
+        78.2
        ],
        [
-        97.8,
-        78.7
+        98.0,
+        78.2
        ],
        [
-        97.8,
+        98.0,
         96.6
        ],
        [
-        79.6,
+        79.4,
         96.6
        ]
       ],
-      "tone": "light",
+      "tone": "grass",
       "fill": true
      },
      {
       "type": "outline",
       "points": [
        [
-        40.9,
-        39.3
+        79.4,
+        78.2
        ],
        [
-        59.1,
-        39.3
+        98.0,
+        78.2
        ],
        [
-        59.1,
-        57.3
+        98.0,
+        96.6
        ],
        [
-        40.9,
-        57.3
+        79.4,
+        96.6
+       ]
+      ],
+      "tone": "dark"
+     },
+     {
+      "type": "outline",
+      "points": [
+       [
+        40.6,
+        39.5
+       ],
+       [
+        59.2,
+        39.5
+       ],
+       [
+        59.2,
+        57.8
+       ],
+       [
+        40.6,
+        57.8
        ]
       ],
       "tone": "red",
@@ -4247,130 +4338,142 @@
      },
      {
       "type": "goal",
-      "x": -1.5,
-      "y": 34.8,
-      "w": 2.5,
+      "x": -2.8,
+      "y": 34.5,
+      "w": 2.4,
       "h": 29.2
      },
      {
       "type": "goal",
-      "x": 97.5,
-      "y": 34.8,
-      "w": 2.5,
+      "x": 100.4,
+      "y": 34.5,
+      "w": 2.4,
       "h": 29.2
      },
      {
-      "type": "player",
-      "x": 2.2,
-      "y": 48.3,
-      "color": "green",
-      "label": "GK"
+      "type": "marker",
+      "shape": "square",
+      "x": 1.8,
+      "y": 47.8,
+      "color": "green"
      },
      {
-      "type": "player",
-      "x": 96.8,
-      "y": 48.3,
-      "color": "green",
-      "label": "GK"
+      "type": "marker",
+      "shape": "square",
+      "x": 97.1,
+      "y": 47.8,
+      "color": "green"
      },
      {
-      "type": "player",
-      "x": 32.3,
-      "y": 11.2,
+      "type": "marker",
+      "shape": "square",
+      "x": 31.7,
+      "y": 10.1,
       "color": "yellow"
      },
      {
-      "type": "player",
-      "x": 24.7,
-      "y": 28.1,
+      "type": "marker",
+      "shape": "square",
+      "x": 25.5,
+      "y": 27.5,
       "color": "yellow"
      },
      {
-      "type": "player",
+      "type": "marker",
+      "shape": "square",
       "x": 62.4,
-      "y": 24.7,
+      "y": 23.6,
       "color": "yellow"
      },
      {
-      "type": "player",
+      "type": "marker",
+      "shape": "square",
       "x": 71.0,
-      "y": 41.6,
+      "y": 41.2,
       "color": "yellow"
      },
      {
-      "type": "player",
-      "x": 32.3,
-      "y": 58.4,
+      "type": "marker",
+      "shape": "square",
+      "x": 31.7,
+      "y": 57.4,
       "color": "yellow"
      },
      {
-      "type": "player",
+      "type": "marker",
+      "shape": "square",
       "x": 62.4,
-      "y": 78.7,
+      "y": 78.9,
       "color": "yellow"
      },
      {
-      "type": "player",
-      "x": 36.6,
-      "y": 20.2,
+      "type": "marker",
+      "shape": "square",
+      "x": 36.5,
+      "y": 19.9,
       "color": "blue"
      },
      {
-      "type": "player",
-      "x": 24.7,
-      "y": 49.4,
+      "type": "marker",
+      "shape": "square",
+      "x": 25.0,
+      "y": 48.8,
       "color": "blue"
      },
      {
-      "type": "player",
-      "x": 79.6,
-      "y": 50.6,
+      "type": "marker",
+      "shape": "square",
+      "x": 79.3,
+      "y": 49.7,
       "color": "blue"
      },
      {
-      "type": "player",
-      "x": 38.7,
-      "y": 70.8,
+      "type": "marker",
+      "shape": "square",
+      "x": 38.8,
+      "y": 70.4,
       "color": "blue"
      },
      {
-      "type": "player",
-      "x": 57.0,
-      "y": 68.5,
+      "type": "marker",
+      "shape": "square",
+      "x": 56.3,
+      "y": 68.1,
       "color": "blue"
      },
      {
-      "type": "player",
-      "x": 46.2,
-      "y": 89.9,
+      "type": "marker",
+      "shape": "square",
+      "x": 45.4,
+      "y": 90.2,
       "color": "blue"
      },
      {
       "type": "arrow",
-      "x": 38.7,
-      "y": 70.8,
-      "x2": 14.0,
-      "y2": 86.5,
       "kind": "pass",
-      "tone": "dark"
+      "tone": "dark",
+      "x": 11.9,
+      "y": 85.3,
+      "x2": 17.4,
+      "y2": 52.0
      },
      {
       "type": "arrow",
-      "x": 14.0,
-      "y": 83.1,
-      "x2": 17.2,
-      "y2": 52.8,
       "kind": "pass",
-      "tone": "dark"
+      "tone": "dark",
+      "x": 34.9,
+      "y": 72.0,
+      "x2": 13.5,
+      "y2": 87.3
      },
      {
       "type": "arrow",
-      "x": 43.0,
-      "y": 89.9,
-      "x2": 15.1,
-      "y2": 88.8,
       "kind": "run",
-      "tone": "dark"
+      "tone": "dark",
+      "x": 41.7,
+      "y": 89.5,
+      "x2": 15.0,
+      "y2": 89.5
      },
      {
       "type": "text",
@@ -4379,7 +4482,9 @@
       "text": "Safe\nZone",
       "pill": true
      }
-    ]
+    ],
+    "margin": 4.0,
+    "title": "6v6 game"
    }
   ]
  },

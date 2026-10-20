@@ -1,10 +1,10 @@
 {
- "generated": "2026-10-20 09:39 BST",
+ "generated": "2026-10-20 09:41 BST",
  "method": "pass = sheet counts read from gridded high-zoom crops of the original sheet (scripts in elt-shots/zoom6.py, spec6/*.txt) and checked side-by-side against the app at 390px; app counts generated from src/data/layouts.json. Arrow kinds and paths compared visually. Drills not re-read at high zoom in pass 6 are marked fail so they are not presented as verified.",
  "summary": {
   "total": 104,
-  "pass": 98,
-  "fail": 6
+  "pass": 99,
+  "fail": 5
  },
  "drills": {
   "advanced-game-related-practice-007-shoot-to-kill": {
@@ -330,30 +330,49 @@
   "advanced-game-related-practice-call-of-duty": {
    "app": {
     "pitches": 2,
-    "players": {
-     "blue": 6,
-     "green": 2,
-     "yellow": 6
+    "players": {},
+    "balls": 0,
+    "cones": {},
+    "markers": {
+     "black dot": 16,
+     "blue square": 6,
+     "green square": 2,
+     "white square": 16,
+     "yellow square": 6
     },
-    "balls": 16,
-    "cones": {
-     "white": 16
-    },
-    "markers": {},
     "arrows": {
      "pass": 2,
      "run": 1
     },
-    "areas_lines": 10,
+    "areas_lines": 12,
     "goals": 4,
     "off_pitch_items": 0,
     "text": 1
    },
    "sheet": {
-    "pitches": 2
+    "pitches": 2,
+    "players": {},
+    "balls": 0,
+    "cones": {},
+    "markers": {
+     "black dot": 16,
+     "blue square": 6,
+     "green square": 2,
+     "white square": 16,
+     "yellow square": 6
+    },
+    "arrows": {
+     "pass": 2,
+     "run": 1
+    },
+    "areas_lines": 12,
+    "goals": 4,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/p7v5.txt",
+   "status": "pass",
+   "note": "Source sheet is byte-identical to islands-of-adventure/2.png. Coloured corner zones are drawn as tinted fills (the pale-green zones as grass with a dark outline); grey squares drawn white; green squares use a new green marker colour."
   },
   "advanced-game-related-practice-circle-of-control": {
    "app": {
