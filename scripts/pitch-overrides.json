@@ -25280,5 +25280,321 @@
     "trace": "/drills/game-related-practice-build-or-break2/pitch.png"
    }
   ]
+ },
+ "advanced-game-related-practice-one-direction": {
+  "keep": [],
+  "diagrams": [
+   {
+    "title": "Set up (B)",
+    "ratio": 0.36,
+    "margin": 9,
+    "trace": "/drills/advanced-game-related-practice-one-direction/pitch.png",
+    "items": [
+     {
+      "type": "line",
+      "x": 0,
+      "y": 23.4,
+      "x2": 100,
+      "y2": 23.4,
+      "tone": "dark",
+      "dashed": false
+     },
+     {
+      "type": "line",
+      "x": 0,
+      "y": 48.9,
+      "x2": 100,
+      "y2": 48.9,
+      "tone": "dark",
+      "dashed": false
+     },
+     {
+      "type": "line",
+      "x": 0,
+      "y": 74.5,
+      "x2": 100,
+      "y2": 74.5,
+      "tone": "dark",
+      "dashed": false
+     },
+     {
+      "type": "goal",
+      "x": 37.1,
+      "y": -2.6,
+      "w": 27.3,
+      "h": 2.4
+     },
+     {
+      "type": "marker",
+      "shape": "square",
+      "x": 50.3,
+      "y": 1.7,
+      "color": "green"
+     },
+     {
+      "type": "marker",
+      "shape": "square",
+      "x": 49.9,
+      "y": 15.8,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "square",
+      "x": 49.9,
+      "y": 37.1,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "square",
+      "x": 51.9,
+      "y": 71.9,
+      "color": "yellow"
+     },
+     {
+      "type": "player",
+      "x": 30.8,
+      "y": 97.5,
+      "color": "cyan"
+     },
+     {
+      "type": "player",
+      "x": 70.3,
+      "y": 97.5,
+      "color": "cyan"
+     },
+     {
+      "type": "ball",
+      "x": 38.7,
+      "y": 96.3
+     },
+     {
+      "type": "text",
+      "x": 11.0,
+      "y": -2.3,
+      "text": "40 pts",
+      "size": 1.8,
+      "pill": true
+     },
+     {
+      "type": "text",
+      "x": 14.1,
+      "y": 21.1,
+      "text": "30 pts",
+      "size": 1.8,
+      "pill": true
+     },
+     {
+      "type": "text",
+      "x": 14.1,
+      "y": 46.7,
+      "text": "20 pts",
+      "size": 1.8,
+      "pill": true
+     },
+     {
+      "type": "text",
+      "x": 13.0,
+      "y": 71.8,
+      "text": "10 pts",
+      "size": 1.8,
+      "pill": true
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "dark",
+      "x": 50,
+      "y": 92.9,
+      "x2": 0.5,
+      "y2": 92.9
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "dark",
+      "x": 50,
+      "y": 92.9,
+      "x2": 99.5,
+      "y2": 92.9
+     },
+     {
+      "type": "text",
+      "x": 46.6,
+      "y": 90.4,
+      "text": "12 yds",
+      "size": 1.8,
+      "pill": true
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": 106.4,
+      "y": 87.2,
+      "x2": 106.4,
+      "y2": 76.2
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": 106.4,
+      "y": 87.2,
+      "x2": 106.4,
+      "y2": 98.3
+     },
+     {
+      "type": "text",
+      "x": -7.7,
+      "y": 67.9,
+      "text": "12 yds",
+      "size": 1.8,
+      "angle": -90,
+      "pill": true
+     }
+    ]
+   },
+   {
+    "title": "Set up (A)",
+    "ratio": 0.473,
+    "margin": 8,
+    "items": [
+     {
+      "type": "line",
+      "x": 0,
+      "y": 22.7,
+      "x2": 100,
+      "y2": 22.7,
+      "tone": "dark",
+      "dashed": false
+     },
+     {
+      "type": "line",
+      "x": 0,
+      "y": 49.0,
+      "x2": 100,
+      "y2": 49.0,
+      "tone": "dark",
+      "dashed": false
+     },
+     {
+      "type": "line",
+      "x": 0,
+      "y": 74.5,
+      "x2": 100,
+      "y2": 74.5,
+      "tone": "dark",
+      "dashed": false
+     },
+     {
+      "type": "goal",
+      "x": 39.4,
+      "y": 100.3,
+      "w": 21.2,
+      "h": 2.3
+     },
+     {
+      "type": "player",
+      "x": 27.9,
+      "y": 2.1,
+      "color": "cyan"
+     },
+     {
+      "type": "player",
+      "x": 71.3,
+      "y": 2.5,
+      "color": "cyan"
+     },
+     {
+      "type": "ball",
+      "x": 66.8,
+      "y": 4.7
+     },
+     {
+      "type": "marker",
+      "shape": "square",
+      "x": 49.9,
+      "y": 25.1,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "square",
+      "x": 51.4,
+      "y": 52.0,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "square",
+      "x": 51.4,
+      "y": 78.3,
+      "color": "yellow"
+     },
+     {
+      "type": "marker",
+      "shape": "square",
+      "x": 51.4,
+      "y": 98.2,
+      "color": "green"
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": 49.2,
+      "y": -1.6,
+      "x2": 2.0,
+      "y2": -1.6
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": 49.2,
+      "y": -1.6,
+      "x2": 96.5,
+      "y2": -1.6
+     },
+     {
+      "type": "text",
+      "x": 46.1,
+      "y": -5.5,
+      "text": "20 yds",
+      "size": 1.8,
+      "pill": true
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": -5.2,
+      "y": 12.0,
+      "x2": -5.2,
+      "y2": 3.1
+     },
+     {
+      "type": "arrow",
+      "kind": "pass",
+      "tone": "light",
+      "x": -5.2,
+      "y": 12.0,
+      "x2": -5.2,
+      "y2": 20.9
+     },
+     {
+      "type": "text",
+      "x": 82.5,
+      "y": 14.4,
+      "text": "15 yds",
+      "size": 1.8,
+      "angle": -90,
+      "pill": true
+     }
+    ]
+   }
+  ]
  }
 }
