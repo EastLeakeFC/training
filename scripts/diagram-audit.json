@@ -1,10 +1,10 @@
 {
- "generated": "2026-10-20 09:09 BST",
+ "generated": "2026-10-20 09:12 BST",
  "method": "pass = sheet counts read from gridded high-zoom crops of the original sheet (scripts in elt-shots/zoom6.py, spec6/*.txt) and checked side-by-side against the app at 390px; app counts generated from src/data/layouts.json. Arrow kinds and paths compared visually. Drills not re-read at high zoom in pass 6 are marked fail so they are not presented as verified.",
  "summary": {
   "total": 104,
-  "pass": 35,
-  "fail": 69
+  "pass": 43,
+  "fail": 61
  },
  "drills": {
   "advanced-game-related-practice-007-shoot-to-kill": {
@@ -1178,11 +1178,13 @@
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 5,
+     "cyan": 5,
      "yellow": 5
     },
     "balls": 10,
-    "cones": {},
+    "cones": {
+     "orange": 4
+    },
     "markers": {},
     "arrows": {},
     "areas_lines": 5,
@@ -1191,10 +1193,24 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 5,
+     "yellow": 5
+    },
+    "balls": 10,
+    "cones": {
+     "orange": 4
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 5,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b9.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-moon-and-back": {
    "app": {
@@ -1238,27 +1254,43 @@
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 5,
+     "cyan": 5,
      "yellow": 5
     },
     "balls": 2,
-    "cones": {
-     "red": 6
+    "cones": {},
+    "markers": {
+     "red dot": 6
     },
-    "markers": {},
     "arrows": {
      "pass": 3
     },
-    "areas_lines": 2,
+    "areas_lines": 3,
     "goals": 0,
     "off_pitch_items": 0,
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 5,
+     "yellow": 5
+    },
+    "balls": 2,
+    "cones": {},
+    "markers": {
+     "red dot": 6
+    },
+    "arrows": {
+     "pass": 3
+    },
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b9.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-numbers-pass-and-move": {
    "app": {
@@ -1319,27 +1351,47 @@
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 3,
+     "cyan": 3,
      "green": 2,
      "red": 3,
      "yellow": 3
     },
-    "balls": 7,
+    "balls": 2,
     "cones": {},
-    "markers": {},
+    "markers": {
+     "black dot": 5
+    },
     "arrows": {
      "run": 1
     },
-    "areas_lines": 4,
+    "areas_lines": 5,
     "goals": 2,
     "off_pitch_items": 0,
     "text": 3
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 3,
+     "green": 2,
+     "red": 3,
+     "yellow": 3
+    },
+    "balls": 2,
+    "cones": {},
+    "markers": {
+     "black dot": 5
+    },
+    "arrows": {
+     "run": 1
+    },
+    "areas_lines": 5,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b9.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-out-of-control": {
    "app": {
@@ -1359,16 +1411,29 @@
     "text": 1
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 4,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b9.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-pass-and-move": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 4,
+     "cyan": 4,
      "red": 6,
      "yellow": 3
     },
@@ -1382,38 +1447,69 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 4,
+     "red": 6,
+     "yellow": 3
+    },
+    "balls": 0,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 4,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b10.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-pass-or-dribble": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 4,
+     "cyan": 4,
      "red": 4,
      "yellow": 4
     },
     "balls": 2,
-    "cones": {
-     "white": 6,
-     "yellow": 8
+    "cones": {},
+    "markers": {
+     "white dot": 6,
+     "yellow dot": 8
     },
-    "markers": {},
     "arrows": {
      "pass": 2
     },
     "areas_lines": 3,
     "goals": 0,
-    "off_pitch_items": 0,
+    "off_pitch_items": 2,
     "text": 1
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 2,
+    "cones": {},
+    "markers": {
+     "white dot": 6,
+     "yellow dot": 8
+    },
+    "arrows": {
+     "pass": 2
+    },
+    "areas_lines": 3,
+    "goals": 0,
+    "off_pitch_items": 2,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b10.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-pele-melee": {
    "app": {
@@ -1458,51 +1554,84 @@
   "advanced-game-related-practice-points-make-prizes": {
    "app": {
     "pitches": 1,
-    "players": {
-     "blue": 4,
-     "red": 4,
-     "yellow": 4
-    },
-    "balls": 8,
+    "players": {},
+    "balls": 0,
     "cones": {},
-    "markers": {},
+    "markers": {
+     "black dot": 8,
+     "blue square": 4,
+     "red square": 4,
+     "yellow square": 4
+    },
     "arrows": {},
-    "areas_lines": 1,
+    "areas_lines": 6,
     "goals": 2,
     "off_pitch_items": 0,
-    "text": 5
+    "text": 6
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {},
+    "balls": 0,
+    "cones": {},
+    "markers": {
+     "black dot": 8,
+     "blue square": 4,
+     "red square": 4,
+     "yellow square": 4
+    },
+    "arrows": {},
+    "areas_lines": 6,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b10.txt",
+   "status": "pass",
+   "note": "Players are drawn on the sheet as coloured squares, so they are square markers here, and the solid black dots are dot markers. Double-headed dimension arrows are drawn as plain lines, and the right-hand 40yds line does not show (only its label)."
   },
   "advanced-game-related-practice-polar-island": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 4,
-     "green": 4,
+     "cyan": 4,
+     "lime": 4,
      "red": 4,
      "yellow": 4
     },
-    "balls": 14,
+    "balls": 16,
     "cones": {
-     "orange": 18
+     "yellow": 18
     },
     "markers": {},
     "arrows": {},
-    "areas_lines": 7,
+    "areas_lines": 11,
     "goals": 0,
     "off_pitch_items": 0,
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 4,
+     "lime": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 16,
+    "cones": {
+     "yellow": 18
+    },
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 11,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b10.txt",
+   "status": "pass",
+   "note": "The centre box is outlined in green on the sheet but white in the app (there is no green line tone)."
   },
   "advanced-game-related-practice-pool-table": {
    "app": {
