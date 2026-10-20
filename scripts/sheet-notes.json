@@ -1,0 +1,5 @@
+{
+ "_about": "Notes shown on a drill page about its source sheet. Applied by scripts/extract-drills.py.",
+ "advanced-game-related-practice-fruit-and-veg": "In the source workbook, this drill's sheet is a copy of Turn, Turn, Turn's sheet (both point at the same image). The genuine Fruit and Veg sheet isn't in the workbook, so the diagram and notes here may belong to Turn, Turn, Turn.",
+ "advanced-game-related-practice-land-mines": "In the source workbook, this drill's sheet is a copy of Creating Space's sheet (both point at the same image). The genuine Land Mines sheet isn't in the workbook, so the diagram and notes here may belong to Creating Space."
+}

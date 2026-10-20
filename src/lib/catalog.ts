@@ -18,6 +18,8 @@ export type Drill = {
   phase: Phase;
   elements: string[];
   images: string[];
+  /** Shown on the drill page when the workbook's own sheet is suspect. */
+  sheetNote?: string;
 };
 
 export type BoardPhase = "all" | Phase;

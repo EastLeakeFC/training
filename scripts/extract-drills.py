@@ -226,6 +226,18 @@ def main() -> None:
         drill["images"] = images
         del drill["sheet"]
 
+    # Hand fixes that must survive a rebuild: element tags and sheet notes.
+    tag_fixes = json.loads((REPO / "scripts" / "tag-overrides.json").read_text())
+    sheet_notes = json.loads((REPO / "scripts" / "sheet-notes.json").read_text())
+    order = [element_id for element_id, *_ in ELEMENTS]
+    for drill in drills:
+        fix = tag_fixes.get(drill["slug"])
+        if fix:
+            chosen = set(fix["set"]) if "set" in fix else set(drill["elements"]) | set(fix.get("add", []))
+            drill["elements"] = [element_id for element_id in order if element_id in chosen]
+        if drill["slug"] in sheet_notes:
+            drill["sheetNote"] = sheet_notes[drill["slug"]]
+
     payload = {
         "elements": [
             {"id": element_id, "label": label, "group": group, "side": side}

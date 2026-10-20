@@ -1,0 +1,24 @@
+{
+ "_about": "Coaching-element tags changed by hand. Applied by scripts/extract-drills.py after reading the Data sheet. 'source' says where each change comes from.",
+ "arrival-activities-through-the-gates": {
+  "add": [
+   "delay"
+  ],
+  "source": "workbook",
+  "note": "The Data sheet's DELAY cell holds a stray backtick (`) instead of 1; read as a tick."
+ },
+ "game-related-practice-1-v-2-and-2-v-1": {
+  "set": [
+   "penetration",
+   "cover-balance",
+   "press",
+   "passing",
+   "receiving",
+   "finishing",
+   "pressing",
+   "covering"
+  ],
+  "source": "inferred",
+  "note": "The workbook tags no elements for this drill. Inferred from its own sheet (GK passes to a lone attacker who goes 1v2 to score; defenders win it, combine and attack 2v1; players recover to stop the attack) and limited to elements shared by the similar 1 v 1 To Score and 1 v 2 & 3 v 2 drills. Not from the workbook."
+ }
+}
