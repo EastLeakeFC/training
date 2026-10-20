@@ -33,6 +33,22 @@ export type PitchItem =
       tone?: LineTone;
       dashed?: boolean;
     }
+  /**
+   * Words written on the sheet's diagram (a zone name, a distance, "Target Man").
+   * Centred on x,y. size is the letter height in pitch percent, angle in degrees,
+   * and pill puts a dark rounded background behind it so it reads on grass.
+   */
+  | {
+      id: string;
+      type: "text";
+      x: number;
+      y: number;
+      text: string;
+      size?: number;
+      tone?: LineTone;
+      angle?: number;
+      pill?: boolean;
+    }
   | {
       id: string;
       type: "arrow";
@@ -55,7 +71,19 @@ export type ArrowKind = (typeof ARROW_KINDS)[number];
  * Stroke colour of a line or arrow on the sheet: steel blue (the usual pass and
  * run colour), black, white, or a bib colour ("royal" is the bib blue).
  */
-export type LineTone = "blue" | "dark" | "light" | "red" | "orange" | "yellow" | "purple" | "royal";
+export type LineTone =
+  | "blue"
+  | "dark"
+  | "light"
+  | "red"
+  | "orange"
+  | "yellow"
+  | "purple"
+  | "royal"
+  /** Pale blue ground some sheets put around the pitch (The Clock Face). */
+  | "sky"
+  /** Plain grass, for a playing area drawn on top of a coloured ground. */
+  | "grass";
 
 export const CONE_COLORS = ["white", "orange", "yellow", "red", "blue"] as const;
 export type ConeColor = (typeof CONE_COLORS)[number];
@@ -69,7 +97,17 @@ const LINE_STROKE: Record<LineTone, string> = {
   yellow: "var(--color-bib-yellow)",
   purple: "var(--color-bib-purple)",
   royal: "var(--color-bib-blue)",
+  sky: "#b9d7f2",
+  grass: "var(--color-pitch)",
 };
+
+/** Fill opacity for a filled zone or ring of this tone. */
+export function fillOpacity(tone: LineTone | undefined, kind: "outline" | "ring") {
+  if (tone === "grass" || tone === "sky") return 1;
+  if (tone === "light") return 0.3;
+  if (kind === "ring") return tone ? 0.55 : 0.3;
+  return tone && tone !== "dark" ? 0.5 : 0.08;
+}
 
 export function lineStroke(tone: LineTone | undefined, fallback: LineTone) {
   return LINE_STROKE[tone ?? fallback];
