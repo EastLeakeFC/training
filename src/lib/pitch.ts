@@ -89,7 +89,7 @@ export type LineTone =
   /** Plain grass, for a playing area drawn on top of a coloured ground. */
   | "grass";
 
-export const CONE_COLORS = ["white", "orange", "yellow", "red", "blue", "black"] as const;
+export const CONE_COLORS = ["white", "orange", "yellow", "red", "blue", "black", "green"] as const;
 export type ConeColor = (typeof CONE_COLORS)[number];
 
 const LINE_STROKE: Record<LineTone, string> = {
@@ -233,6 +233,7 @@ const CONE_FILL: Record<ConeColor, string> = {
   red: "var(--color-bib-red)",
   blue: "var(--color-bib-blue)",
   black: "var(--color-bib-black)",
+  green: "var(--color-bib-green)",
 };
 
 export function coneFill(color: ConeColor | undefined) {
