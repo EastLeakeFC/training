@@ -94,6 +94,15 @@ function DrillPage() {
               <p className="mt-4 text-sm text-muted">This drill has no coaching elements tagged yet.</p>
             )}
 
+            {drill.sheetNote ? (
+              <p
+                role="note"
+                className="mt-4 rounded-card border border-accent/50 bg-surface px-4 py-3 text-sm text-pretty text-ink"
+              >
+                {drill.sheetNote}
+              </p>
+            ) : null}
+
             {/*
               Mobile keeps one column: pitches, original sheet, then notes.
               Desktop puts the pitches on the left (spanning both rows) and the

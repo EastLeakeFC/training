@@ -515,6 +515,7 @@
       "phase": "arrival",
       "elements": [
         "penetration",
+        "delay",
         "cover-balance",
         "passing",
         "receiving",
@@ -594,7 +595,16 @@
       "name": "GAME RELATED PRACTICE - 1 v 2 & 2 v 1",
       "short": "1 v 2 & 2 v 1",
       "phase": "game",
-      "elements": [],
+      "elements": [
+        "penetration",
+        "cover-balance",
+        "press",
+        "passing",
+        "receiving",
+        "finishing",
+        "pressing",
+        "covering"
+      ],
       "images": [
         "/drills/game-related-practice-1-v-2-and-2-v-1/1.png",
         "/drills/game-related-practice-1-v-2-and-2-v-1/2.png"
@@ -1449,7 +1459,8 @@
       ],
       "images": [
         "/drills/advanced-game-related-practice-fruit-and-veg/1.png"
-      ]
+      ],
+      "sheetNote": "In the source workbook, this drill's sheet is a copy of Turn, Turn, Turn's sheet (both point at the same image). The genuine Fruit and Veg sheet isn't in the workbook, so the diagram and notes here may belong to Turn, Turn, Turn."
     },
     {
       "slug": "advanced-game-related-practice-golden-balls",
@@ -1666,7 +1677,8 @@
       ],
       "images": [
         "/drills/advanced-game-related-practice-land-mines/1.png"
-      ]
+      ],
+      "sheetNote": "In the source workbook, this drill's sheet is a copy of Creating Space's sheet (both point at the same image). The genuine Land Mines sheet isn't in the workbook, so the diagram and notes here may belong to Creating Space."
     },
     {
       "slug": "advanced-game-related-practice-creating-space",

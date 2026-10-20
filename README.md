@@ -55,6 +55,8 @@ Coloured dots on a diagram become players. Boxes become zones. Goals become goal
 
 Straight PowerPoint pitches map cleanly (Team Tag, Build or Break). Sheets with two pitches, hatched goals, or a lot of arrows are a starting point. Use Edit pitch and Trace to correct them. Coaching cards the OCR could not read cleanly are typed up by hand in `scripts/notes-overrides.json`, and drill names that needed fixing are in `NAME_OVERRIDES` in `scripts/extract-drills.py`. One Direction's sheet is an EMF drawing; `extract-drills.py` uses the converted PNG in `attachments/emf-png/` (or converts it with LibreOffice if that file is missing). The original image is on every drill page.
 
+Tag fixes live in `scripts/tag-overrides.json`, which `extract-drills.py` applies on every rebuild. Each entry says whether it came from the workbook or was inferred: Through the Gates' Delay cell holds a stray backtick and is read as a tick, and 1 v 2 & 2 v 1 has no tags in the workbook, so its tags are inferred from its sheet. `scripts/sheet-notes.json` adds a visible note to drills whose sheet in the workbook is a copy of another drill's (Fruit and Veg, Land Mines).
+
 The wording was read from the sheet images, so the odd line is still a little rough. The card is easier to scan than the scan itself.
 
 ## Rebuilding the data
