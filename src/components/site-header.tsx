@@ -1,58 +1,201 @@
-import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { THEME_LABEL, applyTheme, isThemeId, nextTheme, type ThemeId } from "@/lib/theme";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { createPortal } from "react-dom";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { ExternalLink, Menu, X } from "lucide-react";
+import { defaultSearch, type BoardSearch } from "@/lib/catalog";
+import {
+  THEME_LABEL,
+  THEME_PARAM,
+  applyTheme,
+  isThemeId,
+  nextTheme,
+  themeFromParam,
+  type ThemeId,
+} from "@/lib/theme";
 
-function ThemeSwitch() {
+/**
+ * The header follows adamsuk/eastleakefc (src/components/SiteHeader.tsx and
+ * the .site-header rules in src/site.css): name on the left; links, the team
+ * crest that switches theme, and a menu button below 880px on the right.
+ */
+
+const CLUB_SITE = "https://eastleakefc.co.uk/";
+
+function useTheme(): ThemeId {
   const [theme, setTheme] = useState<ThemeId>("bantams");
+  useEffect(() => {
+    const read = () => {
+      const current = document.documentElement.dataset.theme;
+      if (isThemeId(current)) setTheme(current);
+    };
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
+  return theme;
+}
+
+/**
+ * The theme also lives in the address, as `?theme=bantams|ladies|robins`, so a
+ * shared link opens in the same theme. When the address arrives without it, it
+ * is put back with a replace; when it carries a different valid theme (Back to
+ * an earlier one, say), the page follows the address. Same as the club site.
+ */
+function ThemeSwitch({ theme }: { theme: ThemeId }) {
+  const navigate = useNavigate();
+  const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+  const raw = search[THEME_PARAM];
+  const upcoming = nextTheme(theme);
 
   useEffect(() => {
     const current = document.documentElement.dataset.theme;
-    if (isThemeId(current)) setTheme(current);
-  }, []);
+    if (!isThemeId(current)) return;
+    const linked = themeFromParam(raw);
+    if (linked && linked !== current) {
+      applyTheme(linked);
+      if (raw === linked) return;
+    }
+    const wanted = linked ?? current;
+    if (raw === wanted) return;
+    void navigate({
+      to: ".",
+      search: (prev: Record<string, unknown>) => ({ ...prev, [THEME_PARAM]: wanted }),
+      replace: true,
+      resetScroll: false,
+    } as never);
+  }, [raw, navigate]);
 
-  const next = nextTheme(theme);
+  function switchTheme() {
+    applyTheme(upcoming);
+    void navigate({
+      to: ".",
+      search: (prev: Record<string, unknown>) => ({ ...prev, [THEME_PARAM]: upcoming }),
+      replace: true,
+      resetScroll: false,
+    } as never);
+  }
+
   return (
-    <button
-      type="button"
-      onClick={() => {
-        applyTheme(next);
-        setTheme(next);
-      }}
-      aria-label={`Theme: ${THEME_LABEL[theme]}. Switch to ${THEME_LABEL[next]}`}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] font-semibold text-muted hover:text-ink"
-    >
-      <span aria-hidden="true" className="h-3 w-3 rounded-full bg-accent" />
-      {THEME_LABEL[theme]}
+    <button type="button" className="theme-switch" onClick={switchTheme}>
+      <span className="theme-crest" aria-hidden="true" />
+      <span className="sr-only">
+        {THEME_LABEL[theme]} theme. Switch to {THEME_LABEL[upcoming]}.
+      </span>
     </button>
   );
 }
 
-export function SiteHeader() {
+function ClubSiteLink({ theme, className, onClick }: { theme: ThemeId; className: string; onClick?: () => void }) {
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-line bg-header backdrop-blur-[16px]">
-      <div className="mx-auto flex h-full w-[min(1080px,calc(100%-40px))] items-center gap-3">
-        <Link
-          to="/"
-          search={(prev) => ({
-            e: prev.e ?? "",
-            phase: prev.phase ?? "all",
-            match: prev.match ?? "all",
-            q: prev.q ?? "",
-          })}
-          className="flex min-w-0 items-center gap-[10px] text-ink no-underline"
-        >
-          <img src="/crest.webp" alt="" width={48} height={56} className="h-10 w-auto" />
-          <span className="min-w-0">
-            <span className="block truncate font-display text-base font-extrabold leading-tight tracking-[-0.03em]">
-              East Leake FC
-            </span>
-            <span className="block text-sm text-muted">Training board</span>
+    <a
+      className={className}
+      href={`${CLUB_SITE}?${THEME_PARAM}=${theme}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+    >
+      Club site
+      <ExternalLink className="external-mark" aria-hidden="true" />
+      <span className="sr-only"> opens in a new tab</span>
+    </a>
+  );
+}
+
+/** Going back to the board keeps the shortlist the coach had picked. */
+const keepShortlist = (prev: Partial<BoardSearch>): BoardSearch => ({ ...defaultSearch, ...prev });
+
+function DrillsLink({ className, onClick }: { className: string; onClick?: () => void }) {
+  return (
+    <Link
+      to="/"
+      className={className}
+      search={keepShortlist}
+      activeOptions={{ exact: true, includeSearch: false }}
+      onClick={onClick}
+    >
+      Drills
+    </Link>
+  );
+}
+
+export function SiteHeader() {
+  const theme = useTheme();
+  const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const closedAt = useRef(0);
+  const onDrillPage = pathname.startsWith("/drills/");
+
+  function closeMenu() {
+    closedAt.current = performance.now();
+    flushSync(() => setOpen(false));
+  }
+
+  function toggleMenu() {
+    if (performance.now() - closedAt.current < 700) return;
+    setOpen((value) => !value);
+  }
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  // A drill page sits under Drills, so the link stays marked there too.
+  const linkClass = onDrillPage ? "nav-link active" : "nav-link";
+
+  return (
+    <header className="site-header">
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
+      <div className="wrap bar">
+        <Link to="/" search={keepShortlist} className="brand" aria-label="East Leake FC training board, home">
+          <span className="brand-name">
+            East Leake FC <span className="brand-sub">Training</span>
           </span>
         </Link>
-        <div className="ml-auto flex flex-none items-center">
-          <ThemeSwitch />
+        <div className="bar-end">
+          <nav className="desktop-nav" aria-label="Primary">
+            <DrillsLink className={linkClass} />
+            <ClubSiteLink theme={theme} className="nav-link" />
+          </nav>
+          <ThemeSwitch theme={theme} />
+          <button
+            type="button"
+            className="menu-button"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={toggleMenu}
+          >
+            {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          </button>
         </div>
       </div>
+      {open
+        ? createPortal(
+            <nav id="site-menu" className="mobile-nav" aria-label="Menu">
+              <DrillsLink className={linkClass} onClick={closeMenu} />
+              <ClubSiteLink theme={theme} className="nav-link" onClick={closeMenu} />
+            </nav>,
+            document.body,
+          )
+        : null}
     </header>
   );
 }
