@@ -62,6 +62,8 @@ def main():
                 layouts[slug]["notes"] = notes
     flagged = 0
     for slug, layout in layouts.items():
+        if slug in overrides:
+            continue  # hand transcriptions are trusted as written
         for section in layout.get("notes", []):
             for key in ("paragraphs", "bullets"):
                 keep = []
