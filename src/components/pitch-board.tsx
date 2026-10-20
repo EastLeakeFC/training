@@ -805,9 +805,10 @@ function PitchText({
   const rad = (angle * Math.PI) / 180;
   const halfW = (Math.abs(Math.cos(rad)) * boxW + Math.abs(Math.sin(rad)) * boxH) / 2;
   const halfH = (Math.abs(Math.sin(rad)) * boxW + Math.abs(Math.cos(rad)) * boxH) / 2;
-  // Keep the whole label on the pitch.
-  const x = Math.min(viewWidth - halfW, Math.max(halfW, item.x));
-  const y = Math.min(100 - halfH, Math.max(halfH, item.y));
+  // Keep the whole label on the board (the pitch plus any off-pitch margin).
+  const mx = boardMargin * (viewWidth / 100);
+  const x = Math.min(viewWidth + mx - halfW, Math.max(halfW - mx, item.x));
+  const y = Math.min(100 + boardMargin - halfH, Math.max(halfH - boardMargin, item.y));
   const fill = item.tone ? lineStroke(item.tone, "light") : "var(--color-pitch-line)";
   const top = y - ((lines.length - 1) * size * 1.15) / 2;
   return (

@@ -231,8 +231,8 @@
  "advanced-game-related-practice-juggernought": [
   [
    0,
-   28.5,
-   30,
+   29.3,
+   26.6,
    "1",
    {
     "pill": false
@@ -240,8 +240,8 @@
   ],
   [
    0,
-   72.5,
-   30,
+   70.8,
+   26.4,
    "2",
    {
     "pill": false
@@ -249,8 +249,8 @@
   ],
   [
    0,
-   28.5,
-   71,
+   29.3,
+   70,
    "3",
    {
     "pill": false
@@ -258,8 +258,8 @@
   ],
   [
    0,
-   72.5,
-   71,
+   72.6,
+   70,
    "4",
    {
     "pill": false
@@ -417,6 +417,28 @@
    "End Zone",
    {
     "angle": 90
+   }
+  ]
+ ],
+ "advanced-game-related-practice-gladiator": [
+  [
+   0,
+   -5.7,
+   45,
+   "Skill Zone",
+   {
+    "angle": -90,
+    "pill": false
+   }
+  ],
+  [
+   0,
+   105.9,
+   47,
+   "Skill Zone",
+   {
+    "angle": 90,
+    "pill": false
    }
   ]
  ]

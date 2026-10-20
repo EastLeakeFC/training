@@ -1,10 +1,10 @@
 {
- "generated": "2026-10-20 09:04 BST",
+ "generated": "2026-10-20 09:09 BST",
  "method": "pass = sheet counts read from gridded high-zoom crops of the original sheet (scripts in elt-shots/zoom6.py, spec6/*.txt) and checked side-by-side against the app at 390px; app counts generated from src/data/layouts.json. Arrow kinds and paths compared visually. Drills not re-read at high zoom in pass 6 are marked fail so they are not presented as verified.",
  "summary": {
   "total": 104,
-  "pass": 27,
-  "fail": 77
+  "pass": 35,
+  "fail": 69
  },
  "drills": {
   "advanced-game-related-practice-007-shoot-to-kill": {
@@ -416,7 +416,8 @@
     "text": 0
    },
    "sheet_source": "spec6/b7.txt",
-   "status": "pass"
+   "status": "pass",
+   "note": "source sheet image is byte-identical to advanced-game-related-practice-land-mines - the diagram may belong to the other drill; needs Scott to confirm"
   },
   "advanced-game-related-practice-decisions-decisions": {
    "app": {
@@ -759,7 +760,8 @@
     "pitches": 1
    },
    "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "reason": "not re-audited at high zoom in pass 6; source sheet image is byte-identical to advanced-game-related-practice-turn-turn-turn - the diagram may belong to the other drill; needs Scott to confirm",
+   "note": "source sheet image is byte-identical to advanced-game-related-practice-turn-turn-turn - the diagram may belong to the other drill; needs Scott to confirm"
   },
   "advanced-game-related-practice-fundamental-movements": {
    "app": {
@@ -788,14 +790,14 @@
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 8,
+     "cyan": 8,
      "yellow": 8
     },
     "balls": 8,
-    "cones": {
-     "red": 16
+    "cones": {},
+    "markers": {
+     "red dot": 16
     },
-    "markers": {},
     "arrows": {},
     "areas_lines": 0,
     "goals": 0,
@@ -803,32 +805,59 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 8,
+     "yellow": 8
+    },
+    "balls": 8,
+    "cones": {},
+    "markers": {
+     "red dot": 16
+    },
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b8.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-gladiator": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 6,
-     "orange": 6
+     "cyan": 6,
+     "yellow": 6
     },
     "balls": 6,
     "cones": {},
     "markers": {},
     "arrows": {},
-    "areas_lines": 2,
+    "areas_lines": 5,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 2
+   },
+   "sheet": {
+    "pitches": 1,
+    "players": {
+     "cyan": 6,
+     "yellow": 6
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 5,
     "goals": 0,
     "off_pitch_items": 0,
     "text": 0
    },
-   "sheet": {
-    "pitches": 1
-   },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b8.txt",
+   "status": "pass",
+   "note": "Sheet writes 'Skill Zone' one letter per line down each side strip; app shows the same words rotated."
   },
   "advanced-game-related-practice-glory-hunters": {
    "app": {
@@ -848,42 +877,72 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "red": 5,
+     "yellow": 1
+    },
+    "balls": 2,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 1,
+    "goals": 6,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b8.txt",
+   "status": "pass",
+   "note": "Five curved yellow-rimmed mini-goals are drawn as straight mini-goal nets (no curved goal item)."
   },
   "advanced-game-related-practice-golden-balls": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 6,
-     "red": 2,
+     "cyan": 6,
+     "green": 2,
      "yellow": 6
     },
-    "balls": 6,
+    "balls": 7,
     "cones": {},
     "markers": {},
     "arrows": {
      "pass": 2,
      "run": 1
     },
-    "areas_lines": 3,
+    "areas_lines": 4,
     "goals": 2,
     "off_pitch_items": 0,
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 6,
+     "green": 2,
+     "yellow": 6
+    },
+    "balls": 7,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2,
+     "run": 1
+    },
+    "areas_lines": 4,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b8.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-hotbox": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 6,
+     "cyan": 6,
      "red": 6
     },
     "balls": 6,
@@ -896,16 +955,28 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 6,
+     "red": 6
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 6,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b8.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-housebreaker": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 6,
+     "cyan": 6,
      "yellow": 6
     },
     "balls": 6,
@@ -916,15 +987,30 @@
      "run": 2
     },
     "areas_lines": 6,
-    "goals": 0,
+    "goals": 2,
     "off_pitch_items": 0,
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 6,
+     "yellow": 6
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 2,
+     "run": 2
+    },
+    "areas_lines": 6,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b8.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-in-the-box": {
    "app": {
@@ -992,7 +1078,7 @@
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 8,
+     "cyan": 8,
      "red": 8
     },
     "balls": 4,
@@ -1007,10 +1093,24 @@
     "text": 4
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 8,
+     "red": 8
+    },
+    "balls": 4,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 4
+    },
+    "areas_lines": 7,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b8.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-land-mines": {
    "app": {
@@ -1035,7 +1135,8 @@
     "pitches": 1
    },
    "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "reason": "not re-audited at high zoom in pass 6; source sheet image is byte-identical to advanced-game-related-practice-creating-space - the diagram may belong to the other drill; needs Scott to confirm",
+   "note": "source sheet image is byte-identical to advanced-game-related-practice-creating-space - the diagram may belong to the other drill; needs Scott to confirm"
   },
   "advanced-game-related-practice-licence-to-pass": {
    "app": {
@@ -1978,16 +2079,16 @@
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 4,
+     "cyan": 4,
      "red": 4,
      "yellow": 4
     },
-    "balls": 6,
-    "cones": {
-     "white": 9,
-     "yellow": 4
+    "balls": 12,
+    "cones": {},
+    "markers": {
+     "white dot": 4,
+     "yellow dot": 4
     },
-    "markers": {},
     "arrows": {},
     "areas_lines": 0,
     "goals": 0,
@@ -1995,10 +2096,27 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 12,
+    "cones": {},
+    "markers": {
+     "white dot": 4,
+     "yellow dot": 4
+    },
+    "arrows": {},
+    "areas_lines": 0,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b8.txt",
+   "status": "pass",
+   "note": "source sheet image is byte-identical to advanced-game-related-practice-fruit-and-veg - the diagram may belong to the other drill; needs Scott to confirm"
   },
   "advanced-game-related-practice-youth-skills-corridor": {
    "app": {
