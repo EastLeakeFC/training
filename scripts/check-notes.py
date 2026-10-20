@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Flag OCR junk in the coaching notes of src/data/layouts.json.
+
+A line is junk when most of its tokens are not words: stray symbols, one- or
+two-letter fragments, or digit/letter mashes. Prints a report; with --strip it
+applies scripts/notes-overrides.json (hand transcriptions
+read off the sheet images), then removes remaining junk lines from the data and records them in scripts/notes-unreadable.json
+so nothing is silently lost. Text is never rewritten or guessed.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+LAYOUTS = REPO / "src" / "data" / "layouts.json"
+RECORD = REPO / "scripts" / "notes-unreadable.json"
+NOTES_OVERRIDES = REPO / "scripts" / "notes-overrides.json"
+SHORT_OK = {"a", "i", "a.", "to", "in", "on", "of", "up", "be", "if", "it", "is", "at", "as", "or", "by", "go", "do", "no", "so", "we", "an", "1", "2", "3", "4", "5", "6", "v", "x", "gk", "&", "-", "–", "—", "+"}
+WORD = re.compile(r"^[A-Za-z][a-z]*(?:['’][a-z]+)?[.,:;!?)]*$|^\(?[A-Za-z][a-z]+[.,:;!?)]*$|^\d+(?:[-–]\d+)?[.,:;%)]*$|^\d+v\d+[.,]?$", re.I)
+
+
+def junk_score(line: str) -> float:
+    tokens = line.split()
+    if not tokens:
+        return 1.0
+    bad = 0
+    for tok in tokens:
+        t = tok.strip("\u00ab\u00bb•*·\"'“”()[]")
+        if not t:
+            bad += 1
+            continue
+        if t.lower() in SHORT_OK:
+            continue
+        if len(t) <= 2 and not t.isdigit():
+            bad += 1
+            continue
+        if not WORD.match(t):
+            bad += 1
+    return bad / len(tokens)
+
+
+def is_junk(line: str) -> bool:
+    letters = sum(ch.isalpha() for ch in line)
+    if len(line.strip()) < 4:
+        return True
+    if letters / max(1, len(line)) < 0.5:
+        return True
+    return junk_score(line) > 0.45
+
+
+def main():
+    strip = "--strip" in sys.argv
+    layouts = json.loads(LAYOUTS.read_text())
+    record = json.loads(RECORD.read_text()) if RECORD.exists() else {}
+    overrides = json.loads(NOTES_OVERRIDES.read_text()) if NOTES_OVERRIDES.exists() else {}
+    if strip:
+        # Hand transcriptions from the sheet images replace OCR text wholesale.
+        for slug, notes in overrides.items():
+            if slug in layouts:
+                layouts[slug]["notes"] = notes
+    flagged = 0
+    for slug, layout in layouts.items():
+        for section in layout.get("notes", []):
+            for key in ("paragraphs", "bullets"):
+                keep = []
+                for line in section.get(key, []):
+                    if is_junk(line):
+                        flagged += 1
+                        print(f"{slug} | {section['heading']} | {line!r}")
+                        entry = {"heading": section["heading"], "text": line}
+                        bucket = record.setdefault(slug, [])
+                        if isinstance(bucket, list) and entry not in bucket:
+                            bucket.append(entry)
+                        continue
+                    keep.append(line)
+                if strip:
+                    section[key] = keep
+        if strip:
+            layout["notes"] = [s for s in layout.get("notes", []) if s.get("paragraphs") or s.get("bullets")]
+    print(f"flagged {flagged} lines")
+    if strip:
+        LAYOUTS.write_text(json.dumps(layouts, separators=(",", ":"), ensure_ascii=False))
+        RECORD.write_text(json.dumps(record, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

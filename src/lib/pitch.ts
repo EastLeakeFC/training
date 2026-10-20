@@ -10,6 +10,17 @@ export type PitchItem =
   | { id: string; type: "cone"; x: number; y: number; color?: ConeColor }
   | { id: string; type: "goal"; x: number; y: number; w: number; h: number }
   | { id: string; type: "zone"; x: number; y: number; w: number; h: number }
+  /** A closed shape (a diamond, a wedge, an angled box), in pitch percent. */
+  | {
+      id: string;
+      type: "outline";
+      points: [number, number][];
+      tone?: LineTone;
+      dashed?: boolean;
+      fill?: boolean;
+    }
+  /** A goal at an angle: centre, width, depth and rotation in degrees. */
+  | { id: string; type: "minigoal"; x: number; y: number; w: number; h: number; angle: number }
   /** A circular or oval playing area, drawn by its bounding box. */
   | { id: string; type: "ring"; x: number; y: number; w: number; h: number; dashed?: boolean }
   | {
@@ -148,14 +159,25 @@ export type NoteSection = {
   bullets: string[];
 };
 
+/** One pitch drawing. A sheet with two pitches has two of these. */
+export type Diagram = {
+  shape: "rect" | "diamond";
+  ratio: number;
+  items: PitchItem[];
+  trace: string | null;
+  title?: string;
+};
+
 export type DrillLayout = {
   shape: "rect" | "diamond";
   ratio: number;
   items: PitchItem[];
   trace: string | null;
   notes: NoteSection[];
-  /** False when the sheet has no single pitch diagram worth drawing. */
+  /** False when the sheet has no pitch diagram worth drawing. */
   pitch: boolean;
+  /** Extra pitches on the same sheet, drawn after the main one. */
+  diagrams?: Diagram[];
 };
 
 const layouts = raw as Record<string, DrillLayout>;
@@ -168,6 +190,15 @@ const empty: DrillLayout = {
   notes: [],
   pitch: false,
 };
+
+/** Every pitch on the sheet, main one first, each with its own edit storage key. */
+export function diagramsFor(slug: string, layout: DrillLayout): { key: string; diagram: Diagram }[] {
+  const main: Diagram[] = layout.items.length > 0 ? [layout] : [];
+  return [...main, ...(layout.diagrams ?? [])].map((diagram, index) => ({
+    key: index === 0 ? slug : `${slug}~${index}`,
+    diagram,
+  }));
+}
 
 export function layoutFor(slug: string): DrillLayout {
   return layouts[slug] ?? empty;
