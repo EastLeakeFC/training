@@ -1,10 +1,10 @@
 {
- "generated": "2026-10-20 09:12 BST",
+ "generated": "2026-10-20 09:14 BST",
  "method": "pass = sheet counts read from gridded high-zoom crops of the original sheet (scripts in elt-shots/zoom6.py, spec6/*.txt) and checked side-by-side against the app at 390px; app counts generated from src/data/layouts.json. Arrow kinds and paths compared visually. Drills not re-read at high zoom in pass 6 are marked fail so they are not presented as verified.",
  "summary": {
   "total": 104,
-  "pass": 43,
-  "fail": 61
+  "pass": 47,
+  "fail": 57
  },
  "drills": {
   "advanced-game-related-practice-007-shoot-to-kill": {
@@ -1738,10 +1738,10 @@
      "yellow": 1
     },
     "balls": 2,
-    "cones": {
-     "yellow": 4
+    "cones": {},
+    "markers": {
+     "yellow dot": 4
     },
-    "markers": {},
     "arrows": {},
     "areas_lines": 3,
     "goals": 2,
@@ -1749,42 +1749,72 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "blue": 5,
+     "red": 5,
+     "yellow": 1
+    },
+    "balls": 2,
+    "cones": {},
+    "markers": {
+     "yellow dot": 4
+    },
+    "arrows": {},
+    "areas_lines": 3,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b11.txt",
+   "status": "pass"
   },
   "advanced-game-related-practice-recovery-runs": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 7,
+     "cyan": 6,
      "yellow": 6
     },
-    "balls": 4,
+    "balls": 6,
     "cones": {},
     "markers": {},
     "arrows": {
-     "dribble": 1,
-     "pass": 2,
+     "pass": 3,
      "run": 1
     },
     "areas_lines": 0,
     "goals": 4,
-    "off_pitch_items": 15,
+    "off_pitch_items": 16,
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 6,
+     "yellow": 6
+    },
+    "balls": 6,
+    "cones": {},
+    "markers": {},
+    "arrows": {
+     "pass": 3,
+     "run": 1
+    },
+    "areas_lines": 0,
+    "goals": 4,
+    "off_pitch_items": 16,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b11.txt",
+   "status": "pass",
+   "note": "The sheet's wavy dribble is a solid S-curve, so it is drawn as a solid arrow along that same path (the dribble style would add a second wave)."
   },
   "advanced-game-related-practice-risky-business": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 8,
+     "cyan": 8,
      "green": 2,
      "yellow": 8
     },
@@ -1798,37 +1828,69 @@
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 8,
+     "green": 2,
+     "yellow": 8
+    },
+    "balls": 12,
+    "cones": {},
+    "markers": {},
+    "arrows": {},
+    "areas_lines": 2,
+    "goals": 2,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b11.txt",
+   "status": "pass",
+   "note": "12 balls in a tight column, counted from a 14x zoom; the players and balls overlap at 390px."
   },
   "advanced-game-related-practice-run-for-the-money": {
    "app": {
     "pitches": 1,
     "players": {
-     "blue": 4,
+     "cyan": 4,
      "red": 4,
      "yellow": 4
     },
     "balls": 12,
-    "cones": {
-     "yellow": 12
+    "cones": {},
+    "markers": {
+     "yellow dot": 12
     },
-    "markers": {},
     "arrows": {
-     "pass": 2
+     "pass": 4
     },
-    "areas_lines": 3,
+    "areas_lines": 5,
     "goals": 0,
     "off_pitch_items": 0,
     "text": 0
    },
    "sheet": {
-    "pitches": 1
+    "pitches": 1,
+    "players": {
+     "cyan": 4,
+     "red": 4,
+     "yellow": 4
+    },
+    "balls": 12,
+    "cones": {},
+    "markers": {
+     "yellow dot": 12
+    },
+    "arrows": {
+     "pass": 4
+    },
+    "areas_lines": 5,
+    "goals": 0,
+    "off_pitch_items": 0,
+    "text": 0
    },
-   "status": "fail",
-   "reason": "not re-audited at high zoom in pass 6"
+   "sheet_source": "spec6/b11.txt",
+   "status": "pass",
+   "note": "Each double-headed arrow is drawn as two single-headed arrows from the middle."
   },
   "advanced-game-related-practice-run-forest-run": {
    "app": {
