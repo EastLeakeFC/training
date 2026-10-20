@@ -8374,5 +8374,4337 @@
     "cy": 73.0
    }
   ]
+ },
+ "advanced-game-related-practice-gareth-gates": {
+  "keep": [],
+  "items": [
+   {
+    "type": "cone",
+    "x": 22.0,
+    "y": 9.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 15.0,
+    "y": 17.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 81.0,
+    "y": 7.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 87.0,
+    "y": 19.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 18.0,
+    "y": 31.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 18.0,
+    "y": 40.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 71.0,
+    "y": 36.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 62.0,
+    "y": 40.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 30.0,
+    "y": 51.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 37.0,
+    "y": 59.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 80.0,
+    "y": 57.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 81.0,
+    "y": 65.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 18.0,
+    "y": 82.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 31.0,
+    "y": 82.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 89.0,
+    "y": 82.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 84.0,
+    "y": 90.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 17.0,
+    "y": 13.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 55.0,
+    "y": 18.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 65.0,
+    "y": 38.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 65.0,
+    "y": 49.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 13.0,
+    "y": 50.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 81.0,
+    "y": 61.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 62.0,
+    "y": 77.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 23.0,
+    "y": 82.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 54.0,
+    "y": 7.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 84.0,
+    "y": 12.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 86.0,
+    "y": 24.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 16.0,
+    "y": 35.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 32.0,
+    "y": 55.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 60.0,
+    "y": 61.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 86.0,
+    "y": 87.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 93.0,
+    "color": "blue"
+   },
+   {
+    "type": "ball",
+    "x": 57.0,
+    "y": 9.0
+   },
+   {
+    "type": "ball",
+    "x": 49.0,
+    "y": 17.0
+   },
+   {
+    "type": "ball",
+    "x": 80.0,
+    "y": 26.0
+   },
+   {
+    "type": "ball",
+    "x": 63.0,
+    "y": 51.0
+   },
+   {
+    "type": "ball",
+    "x": 10.0,
+    "y": 54.0
+   },
+   {
+    "type": "ball",
+    "x": 67.0,
+    "y": 61.0
+   },
+   {
+    "type": "ball",
+    "x": 67.0,
+    "y": 79.0
+   },
+   {
+    "type": "ball",
+    "x": 49.0,
+    "y": 89.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-pele-melee": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      9.0,
+      10.0
+     ],
+     [
+      91.0,
+      10.0
+     ],
+     [
+      91.0,
+      90.0
+     ],
+     [
+      9.0,
+      90.0
+     ]
+    ],
+    "tone": "light",
+    "fill": true
+   },
+   {
+    "type": "line",
+    "x": 28.0,
+    "y": 10.0,
+    "x2": 28.0,
+    "y2": 90.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x": 69.0,
+    "y": 10.0,
+    "x2": 69.0,
+    "y2": 90.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x": 49.0,
+    "y": 10.0,
+    "x2": 49.0,
+    "y2": 90.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "goal",
+    "x": 6.0,
+    "y": 43.0,
+    "w": 3.0,
+    "h": 12.0
+   },
+   {
+    "type": "goal",
+    "x": 91.0,
+    "y": 43.0,
+    "w": 3.0,
+    "h": 12.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "blue",
+    "x": 35.0,
+    "y": 7.0,
+    "x2": 69.0,
+    "y2": 7.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "yellow",
+    "x": 69.0,
+    "y": 95.0,
+    "x2": 35.0,
+    "y2": 95.0
+   },
+   {
+    "type": "player",
+    "x": 12.0,
+    "y": 49.0,
+    "color": "green",
+    "label": "GK"
+   },
+   {
+    "type": "player",
+    "x": 87.0,
+    "y": 49.0,
+    "color": "green",
+    "label": "GK"
+   },
+   {
+    "type": "player",
+    "x": 26.0,
+    "y": 35.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 33.0,
+    "y": 46.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 59.0,
+    "y": 38.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 26.0,
+    "y": 59.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 59.0,
+    "y": 59.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 28.0,
+    "y": 78.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 38.0,
+    "y": 30.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 69.0,
+    "y": 23.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 73.0,
+    "y": 32.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 69.0,
+    "y": 48.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 38.0,
+    "y": 61.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 75.0,
+    "y": 66.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 7.0,
+    "y": 27.0
+   },
+   {
+    "type": "ball",
+    "x": 7.0,
+    "y": 32.0
+   },
+   {
+    "type": "ball",
+    "x": 7.0,
+    "y": 59.0
+   },
+   {
+    "type": "ball",
+    "x": 6.0,
+    "y": 62.0
+   },
+   {
+    "type": "ball",
+    "x": 7.0,
+    "y": 65.0
+   },
+   {
+    "type": "ball",
+    "x": 92.0,
+    "y": 36.0
+   },
+   {
+    "type": "ball",
+    "x": 91.0,
+    "y": 40.0
+   },
+   {
+    "type": "ball",
+    "x": 92.0,
+    "y": 59.0
+   },
+   {
+    "type": "ball",
+    "x": 91.0,
+    "y": 66.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-abc-s": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      4.0,
+      5.0
+     ],
+     [
+      17.0,
+      5.0
+     ],
+     [
+      17.0,
+      27.0
+     ],
+     [
+      4.0,
+      27.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      83.0,
+      5.0
+     ],
+     [
+      96.0,
+      5.0
+     ],
+     [
+      96.0,
+      27.0
+     ],
+     [
+      83.0,
+      27.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      4.0,
+      74.0
+     ],
+     [
+      17.0,
+      74.0
+     ],
+     [
+      17.0,
+      96.0
+     ],
+     [
+      4.0,
+      96.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      83.0,
+      74.0
+     ],
+     [
+      96.0,
+      74.0
+     ],
+     [
+      96.0,
+      96.0
+     ],
+     [
+      83.0,
+      96.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      39.0,
+      35.0
+     ],
+     [
+      63.0,
+      35.0
+     ],
+     [
+      63.0,
+      56.0
+     ],
+     [
+      39.0,
+      56.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "player",
+    "x": 9.0,
+    "y": 10.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 7.0,
+    "y": 17.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 88.0,
+    "y": 12.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 92.0,
+    "y": 17.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 8.0,
+    "y": 83.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 12.0,
+    "y": 86.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 87.0,
+    "y": 79.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 92.0,
+    "y": 86.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 13.0,
+    "y": 20.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 86.0,
+    "y": 22.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 13.0,
+    "y": 80.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 87.0,
+    "y": 89.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 42.0,
+    "y": 40.0
+   },
+   {
+    "type": "ball",
+    "x": 50.0,
+    "y": 40.0
+   },
+   {
+    "type": "ball",
+    "x": 58.0,
+    "y": 38.0
+   },
+   {
+    "type": "ball",
+    "x": 45.0,
+    "y": 43.0
+   },
+   {
+    "type": "ball",
+    "x": 52.0,
+    "y": 43.0
+   },
+   {
+    "type": "ball",
+    "x": 58.0,
+    "y": 43.0
+   },
+   {
+    "type": "ball",
+    "x": 60.0,
+    "y": 46.0
+   },
+   {
+    "type": "ball",
+    "x": 48.0,
+    "y": 46.0
+   },
+   {
+    "type": "ball",
+    "x": 54.0,
+    "y": 46.0
+   },
+   {
+    "type": "ball",
+    "x": 51.0,
+    "y": 48.0
+   },
+   {
+    "type": "ball",
+    "x": 57.0,
+    "y": 49.0
+   },
+   {
+    "type": "ball",
+    "x": 51.0,
+    "y": 50.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-mayhem": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      9.0,
+      7.0
+     ],
+     [
+      92.0,
+      7.0
+     ],
+     [
+      92.0,
+      94.0
+     ],
+     [
+      9.0,
+      94.0
+     ]
+    ],
+    "tone": "light",
+    "fill": true
+   },
+   {
+    "type": "line",
+    "x": 9.0,
+    "y": 30.0,
+    "x2": 92.0,
+    "y2": 30.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x": 9.0,
+    "y": 72.0,
+    "x2": 92.0,
+    "y2": 72.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x": 9.0,
+    "y": 50.0,
+    "x2": 92.0,
+    "y2": 50.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      35.0,
+      43.0
+     ],
+     [
+      66.0,
+      43.0
+     ],
+     [
+      66.0,
+      58.0
+     ],
+     [
+      35.0,
+      58.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "goal",
+    "x": 42.0,
+    "y": 4.5,
+    "w": 21.0,
+    "h": 2.5
+   },
+   {
+    "type": "goal",
+    "x": 40.0,
+    "y": 93.0,
+    "w": 22.0,
+    "h": 2.5
+   },
+   {
+    "type": "player",
+    "x": 32.0,
+    "y": 12.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 46.0,
+    "y": 12.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 51.0,
+    "y": 12.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 60.0,
+    "y": 12.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 68.0,
+    "y": 14.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 32.0,
+    "y": 15.0
+   },
+   {
+    "type": "ball",
+    "x": 46.0,
+    "y": 15.0
+   },
+   {
+    "type": "ball",
+    "x": 51.0,
+    "y": 15.0
+   },
+   {
+    "type": "ball",
+    "x": 60.0,
+    "y": 16.0
+   },
+   {
+    "type": "ball",
+    "x": 68.0,
+    "y": 17.0
+   },
+   {
+    "type": "ball",
+    "x": 29.0,
+    "y": 81.0
+   },
+   {
+    "type": "ball",
+    "x": 38.0,
+    "y": 81.0
+   },
+   {
+    "type": "ball",
+    "x": 47.0,
+    "y": 81.0
+   },
+   {
+    "type": "ball",
+    "x": 54.0,
+    "y": 82.0
+   },
+   {
+    "type": "ball",
+    "x": 68.0,
+    "y": 82.0
+   },
+   {
+    "type": "player",
+    "x": 29.0,
+    "y": 84.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 38.0,
+    "y": 84.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 46.0,
+    "y": 84.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 54.0,
+    "y": 85.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 68.0,
+    "y": 85.0,
+    "color": "blue"
+   }
+  ]
+ },
+ "advanced-game-related-practice-scrambled-egg": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      8.0,
+      4.0
+     ],
+     [
+      92.0,
+      4.0
+     ],
+     [
+      92.0,
+      94.0
+     ],
+     [
+      8.0,
+      94.0
+     ]
+    ],
+    "tone": "light",
+    "fill": true
+   },
+   {
+    "type": "line",
+    "x": 8.0,
+    "y": 18.0,
+    "x2": 92.0,
+    "y2": 18.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x": 8.0,
+    "y": 83.0,
+    "x2": 92.0,
+    "y2": 83.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x": 19.0,
+    "y": 18.0,
+    "x2": 19.0,
+    "y2": 83.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x": 82.0,
+    "y": 18.0,
+    "x2": 82.0,
+    "y2": 83.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 48.0,
+    "y": 15.0,
+    "x2": 28.0,
+    "y2": 15.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 56.0,
+    "y": 15.0,
+    "x2": 78.0,
+    "y2": 15.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 14.0,
+    "y": 44.0,
+    "x2": 14.0,
+    "y2": 28.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 14.0,
+    "y": 52.0,
+    "x2": 14.0,
+    "y2": 72.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 86.0,
+    "y": 44.0,
+    "x2": 86.0,
+    "y2": 30.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 86.0,
+    "y": 52.0,
+    "x2": 86.0,
+    "y2": 72.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 46.0,
+    "y": 90.0,
+    "x2": 27.0,
+    "y2": 90.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 56.0,
+    "y": 90.0,
+    "x2": 77.0,
+    "y2": 90.0
+   },
+   {
+    "type": "player",
+    "x": 52.0,
+    "y": 14.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 14.0,
+    "y": 47.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 87.0,
+    "y": 48.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 90.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 49.0,
+    "y": 31.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 40.0,
+    "y": 50.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 66.0,
+    "y": 48.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 39.0,
+    "y": 73.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 36.0,
+    "y": 40.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 67.0,
+    "y": 38.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 31.0,
+    "y": 59.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 71.0,
+    "y": 59.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 50.0,
+    "y": 87.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-moon-and-back": {
+  "keep": [],
+  "items": [
+   {
+    "type": "player",
+    "x": 10.0,
+    "y": 13.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 46.0,
+    "y": 30.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 90.0,
+    "y": 10.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 34.0,
+    "y": 79.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 61.0,
+    "y": 73.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 75.0,
+    "y": 70.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 45.0,
+    "y": 13.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 21.0,
+    "y": 31.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 79.0,
+    "y": 25.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 54.0,
+    "y": 59.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 11.0,
+    "y": 70.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 87.0,
+    "y": 74.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 17.0,
+    "y": 14.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 11.0,
+    "y": 22.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 42.0,
+    "y": 23.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 51.0,
+    "y": 22.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 83.0,
+    "y": 12.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 90.0,
+    "y": 19.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 60.0,
+    "y": 64.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 53.0,
+    "y": 70.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 18.0,
+    "y": 70.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 20.0,
+    "y": 79.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 83.0,
+    "y": 70.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 83.0,
+    "y": 80.0,
+    "color": "red"
+   },
+   {
+    "type": "ball",
+    "x": 21.0,
+    "y": 28.0
+   },
+   {
+    "type": "ball",
+    "x": 46.0,
+    "y": 18.0
+   },
+   {
+    "type": "ball",
+    "x": 83.0,
+    "y": 21.0
+   },
+   {
+    "type": "ball",
+    "x": 29.0,
+    "y": 76.0
+   },
+   {
+    "type": "ball",
+    "x": 58.0,
+    "y": 70.0
+   },
+   {
+    "type": "ball",
+    "x": 79.0,
+    "y": 73.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-muller-corner": {
+  "keep": [],
+  "items": [
+   {
+    "type": "ring",
+    "x": 29.0,
+    "y": 7.0,
+    "w": 47.0,
+    "h": 31.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "ring",
+    "x": 29.0,
+    "y": 60.0,
+    "w": 47.0,
+    "h": 32.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      50.0,
+      18.0
+     ],
+     [
+      37.0,
+      30.0
+     ],
+     [
+      63.0,
+      30.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      50.0,
+      67.0
+     ],
+     [
+      37.0,
+      79.0
+     ],
+     [
+      63.0,
+      79.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "cone",
+    "x": 50.0,
+    "y": 18.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 37.0,
+    "y": 30.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 63.0,
+    "y": 30.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 50.0,
+    "y": 67.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 37.0,
+    "y": 79.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 63.0,
+    "y": 79.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 52.0,
+    "y": 7.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 88.0,
+    "y": 19.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 18.0,
+    "y": 29.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 72.0,
+    "y": 43.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 32.0,
+    "y": 60.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 80.0,
+    "y": 28.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 18.0,
+    "y": 59.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 77.0,
+    "y": 61.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 22.0,
+    "y": 85.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 70.0,
+    "y": 91.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 85.0,
+    "y": 23.0
+   },
+   {
+    "type": "ball",
+    "x": 23.0,
+    "y": 60.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "dark",
+    "x": 23.0,
+    "y": 62.0,
+    "x2": 23.0,
+    "y2": 82.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "dark",
+    "x": 25.0,
+    "y": 87.0,
+    "x2": 65.0,
+    "y2": 91.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "dark",
+    "x": 69.0,
+    "y": 89.0,
+    "x2": 47.0,
+    "y2": 64.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-dribblers": {
+  "keep": [],
+  "items": [
+   {
+    "type": "line",
+    "x": 0.0,
+    "y": 13.0,
+    "x2": 100.0,
+    "y2": 13.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 0.0,
+    "y": 84.0,
+    "x2": 100.0,
+    "y2": 84.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "cone",
+    "x": 11.0,
+    "y": 13.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 23.0,
+    "y": 13.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 44.0,
+    "y": 13.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 56.0,
+    "y": 13.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 78.0,
+    "y": 13.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 90.0,
+    "y": 13.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 9.0,
+    "y": 84.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 21.0,
+    "y": 84.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 40.0,
+    "y": 84.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 52.0,
+    "y": 84.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 75.0,
+    "y": 84.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 87.0,
+    "y": 84.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 18.0,
+    "y": 19.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 29.0,
+    "y": 17.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 78.0,
+    "y": 24.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 87.0,
+    "y": 30.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 76.0,
+    "y": 43.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 77.0,
+    "y": 51.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 28.0,
+    "y": 53.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 35.0,
+    "y": 61.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 82.0,
+    "y": 63.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 72.0,
+    "y": 66.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 11.0,
+    "y": 73.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 23.0,
+    "y": 73.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 46.0,
+    "y": 25.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 64.0,
+    "y": 29.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 86.0,
+    "y": 45.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 15.0,
+    "y": 48.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 66.0,
+    "y": 52.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 71.0,
+    "y": 72.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 19.0,
+    "y": 34.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 53.0,
+    "y": 47.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 23.0,
+    "y": 61.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 57.0,
+    "y": 67.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 28.0,
+    "y": 74.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 92.0,
+    "y": 70.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 49.0,
+    "y": 39.0,
+    "color": "green"
+   },
+   {
+    "type": "ball",
+    "x": 23.0,
+    "y": 30.0
+   },
+   {
+    "type": "ball",
+    "x": 40.0,
+    "y": 29.0
+   },
+   {
+    "type": "ball",
+    "x": 51.0,
+    "y": 36.0
+   },
+   {
+    "type": "ball",
+    "x": 18.0,
+    "y": 45.0
+   },
+   {
+    "type": "ball",
+    "x": 77.0,
+    "y": 46.0
+   },
+   {
+    "type": "ball",
+    "x": 48.0,
+    "y": 50.0
+   },
+   {
+    "type": "ball",
+    "x": 61.0,
+    "y": 53.0
+   },
+   {
+    "type": "ball",
+    "x": 28.0,
+    "y": 58.0
+   },
+   {
+    "type": "ball",
+    "x": 60.0,
+    "y": 66.0
+   },
+   {
+    "type": "ball",
+    "x": 90.0,
+    "y": 67.0
+   },
+   {
+    "type": "ball",
+    "x": 23.0,
+    "y": 78.0
+   },
+   {
+    "type": "ball",
+    "x": 72.0,
+    "y": 75.0
+   },
+   {
+    "type": "ball",
+    "x": 69.0,
+    "y": 29.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-fundamental-movements": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      3.0,
+      3.0
+     ],
+     [
+      17.0,
+      3.0
+     ],
+     [
+      17.0,
+      22.0
+     ],
+     [
+      3.0,
+      22.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      82.0,
+      3.0
+     ],
+     [
+      96.0,
+      3.0
+     ],
+     [
+      96.0,
+      22.0
+     ],
+     [
+      82.0,
+      22.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      3.0,
+      80.0
+     ],
+     [
+      17.0,
+      80.0
+     ],
+     [
+      17.0,
+      98.0
+     ],
+     [
+      3.0,
+      98.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      82.0,
+      80.0
+     ],
+     [
+      96.0,
+      80.0
+     ],
+     [
+      96.0,
+      98.0
+     ],
+     [
+      82.0,
+      98.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "ball",
+    "x": 7.0,
+    "y": 17.0
+   },
+   {
+    "type": "ball",
+    "x": 11.0,
+    "y": 18.0
+   },
+   {
+    "type": "ball",
+    "x": 15.0,
+    "y": 18.0
+   },
+   {
+    "type": "ball",
+    "x": 92.0,
+    "y": 14.0
+   },
+   {
+    "type": "ball",
+    "x": 89.0,
+    "y": 19.0
+   },
+   {
+    "type": "ball",
+    "x": 93.0,
+    "y": 19.0
+   },
+   {
+    "type": "ball",
+    "x": 7.0,
+    "y": 96.0
+   },
+   {
+    "type": "ball",
+    "x": 11.0,
+    "y": 96.0
+   },
+   {
+    "type": "ball",
+    "x": 15.0,
+    "y": 96.0
+   },
+   {
+    "type": "ball",
+    "x": 85.0,
+    "y": 96.0
+   },
+   {
+    "type": "ball",
+    "x": 89.0,
+    "y": 96.0
+   },
+   {
+    "type": "ball",
+    "x": 93.0,
+    "y": 96.0
+   },
+   {
+    "type": "player",
+    "x": 42.0,
+    "y": 23.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 66.0,
+    "y": 36.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 23.0,
+    "y": 65.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 69.0,
+    "y": 82.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 54.0,
+    "y": 25.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 17.0,
+    "y": 31.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 54.0,
+    "y": 72.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 80.0,
+    "y": 72.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 81.0,
+    "y": 27.0,
+    "color": "white"
+   },
+   {
+    "type": "player",
+    "x": 23.0,
+    "y": 49.0,
+    "color": "white"
+   },
+   {
+    "type": "player",
+    "x": 46.0,
+    "y": 49.0,
+    "color": "white"
+   },
+   {
+    "type": "player",
+    "x": 48.0,
+    "y": 84.0,
+    "color": "white"
+   }
+  ]
+ },
+ "advanced-game-related-practice-snakes-and-ladders": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      6.0,
+      6.0
+     ],
+     [
+      94.0,
+      6.0
+     ],
+     [
+      94.0,
+      98.0
+     ],
+     [
+      6.0,
+      98.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "cone",
+    "x": 3.0,
+    "y": 10.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 3.0,
+    "y": 27.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 3.0,
+    "y": 49.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 3.0,
+    "y": 69.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 3.0,
+    "y": 87.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 95.0,
+    "y": 11.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 95.0,
+    "y": 28.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 95.0,
+    "y": 50.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 95.0,
+    "y": 69.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 95.0,
+    "y": 87.0,
+    "color": "red"
+   },
+   {
+    "type": "cone",
+    "x": 28.0,
+    "y": 10.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 28.0,
+    "y": 27.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 28.0,
+    "y": 49.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 28.0,
+    "y": 69.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 28.0,
+    "y": 87.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 67.0,
+    "y": 10.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 67.0,
+    "y": 27.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 67.0,
+    "y": 49.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 67.0,
+    "y": 69.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 67.0,
+    "y": 87.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 28.0,
+    "y": 13.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 26.0,
+    "y": 30.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 26.0,
+    "y": 52.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 26.0,
+    "y": 72.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 28.0,
+    "y": 90.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 69.0,
+    "y": 13.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 69.0,
+    "y": 31.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 69.0,
+    "y": 52.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 68.0,
+    "y": 72.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 69.0,
+    "y": 90.0,
+    "color": "yellow"
+   }
+  ]
+ },
+ "advanced-game-related-practice-juggernought": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      9.0,
+      7.0
+     ],
+     [
+      92.0,
+      7.0
+     ],
+     [
+      92.0,
+      95.0
+     ],
+     [
+      9.0,
+      95.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "line",
+    "x": 49.0,
+    "y": 7.0,
+    "x2": 49.0,
+    "y2": 95.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 9.0,
+    "y": 49.0,
+    "x2": 92.0,
+    "y2": 49.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      25.0,
+      27.0
+     ],
+     [
+      32.0,
+      27.0
+     ],
+     [
+      32.0,
+      33.0
+     ],
+     [
+      25.0,
+      33.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      69.0,
+      27.0
+     ],
+     [
+      76.0,
+      27.0
+     ],
+     [
+      76.0,
+      33.0
+     ],
+     [
+      69.0,
+      33.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      25.0,
+      68.0
+     ],
+     [
+      32.0,
+      68.0
+     ],
+     [
+      32.0,
+      74.0
+     ],
+     [
+      25.0,
+      74.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      69.0,
+      68.0
+     ],
+     [
+      76.0,
+      68.0
+     ],
+     [
+      76.0,
+      74.0
+     ],
+     [
+      69.0,
+      74.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 44.0,
+    "y": 31.0,
+    "x2": 55.0,
+    "y2": 31.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 72.0,
+    "y": 46.0,
+    "x2": 72.0,
+    "y2": 58.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 56.0,
+    "y": 72.0,
+    "x2": 43.0,
+    "y2": 72.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "light",
+    "x": 30.0,
+    "y": 58.0,
+    "x2": 30.0,
+    "y2": 47.0
+   },
+   {
+    "type": "player",
+    "x": 22.0,
+    "y": 19.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 82.0,
+    "y": 17.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 23.0,
+    "y": 37.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 83.0,
+    "y": 40.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 39.0,
+    "y": 58.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 62.0,
+    "y": 59.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 41.0,
+    "y": 77.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 64.0,
+    "y": 81.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 40.0,
+    "y": 19.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 58.0,
+    "y": 15.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 60.0,
+    "y": 36.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 40.0,
+    "y": 40.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 15.0,
+    "y": 55.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 85.0,
+    "y": 58.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 24.0,
+    "y": 80.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 81.0,
+    "y": 80.0,
+    "color": "red"
+   },
+   {
+    "type": "ball",
+    "x": 25.0,
+    "y": 21.0
+   },
+   {
+    "type": "ball",
+    "x": 65.0,
+    "y": 37.0
+   },
+   {
+    "type": "ball",
+    "x": 35.0,
+    "y": 61.0
+   },
+   {
+    "type": "ball",
+    "x": 83.0,
+    "y": 63.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-land-mines": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      3.0,
+      2.0
+     ],
+     [
+      28.0,
+      2.0
+     ],
+     [
+      28.0,
+      22.0
+     ],
+     [
+      3.0,
+      22.0
+     ]
+    ],
+    "tone": "red"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      72.0,
+      2.0
+     ],
+     [
+      97.0,
+      2.0
+     ],
+     [
+      97.0,
+      22.0
+     ],
+     [
+      72.0,
+      22.0
+     ]
+    ],
+    "tone": "royal"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      3.0,
+      79.0
+     ],
+     [
+      27.0,
+      79.0
+     ],
+     [
+      27.0,
+      98.0
+     ],
+     [
+      3.0,
+      98.0
+     ]
+    ],
+    "tone": "royal"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      72.0,
+      79.0
+     ],
+     [
+      97.0,
+      79.0
+     ],
+     [
+      97.0,
+      98.0
+     ],
+     [
+      72.0,
+      98.0
+     ]
+    ],
+    "tone": "red"
+   },
+   {
+    "type": "ring",
+    "x": 30.0,
+    "y": 30.0,
+    "w": 45.0,
+    "h": 41.0,
+    "tone": "light"
+   },
+   {
+    "type": "cone",
+    "x": 40.0,
+    "y": 42.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 66.0,
+    "y": 42.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 55.0,
+    "y": 39.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 52.0,
+    "y": 46.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 38.0,
+    "y": 46.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 63.0,
+    "y": 48.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 34.0,
+    "y": 53.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 50.0,
+    "y": 53.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 60.0,
+    "y": 53.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 41.0,
+    "y": 59.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 62.0,
+    "y": 61.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 54.0,
+    "y": 62.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 70.0,
+    "y": 44.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 8.0,
+    "y": 6.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 21.0,
+    "y": 7.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 11.0,
+    "y": 19.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 79.0,
+    "y": 6.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 92.0,
+    "y": 7.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 92.0,
+    "y": 18.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 8.0,
+    "y": 82.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 21.0,
+    "y": 82.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 17.0,
+    "y": 93.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 77.0,
+    "y": 82.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 94.0,
+    "y": 83.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 86.0,
+    "y": 94.0,
+    "color": "red"
+   },
+   {
+    "type": "ball",
+    "x": 14.0,
+    "y": 17.0
+   },
+   {
+    "type": "ball",
+    "x": 82.0,
+    "y": 17.0
+   },
+   {
+    "type": "ball",
+    "x": 10.0,
+    "y": 86.0
+   },
+   {
+    "type": "ball",
+    "x": 87.0,
+    "y": 92.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-creating-space": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      3.0,
+      2.0
+     ],
+     [
+      28.0,
+      2.0
+     ],
+     [
+      28.0,
+      23.0
+     ],
+     [
+      3.0,
+      23.0
+     ]
+    ],
+    "tone": "red"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      72.0,
+      2.0
+     ],
+     [
+      97.0,
+      2.0
+     ],
+     [
+      97.0,
+      23.0
+     ],
+     [
+      72.0,
+      23.0
+     ]
+    ],
+    "tone": "royal"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      3.0,
+      79.0
+     ],
+     [
+      27.0,
+      79.0
+     ],
+     [
+      27.0,
+      98.0
+     ],
+     [
+      3.0,
+      98.0
+     ]
+    ],
+    "tone": "royal"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      72.0,
+      79.0
+     ],
+     [
+      97.0,
+      79.0
+     ],
+     [
+      97.0,
+      98.0
+     ],
+     [
+      72.0,
+      98.0
+     ]
+    ],
+    "tone": "red"
+   },
+   {
+    "type": "ring",
+    "x": 30.0,
+    "y": 33.0,
+    "w": 45.0,
+    "h": 42.0,
+    "tone": "light"
+   },
+   {
+    "type": "cone",
+    "x": 46.0,
+    "y": 40.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 55.0,
+    "y": 38.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 66.0,
+    "y": 42.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 70.0,
+    "y": 45.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 39.0,
+    "y": 47.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 52.0,
+    "y": 47.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 64.0,
+    "y": 50.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 34.0,
+    "y": 54.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 50.0,
+    "y": 54.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 60.0,
+    "y": 54.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 41.0,
+    "y": 60.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 63.0,
+    "y": 61.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 54.0,
+    "y": 63.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 9.0,
+    "y": 10.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 21.0,
+    "y": 11.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 11.0,
+    "y": 21.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 79.0,
+    "y": 10.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 92.0,
+    "y": 11.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 93.0,
+    "y": 22.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 9.0,
+    "y": 83.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 21.0,
+    "y": 83.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 17.0,
+    "y": 93.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 77.0,
+    "y": 82.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 94.0,
+    "y": 84.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 86.0,
+    "y": 93.0,
+    "color": "red"
+   },
+   {
+    "type": "ball",
+    "x": 14.0,
+    "y": 19.0
+   },
+   {
+    "type": "ball",
+    "x": 83.0,
+    "y": 19.0
+   },
+   {
+    "type": "ball",
+    "x": 10.0,
+    "y": 86.0
+   },
+   {
+    "type": "ball",
+    "x": 87.0,
+    "y": 90.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-numbers-pass-and-move": {
+  "keep": [],
+  "items": [
+   {
+    "type": "line",
+    "x": 9.0,
+    "y": 9.0,
+    "x2": 91.0,
+    "y2": 9.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 91.0,
+    "y": 9.0,
+    "x2": 91.0,
+    "y2": 93.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 9.0,
+    "y": 93.0,
+    "x2": 91.0,
+    "y2": 93.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "player",
+    "x": 51.0,
+    "y": 7.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 6.0,
+    "y": 49.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 91.0,
+    "y": 49.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 92.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 41.0,
+    "y": 23.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 74.0,
+    "y": 38.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 62.0,
+    "y": 54.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 25.0,
+    "y": 63.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 57.0,
+    "y": 36.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 18.0,
+    "y": 55.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 59.0,
+    "y": 67.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 76.0,
+    "y": 78.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 56.0,
+    "y": 41.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-007-shoot-to-kill": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      40.0,
+      41.0
+     ],
+     [
+      60.0,
+      41.0
+     ],
+     [
+      60.0,
+      61.0
+     ],
+     [
+      40.0,
+      61.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "goal",
+    "x": 41.0,
+    "y": 0.0,
+    "w": 20.0,
+    "h": 2.5
+   },
+   {
+    "type": "player",
+    "x": 52.0,
+    "y": 5.0,
+    "color": "green",
+    "label": "GK"
+   },
+   {
+    "type": "player",
+    "x": 3.0,
+    "y": 18.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 97.0,
+    "y": 19.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 3.0,
+    "y": 59.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 97.0,
+    "y": 67.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 4.0,
+    "y": 96.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 46.0,
+    "y": 96.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 86.0,
+    "y": 96.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 51.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 6.0,
+    "y": 20.0
+   },
+   {
+    "type": "ball",
+    "x": 91.0,
+    "y": 18.0
+   },
+   {
+    "type": "ball",
+    "x": 7.0,
+    "y": 60.0
+   },
+   {
+    "type": "ball",
+    "x": 92.0,
+    "y": 65.0
+   },
+   {
+    "type": "ball",
+    "x": 8.0,
+    "y": 93.0
+   },
+   {
+    "type": "ball",
+    "x": 46.0,
+    "y": 93.0
+   },
+   {
+    "type": "ball",
+    "x": 85.0,
+    "y": 93.0
+   },
+   {
+    "type": "arrow",
+    "kind": "run",
+    "tone": "dark",
+    "x": 54.0,
+    "y": 45.0,
+    "x2": 45.0,
+    "y2": 4.0
+   },
+   {
+    "type": "arrow",
+    "kind": "run",
+    "tone": "dark",
+    "x": 91.0,
+    "y": 65.0,
+    "x2": 54.0,
+    "y2": 54.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-space-invaders": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      8.0,
+      8.0
+     ],
+     [
+      92.0,
+      8.0
+     ],
+     [
+      92.0,
+      91.0
+     ],
+     [
+      8.0,
+      91.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "line",
+    "x": 8.0,
+    "y": 37.0,
+    "x2": 92.0,
+    "y2": 37.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 8.0,
+    "y": 64.0,
+    "x2": 92.0,
+    "y2": 64.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "minigoal",
+    "x": 18.0,
+    "y": 5.0,
+    "w": 8.0,
+    "h": 4.0,
+    "angle": 0.0
+   },
+   {
+    "type": "minigoal",
+    "x": 52.0,
+    "y": 5.0,
+    "w": 8.0,
+    "h": 4.0,
+    "angle": 0.0
+   },
+   {
+    "type": "minigoal",
+    "x": 85.0,
+    "y": 5.0,
+    "w": 8.0,
+    "h": 4.0,
+    "angle": 0.0
+   },
+   {
+    "type": "minigoal",
+    "x": 19.0,
+    "y": 88.0,
+    "w": 8.0,
+    "h": 4.0,
+    "angle": 180.0
+   },
+   {
+    "type": "minigoal",
+    "x": 48.0,
+    "y": 88.0,
+    "w": 8.0,
+    "h": 4.0,
+    "angle": 180.0
+   },
+   {
+    "type": "minigoal",
+    "x": 82.0,
+    "y": 88.0,
+    "w": 8.0,
+    "h": 4.0,
+    "angle": 180.0
+   },
+   {
+    "type": "player",
+    "x": 21.0,
+    "y": 21.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 52.0,
+    "y": 19.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 85.0,
+    "y": 18.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 15.0,
+    "y": 52.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 83.0,
+    "y": 48.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 53.0,
+    "y": 59.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 14.0,
+    "y": 78.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 51.0,
+    "y": 77.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 85.0,
+    "y": 76.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 53.0,
+    "y": 70.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-dribbling": {
+  "keep": [],
+  "items": [
+   {
+    "type": "line",
+    "x": 9.0,
+    "y": 9.0,
+    "x2": 91.0,
+    "y2": 9.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 91.0,
+    "y": 9.0,
+    "x2": 91.0,
+    "y2": 92.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 9.0,
+    "y": 92.0,
+    "x2": 91.0,
+    "y2": 92.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "player",
+    "x": 22.0,
+    "y": 27.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 61.0,
+    "y": 22.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 22.0,
+    "y": 81.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 72.0,
+    "y": 58.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 37.0,
+    "y": 24.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 54.0,
+    "y": 37.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 22.0,
+    "y": 58.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 63.0,
+    "y": 73.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 77.0,
+    "y": 22.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 36.0,
+    "y": 40.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 67.0,
+    "y": 39.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 53.0,
+    "y": 81.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 21.0,
+    "y": 30.0
+   },
+   {
+    "type": "ball",
+    "x": 41.0,
+    "y": 27.0
+   },
+   {
+    "type": "ball",
+    "x": 58.0,
+    "y": 24.0
+   },
+   {
+    "type": "ball",
+    "x": 78.0,
+    "y": 25.0
+   },
+   {
+    "type": "ball",
+    "x": 49.0,
+    "y": 36.0
+   },
+   {
+    "type": "ball",
+    "x": 66.0,
+    "y": 44.0
+   },
+   {
+    "type": "ball",
+    "x": 40.0,
+    "y": 43.0
+   },
+   {
+    "type": "ball",
+    "x": 27.0,
+    "y": 60.0
+   },
+   {
+    "type": "ball",
+    "x": 68.0,
+    "y": 57.0
+   },
+   {
+    "type": "ball",
+    "x": 61.0,
+    "y": 71.0
+   },
+   {
+    "type": "ball",
+    "x": 30.0,
+    "y": 78.0
+   },
+   {
+    "type": "ball",
+    "x": 49.0,
+    "y": 78.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-youth-skills-corridor": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      27.0,
+      6.0
+     ],
+     [
+      75.0,
+      6.0
+     ],
+     [
+      75.0,
+      80.0
+     ],
+     [
+      27.0,
+      80.0
+     ]
+    ],
+    "tone": "light",
+    "fill": true
+   },
+   {
+    "type": "line",
+    "x": 33.0,
+    "y": 13.0,
+    "x2": 71.0,
+    "y2": 37.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 71.0,
+    "y": 13.0,
+    "x2": 33.0,
+    "y2": 37.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 33.0,
+    "y": 37.0,
+    "x2": 71.0,
+    "y2": 64.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x": 71.0,
+    "y": 37.0,
+    "x2": 33.0,
+    "y2": 64.0,
+    "tone": "light",
+    "dashed": false
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "blue",
+    "x": 36.0,
+    "y": 80.0,
+    "x2": 36.0,
+    "y2": 7.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "blue",
+    "x": 50.0,
+    "y": 80.0,
+    "x2": 50.0,
+    "y2": 7.0
+   },
+   {
+    "type": "arrow",
+    "kind": "pass",
+    "tone": "blue",
+    "x": 65.0,
+    "y": 80.0,
+    "x2": 65.0,
+    "y2": 7.0
+   },
+   {
+    "type": "cone",
+    "x": 27.0,
+    "y": 11.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 75.0,
+    "y": 11.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 27.0,
+    "y": 36.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 75.0,
+    "y": 36.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 27.0,
+    "y": 63.0,
+    "color": "blue"
+   },
+   {
+    "type": "cone",
+    "x": 75.0,
+    "y": 63.0,
+    "color": "blue"
+   },
+   {
+    "type": "ball",
+    "x": 36.0,
+    "y": 84.0
+   },
+   {
+    "type": "ball",
+    "x": 50.0,
+    "y": 84.0
+   },
+   {
+    "type": "ball",
+    "x": 65.0,
+    "y": 84.0
+   },
+   {
+    "type": "player",
+    "x": 36.0,
+    "y": 87.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 87.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 65.0,
+    "y": 87.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 36.0,
+    "y": 90.5,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 90.5,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 65.0,
+    "y": 90.5,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 36.0,
+    "y": 94.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 94.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 65.0,
+    "y": 94.0,
+    "color": "yellow"
+   }
+  ]
+ },
+ "advanced-game-related-practice-beat-the-box": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      9.0,
+      8.0
+     ],
+     [
+      91.0,
+      8.0
+     ],
+     [
+      91.0,
+      91.0
+     ],
+     [
+      9.0,
+      91.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      36.0,
+      39.0
+     ],
+     [
+      66.0,
+      39.0
+     ],
+     [
+      66.0,
+      59.0
+     ],
+     [
+      36.0,
+      59.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "cone",
+    "x": 4.0,
+    "y": 5.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 10.0,
+    "y": 3.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 91.0,
+    "y": 3.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 97.0,
+    "y": 6.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 4.0,
+    "y": 92.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 10.0,
+    "y": 95.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 91.0,
+    "y": 96.0,
+    "color": "yellow"
+   },
+   {
+    "type": "cone",
+    "x": 97.0,
+    "y": 93.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 29.0,
+    "y": 5.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 75.0,
+    "y": 5.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 5.0,
+    "y": 31.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 94.0,
+    "y": 29.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 5.0,
+    "y": 77.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 94.0,
+    "y": 78.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 28.0,
+    "y": 96.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 62.0,
+    "y": 96.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 55.0,
+    "y": 21.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 19.0,
+    "y": 25.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 77.0,
+    "y": 22.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 56.0,
+    "y": 36.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 74.0,
+    "y": 59.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 27.0,
+    "y": 64.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 26.0,
+    "y": 76.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 63.0,
+    "y": 73.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 58.0,
+    "y": 24.0
+   },
+   {
+    "type": "ball",
+    "x": 23.0,
+    "y": 30.0
+   },
+   {
+    "type": "ball",
+    "x": 76.0,
+    "y": 26.0
+   },
+   {
+    "type": "ball",
+    "x": 50.0,
+    "y": 36.0
+   },
+   {
+    "type": "ball",
+    "x": 69.0,
+    "y": 57.0
+   },
+   {
+    "type": "ball",
+    "x": 28.0,
+    "y": 61.0
+   },
+   {
+    "type": "ball",
+    "x": 61.0,
+    "y": 71.0
+   },
+   {
+    "type": "ball",
+    "x": 30.0,
+    "y": 77.0
+   }
+  ]
+ },
+ "advanced-game-related-practice-breakoiut": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      8.0,
+      9.0
+     ],
+     [
+      92.0,
+      9.0
+     ],
+     [
+      92.0,
+      90.0
+     ],
+     [
+      8.0,
+      90.0
+     ]
+    ],
+    "tone": "light",
+    "fill": true
+   },
+   {
+    "type": "line",
+    "x": 8.0,
+    "y": 49.0,
+    "x2": 92.0,
+    "y2": 49.0,
+    "tone": "light",
+    "dashed": true
+   },
+   {
+    "type": "goal",
+    "x": 43.0,
+    "y": 5.0,
+    "w": 11.0,
+    "h": 3.0
+   },
+   {
+    "type": "goal",
+    "x": 44.0,
+    "y": 91.0,
+    "w": 11.0,
+    "h": 3.0
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 12.0,
+    "color": "green",
+    "label": "GK"
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 88.0,
+    "color": "green",
+    "label": "GK"
+   },
+   {
+    "type": "player",
+    "x": 40.0,
+    "y": 25.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 60.0,
+    "y": 25.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 5.0,
+    "y": 28.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 49.0,
+    "y": 60.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 96.0,
+    "y": 64.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 52.0,
+    "y": 37.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 95.0,
+    "y": 29.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 5.0,
+    "y": 67.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 33.0,
+    "y": 68.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 65.0,
+    "y": 69.0,
+    "color": "blue"
+   }
+  ]
+ },
+ "advanced-game-related-practice-out-of-control": {
+  "keep": [],
+  "items": [
+   {
+    "type": "outline",
+    "points": [
+     [
+      9.0,
+      8.0
+     ],
+     [
+      91.0,
+      8.0
+     ],
+     [
+      91.0,
+      91.0
+     ],
+     [
+      9.0,
+      91.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "outline",
+    "points": [
+     [
+      36.0,
+      39.0
+     ],
+     [
+      66.0,
+      39.0
+     ],
+     [
+      66.0,
+      59.0
+     ],
+     [
+      36.0,
+      59.0
+     ]
+    ],
+    "tone": "light"
+   },
+   {
+    "type": "goal",
+    "x": 46.0,
+    "y": 5.0,
+    "w": 12.0,
+    "h": 3.0
+   },
+   {
+    "type": "goal",
+    "x": 45.0,
+    "y": 92.0,
+    "w": 12.0,
+    "h": 3.0
+   },
+   {
+    "type": "player",
+    "x": 29.0,
+    "y": 23.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 50.0,
+    "y": 21.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 79.0,
+    "y": 44.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 32.0,
+    "y": 69.0,
+    "color": "red"
+   },
+   {
+    "type": "player",
+    "x": 61.0,
+    "y": 32.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 28.0,
+    "y": 41.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 41.0,
+    "y": 65.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 80.0,
+    "y": 71.0,
+    "color": "blue"
+   },
+   {
+    "type": "player",
+    "x": 6.0,
+    "y": 26.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 95.0,
+    "y": 22.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 5.0,
+    "y": 68.0,
+    "color": "yellow"
+   },
+   {
+    "type": "player",
+    "x": 96.0,
+    "y": 72.0,
+    "color": "yellow"
+   },
+   {
+    "type": "ball",
+    "x": 8.0,
+    "y": 30.0
+   },
+   {
+    "type": "ball",
+    "x": 90.0,
+    "y": 23.0
+   },
+   {
+    "type": "ball",
+    "x": 10.0,
+    "y": 69.0
+   },
+   {
+    "type": "ball",
+    "x": 91.0,
+    "y": 70.0
+   }
+  ]
  }
 }
