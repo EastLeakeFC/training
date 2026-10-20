@@ -1500,6 +1500,36 @@
     "y2": 66,
     "kind": "pass",
     "tone": "light"
+   },
+   {
+    "type": "text",
+    "x": 50,
+    "y": 9,
+    "text": "Car Park",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 50,
+    "y": 88,
+    "text": "Car Park",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 7,
+    "y": 50,
+    "text": "Car Park",
+    "pill": true,
+    "angle": 90
+   },
+   {
+    "type": "text",
+    "x": 93,
+    "y": 50,
+    "text": "Car Park",
+    "pill": true,
+    "angle": 90
    }
   ]
  },
@@ -1812,6 +1842,14 @@
     "y2": 72,
     "kind": "pass",
     "tone": "dark"
+   },
+   {
+    "type": "text",
+    "x": 13,
+    "y": 53.5,
+    "text": "Halfway Line",
+    "pill": true,
+    "size": 2.3
    }
   ]
  },
@@ -3381,6 +3419,13 @@
       "y2": 88.8,
       "kind": "run",
       "tone": "dark"
+     },
+     {
+      "type": "text",
+      "x": 50,
+      "y": 48.3,
+      "text": "Safe\nZone",
+      "pill": true
      }
     ]
    }
@@ -3947,6 +3992,13 @@
       "y2": 88.8,
       "kind": "run",
       "tone": "dark"
+     },
+     {
+      "type": "text",
+      "x": 50,
+      "y": 48.3,
+      "text": "Safe\nZone",
+      "pill": true
      }
     ]
    }
@@ -4246,6 +4298,45 @@
     "type": "ball",
     "x": 87.0,
     "y": 91.0
+   },
+   {
+    "type": "text",
+    "x": 50,
+    "y": 14,
+    "text": "Safe Zone",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 50,
+    "y": 86,
+    "text": "Safe Zone",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 72,
+    "y": 22,
+    "text": "25yds",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 3.5,
+    "y": 7,
+    "text": "5yds",
+    "pill": true,
+    "size": 2.2,
+    "angle": -90
+   },
+   {
+    "type": "text",
+    "x": 3.5,
+    "y": 93,
+    "text": "5yds",
+    "pill": true,
+    "size": 2.2,
+    "angle": -90
    }
   ]
  },
@@ -5634,6 +5725,34 @@
     "y": 88.0,
     "x2": 41.0,
     "y2": 88.0
+   },
+   {
+    "type": "text",
+    "x": 71,
+    "y": 14,
+    "text": "G",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 17,
+    "y": 27,
+    "text": "G",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 83,
+    "y": 74,
+    "text": "G",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 30,
+    "y": 84,
+    "text": "G",
+    "pill": true
    }
   ]
  },
@@ -6760,6 +6879,21 @@
     "type": "ball",
     "x": 39.0,
     "y": 46.0
+   },
+   {
+    "type": "text",
+    "x": 49,
+    "y": 11,
+    "text": "End Zone",
+    "pill": true,
+    "angle": 180
+   },
+   {
+    "type": "text",
+    "x": 49,
+    "y": 86,
+    "text": "End Zone",
+    "pill": true
    }
   ]
  },
@@ -7470,6 +7604,14 @@
     "type": "ball",
     "x": 50.0,
     "y": 49.0
+   },
+   {
+    "type": "text",
+    "x": 49.5,
+    "y": 48.7,
+    "text": "4",
+    "pill": false,
+    "size": 2.6
    }
   ]
  },
@@ -7649,6 +7791,34 @@
     "type": "ball",
     "x": 71.0,
     "y": 85.0
+   },
+   {
+    "type": "text",
+    "x": 12,
+    "y": 11,
+    "text": "Jail",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 86,
+    "y": 10,
+    "text": "Garage",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 13,
+    "y": 83,
+    "text": "Shop",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 88,
+    "y": 85,
+    "text": "Car\nwash",
+    "pill": true
    }
   ]
  },
@@ -10679,6 +10849,38 @@
     "x": 48.0,
     "y": 84.0,
     "color": "white"
+   },
+   {
+    "type": "text",
+    "x": 10,
+    "y": 11,
+    "text": "Keep up's\nAny surface",
+    "pill": true,
+    "size": 2.3
+   },
+   {
+    "type": "text",
+    "x": 90,
+    "y": 12,
+    "text": "Keep up's\nKnees /\nFeet",
+    "pill": true,
+    "size": 2.3
+   },
+   {
+    "type": "text",
+    "x": 10,
+    "y": 87,
+    "text": "Dribbling\nMoves",
+    "pill": true,
+    "size": 2.3
+   },
+   {
+    "type": "text",
+    "x": 90,
+    "y": 87,
+    "text": "Toe Taps\nSole Taps",
+    "pill": true,
+    "size": 2.3
    }
   ]
  },
@@ -11171,6 +11373,34 @@
     "type": "ball",
     "x": 83.0,
     "y": 63.0
+   },
+   {
+    "type": "text",
+    "x": 28.5,
+    "y": 30,
+    "text": "1",
+    "pill": false
+   },
+   {
+    "type": "text",
+    "x": 72.5,
+    "y": 30,
+    "text": "2",
+    "pill": false
+   },
+   {
+    "type": "text",
+    "x": 28.5,
+    "y": 71,
+    "text": "3",
+    "pill": false
+   },
+   {
+    "type": "text",
+    "x": 72.5,
+    "y": 71,
+    "text": "4",
+    "pill": false
    }
   ]
  },
@@ -12116,6 +12346,34 @@
     "type": "ball",
     "x": 53.0,
     "y": 70.0
+   },
+   {
+    "type": "text",
+    "x": 96,
+    "y": 22,
+    "text": "10",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 96,
+    "y": 49,
+    "text": "10",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 96,
+    "y": 75,
+    "text": "10",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 50,
+    "y": 94,
+    "text": "20",
+    "pill": true
    }
   ]
  },
@@ -12989,6 +13247,13 @@
     "type": "ball",
     "x": 91.0,
     "y": 70.0
+   },
+   {
+    "type": "text",
+    "x": 49,
+    "y": 51,
+    "text": "Safe area",
+    "pill": true
    }
   ]
  },
@@ -14851,6 +15116,34 @@
     "type": "ball",
     "x": 82.0,
     "y": 80.0
+   },
+   {
+    "type": "text",
+    "x": 96,
+    "y": 40,
+    "text": "A",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 93,
+    "y": 81,
+    "text": "B",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 5,
+    "y": 81,
+    "text": "C",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 5,
+    "y": 41,
+    "text": "D",
+    "pill": true
    }
   ]
  },
@@ -15719,6 +16012,27 @@
     "y": 89.0,
     "x2": 52.0,
     "y2": 13.0
+   },
+   {
+    "type": "text",
+    "x": 64,
+    "y": 3,
+    "text": "Target Man",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 17,
+    "y": 92,
+    "text": "Target Man",
+    "pill": true
+   },
+   {
+    "type": "text",
+    "x": 84,
+    "y": 92,
+    "text": "Target Man",
+    "pill": true
    }
   ]
  },
@@ -15732,12 +16046,35 @@
     "trace": null,
     "items": [
      {
+      "type": "outline",
+      "points": [
+       [
+        0.6,
+        0.6
+       ],
+       [
+        99.4,
+        0.6
+       ],
+       [
+        99.4,
+        99.4
+       ],
+       [
+        0.6,
+        99.4
+       ]
+      ],
+      "tone": "sky",
+      "fill": true
+     },
+     {
       "type": "ring",
       "x": 14.2,
       "y": 2.6,
       "w": 73.5,
       "h": 96,
-      "tone": "light",
+      "tone": "grass",
       "fill": true
      },
      {
@@ -15820,12 +16157,35 @@
     "trace": null,
     "items": [
      {
+      "type": "outline",
+      "points": [
+       [
+        0.6,
+        0.6
+       ],
+       [
+        99.4,
+        0.6
+       ],
+       [
+        99.4,
+        99.4
+       ],
+       [
+        0.6,
+        99.4
+       ]
+      ],
+      "tone": "sky",
+      "fill": true
+     },
+     {
       "type": "ring",
       "x": 14.2,
       "y": 2.6,
       "w": 73.5,
       "h": 94.7,
-      "tone": "light",
+      "tone": "grass",
       "fill": true
      },
      {
@@ -18427,12 +18787,35 @@
     "trace": null,
     "items": [
      {
+      "type": "outline",
+      "points": [
+       [
+        0.6,
+        0.6
+       ],
+       [
+        99.4,
+        0.6
+       ],
+       [
+        99.4,
+        99.4
+       ],
+       [
+        0.6,
+        99.4
+       ]
+      ],
+      "tone": "sky",
+      "fill": true
+     },
+     {
       "type": "ring",
       "x": 13.9,
       "y": 3.2,
       "w": 73.7,
       "h": 93.6,
-      "tone": "light",
+      "tone": "grass",
       "fill": true
      },
      {
@@ -18575,12 +18958,35 @@
     "trace": null,
     "items": [
      {
+      "type": "outline",
+      "points": [
+       [
+        0.6,
+        0.6
+       ],
+       [
+        99.4,
+        0.6
+       ],
+       [
+        99.4,
+        99.4
+       ],
+       [
+        0.6,
+        99.4
+       ]
+      ],
+      "tone": "sky",
+      "fill": true
+     },
+     {
       "type": "ring",
       "x": 12.9,
       "y": 3.3,
       "w": 73.2,
       "h": 93.4,
-      "tone": "light",
+      "tone": "grass",
       "fill": true
      },
      {
@@ -19046,6 +19452,48 @@
       "x": 81.2,
       "y": 103.5,
       "color": "red"
+     },
+     {
+      "type": "text",
+      "x": 90,
+      "y": 4,
+      "text": "Pts",
+      "pill": true
+     },
+     {
+      "type": "text",
+      "x": 97,
+      "y": 4,
+      "text": "5",
+      "pill": true
+     },
+     {
+      "type": "text",
+      "x": 97,
+      "y": 28,
+      "text": "3",
+      "pill": true
+     },
+     {
+      "type": "text",
+      "x": 97,
+      "y": 61,
+      "text": "2",
+      "pill": true
+     },
+     {
+      "type": "text",
+      "x": 97,
+      "y": 90,
+      "text": "1",
+      "pill": true
+     },
+     {
+      "type": "text",
+      "x": 97,
+      "y": 97,
+      "text": "0",
+      "pill": true
      }
     ]
    }

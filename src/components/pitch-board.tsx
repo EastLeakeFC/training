@@ -9,6 +9,7 @@ import {
   Square,
   Trash2,
   Triangle,
+  Type,
 } from "lucide-react";
 import {
   BIB_COLORS,
@@ -17,6 +18,7 @@ import {
   bibFill,
   coneFill,
   lineStroke,
+  fillOpacity,
   clearPitchOverride,
   readPitchOverride,
   writePitchOverride,
@@ -26,7 +28,7 @@ import {
   type PitchItem,
 } from "@/lib/pitch";
 
-type Tool = "select" | "player" | "ball" | "cone" | "goal" | "zone" | "arrow";
+type Tool = "select" | "player" | "ball" | "cone" | "goal" | "zone" | "arrow" | "text";
 
 const TOOLS: { id: Tool; label: string }[] = [
   { id: "select", label: "Move" },
@@ -36,6 +38,7 @@ const TOOLS: { id: Tool; label: string }[] = [
   { id: "goal", label: "Goal" },
   { id: "zone", label: "Zone" },
   { id: "arrow", label: "Arrow" },
+  { id: "text", label: "Text" },
 ];
 
 const DARK_BIBS = new Set<string>(["green", "blue", "purple", "red"]);
@@ -79,6 +82,7 @@ function toView(item: PitchItem, ratio: number): PitchItem {
     case "outline":
       return { ...item, points: item.points.map(([x, y]) => [x * k, y] as [number, number]) };
     case "minigoal":
+    case "text":
       return { ...item, x: item.x * k };
     default:
       return item;
@@ -99,6 +103,21 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
   const arrowStart = useRef<{ x: number; y: number } | null>(null);
   latest.current = items;
   const viewRatio = useRef(1);
+  /** Screen pixels per viewBox unit, so text can keep a readable minimum size on a phone. */
+  const [unitPx, setUnitPx] = useState(4);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || typeof ResizeObserver === "undefined") return;
+    const measure = () => {
+      const width = svg.getBoundingClientRect().width;
+      if (width > 0) setUnitPx(width / (100 * viewRatio.current + EDGE * 2));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const saved = readPitchOverride(slug);
@@ -148,6 +167,15 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
             : { id: newId(), type: "cone", x: point.x, y: point.y };
       commit([...items, item]);
       setSelected(item.id);
+      return;
+    }
+    if (tool === "text") {
+      const text = window.prompt("Text to put on the pitch")?.trim();
+      if (!text) return;
+      const item: PitchItem = { id: newId(), type: "text", x: point.x, y: point.y, text, pill: true };
+      commit([...items, item]);
+      setSelected(item.id);
+      setTool("select");
       return;
     }
     if (tool === "arrow") {
@@ -231,7 +259,8 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
           return { ...item, points: origin0.points.map(([x, y]) => [clamp(x + dx), clamp(y + dy)] as [number, number]) };
         }
         if (origin0.type === "outline") return item;
-        if (item.type === "player" || item.type === "ball" || item.type === "cone") {
+        if (item.type === "player" || item.type === "ball" || item.type === "cone" || item.type === "text") {
+          if (origin0.type !== item.type) return item;
           return { ...item, x: clamp(origin0.x + dx), y: clamp(origin0.y + dy) };
         }
         if (item.type === "goal" || item.type === "zone" || item.type === "ring" || item.type === "minigoal") {
@@ -278,6 +307,10 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
     );
   }
 
+  function retext(id: string, text: string) {
+    commit(items.map((item) => (item.id === id && item.type === "text" ? { ...item, text } : item)));
+  }
+
   function reset() {
     clearPitchOverride(slug);
     setItems(layout.items);
@@ -290,6 +323,7 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
   const viewWidth = 100 * ratio;
   const empty = items.length === 0;
   const counts = countItems(items);
+  const selectedText = editing ? items.find((item) => item.id === selected && item.type === "text") : undefined;
 
   return (
     <section className="min-w-0 rounded-card border border-line bg-surface p-4">
@@ -349,6 +383,8 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
               selected={item.id === selected && editing}
               ghost={trace && Boolean(layout.trace)}
               netId={`${slug}-grass-net`}
+              unitPx={unitPx}
+              viewWidth={viewWidth}
               markerId={`${slug}-${item.id}`}
               onPointerDown={(event) => onItemDown(event, item)}
               onPointerMove={onItemMove}
@@ -384,6 +420,17 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
             ))}
             </div>
           </div>
+          {selectedText && selectedText.type === "text" ? (
+            <label className="flex flex-wrap items-center gap-2 text-sm text-muted">
+              Text
+              <input
+                type="text"
+                value={selectedText.text}
+                onChange={(event) => retext(selectedText.id, event.target.value)}
+                className="min-h-11 min-w-0 flex-1 rounded-full border border-line bg-surface px-4 text-ink"
+              />
+            </label>
+          ) : null}
           <div className="flex flex-wrap items-center gap-2">
             {BIB_COLORS.map((bib) => (
               <button
@@ -443,6 +490,7 @@ function ToolIcon({ tool }: { tool: Tool }) {
   if (tool === "cone") return <Triangle className={className} aria-hidden="true" />;
   if (tool === "goal" || tool === "zone") return <Square className={className} aria-hidden="true" />;
   if (tool === "arrow") return <ArrowRight className={className} aria-hidden="true" />;
+  if (tool === "text") return <Type className={className} aria-hidden="true" />;
   return <Minus className={className} aria-hidden="true" />;
 }
 
@@ -525,6 +573,8 @@ function PitchMark({
   ghost,
   netId,
   markerId,
+  unitPx,
+  viewWidth,
   onPointerDown,
   onPointerMove,
   onPointerUp,
@@ -534,6 +584,8 @@ function PitchMark({
   ghost: boolean;
   netId: string;
   markerId: string;
+  unitPx: number;
+  viewWidth: number;
   onPointerDown: (event: React.PointerEvent) => void;
   onPointerMove: (event: React.PointerEvent) => void;
   onPointerUp: (event: React.PointerEvent) => void;
@@ -555,6 +607,9 @@ function PitchMark({
         ) : null}
       </g>
     );
+  }
+  if (item.type === "text") {
+    return <PitchText item={item} selected={selected} unitPx={unitPx} viewWidth={viewWidth} handlers={handlers} />;
   }
   if (item.type === "ball") {
     return (
@@ -618,7 +673,7 @@ function PitchMark({
         <polygon
           points={points}
           fill={item.fill ? (item.tone && item.tone !== "dark" ? lineStroke(item.tone, "light") : "var(--color-pitch-line)") : "none"}
-          fillOpacity={item.fill ? (item.tone === "light" ? 0.3 : item.tone && item.tone !== "dark" ? 0.5 : 0.08) : undefined}
+          fillOpacity={item.fill ? fillOpacity(item.tone, "outline") : undefined}
           stroke={stroke}
           strokeWidth="0.5"
           strokeDasharray={item.dashed ? "1.4 0.9" : undefined}
@@ -635,7 +690,7 @@ function PitchMark({
         rx={item.w / 2}
         ry={item.h / 2}
         fill={item.fill ? lineStroke(item.tone, "light") : "none"}
-        fillOpacity={item.fill ? (item.tone && item.tone !== "light" ? 0.55 : 0.3) : undefined}
+        fillOpacity={item.fill ? fillOpacity(item.tone, "ring") : undefined}
         stroke={selected ? "var(--color-accent)" : item.tone ? lineStroke(item.tone, "light") : "var(--color-pitch-line)"}
         strokeWidth="0.45"
         strokeDasharray={item.dashed ? "1.4 0.9" : undefined}
@@ -693,6 +748,74 @@ function PitchMark({
           </marker>
         </defs>
       ) : null}
+    </g>
+  );
+}
+
+/** Smallest on-screen letter height, in CSS pixels, so labels stay readable on a phone. */
+const MIN_TEXT_PX = 11;
+
+function PitchText({
+  item,
+  selected,
+  unitPx,
+  viewWidth,
+  handlers,
+}: {
+  item: Extract<PitchItem, { type: "text" }>;
+  selected: boolean;
+  unitPx: number;
+  viewWidth: number;
+  handlers: Pick<React.SVGProps<SVGGElement>, "onPointerDown" | "onPointerMove" | "onPointerUp">;
+}) {
+  const size = Math.max(item.size ?? 3, MIN_TEXT_PX / Math.max(unitPx, 0.1));
+  const lines = item.text.split("\n");
+  const longest = Math.max(...lines.map((line) => line.length), 1);
+  // Rough text box; letters average about 0.56 of their height wide.
+  const boxW = longest * size * 0.56 + size * (item.pill ? 0.9 : 0.2);
+  const boxH = lines.length * size * 1.15 + size * (item.pill ? 0.35 : 0);
+  const angle = item.angle ?? 0;
+  const rad = (angle * Math.PI) / 180;
+  const halfW = (Math.abs(Math.cos(rad)) * boxW + Math.abs(Math.sin(rad)) * boxH) / 2;
+  const halfH = (Math.abs(Math.sin(rad)) * boxW + Math.abs(Math.cos(rad)) * boxH) / 2;
+  // Keep the whole label on the pitch.
+  const x = Math.min(viewWidth - halfW, Math.max(halfW, item.x));
+  const y = Math.min(100 - halfH, Math.max(halfH, item.y));
+  const fill = item.tone ? lineStroke(item.tone, "light") : "var(--color-pitch-line)";
+  const top = y - ((lines.length - 1) * size * 1.15) / 2;
+  return (
+    <g {...handlers} transform={angle ? `rotate(${angle} ${x} ${y})` : undefined} style={{ cursor: "default" }}>
+      <rect
+        x={x - boxW / 2}
+        y={y - boxH / 2}
+        width={boxW}
+        height={boxH}
+        rx={item.pill ? boxH / 2 : 0}
+        fill={item.pill ? "var(--color-pitch-deep)" : "transparent"}
+        fillOpacity={item.pill ? 0.72 : 0}
+        stroke={selected ? "var(--color-accent)" : "none"}
+        strokeWidth="0.5"
+      />
+      <text
+        x={x}
+        y={top}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize={size}
+        fontWeight="700"
+        fill={fill}
+        paintOrder="stroke"
+        stroke={item.pill ? "none" : "var(--color-pitch-deep)"}
+        strokeWidth={item.pill ? undefined : size * 0.18}
+        strokeLinejoin="round"
+        style={{ userSelect: "none" }}
+      >
+        {lines.map((line, index) => (
+          <tspan key={index} x={x} dy={index === 0 ? 0 : size * 1.15}>
+            {line}
+          </tspan>
+        ))}
+      </text>
     </g>
   );
 }
