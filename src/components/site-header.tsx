@@ -38,7 +38,7 @@ function useTheme(): ThemeId {
 }
 
 /**
- * The theme also lives in the address, as `?theme=bantams|ladies|robins`, so a
+ * The theme also lives in the address, as `?theme=bantams|robins`, so a
  * shared link opens in the same theme. When the address arrives without it, it
  * is put back with a replace; when it carries a different valid theme (Back to
  * an earlier one, say), the page follows the address. Same as the club site.

@@ -1,28 +1,26 @@
 /** Team themes, shared with adamsuk/eastleakefc (src/content/themes.ts). */
-export const THEMES = ["bantams", "ladies", "robins"] as const;
+export const THEMES = ["bantams", "robins"] as const;
 
 export type ThemeId = (typeof THEMES)[number];
 
 export const THEME_KEY = "eastleake-theme";
 
-/** The query parameter that carries a theme in a shared link, e.g. `?theme=ladies`. */
+/** The query parameter that carries a theme in a shared link, e.g. `?theme=robins`. */
 export const THEME_PARAM = "theme";
 
 export const THEME_LABEL: Record<ThemeId, string> = {
   bantams: "Bantams",
-  ladies: "Ladies",
   robins: "Robins",
 };
 
 /** Browser chrome colour. Matches the page ground of each theme. */
 export const THEME_COLOR: Record<ThemeId, string> = {
   bantams: "#0d0d0d",
-  ladies: "#1c1016",
   robins: "#f5f5f5",
 };
 
 export function isThemeId(value: string | null | undefined): value is ThemeId {
-  return value === "bantams" || value === "ladies" || value === "robins";
+  return value === "bantams" || value === "robins";
 }
 
 export function nextTheme(theme: ThemeId): ThemeId {
@@ -42,7 +40,7 @@ export function themeFromParam(value: unknown): ThemeId | null {
  * Runs before paint so the page never flashes the wrong theme. A ?theme= value
  * wins and is remembered; otherwise the saved choice; otherwise Bantams.
  */
-export const THEME_BOOT = `(function(){var t='bantams',c=${JSON.stringify(THEME_COLOR)};try{var q=(new URLSearchParams(location.search).get('theme')||'').trim().toLowerCase();var s=localStorage.getItem('${THEME_KEY}');if(q==='bantams'||q==='ladies'||q==='robins')t=q;else if(s==='bantams'||s==='ladies'||s==='robins')t=s;else if(s==='light')t='robins';localStorage.setItem('${THEME_KEY}',t)}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c[t])})();`;
+export const THEME_BOOT = `(function(){var t='bantams',c=${JSON.stringify(THEME_COLOR)};try{var q=(new URLSearchParams(location.search).get('theme')||'').trim().toLowerCase();var s=localStorage.getItem('${THEME_KEY}');if(q==='bantams'||q==='robins')t=q;else if(s==='bantams'||s==='robins')t=s;else if(s==='light')t='robins';localStorage.setItem('${THEME_KEY}',t)}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c[t])})();`;
 
 export function applyTheme(theme: ThemeId) {
   document.documentElement.dataset.theme = theme;

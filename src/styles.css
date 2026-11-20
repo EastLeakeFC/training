@@ -2,7 +2,7 @@
 
 /*
  * Theme tokens follow adamsuk/eastleakefc (src/site.css). Bantams is the dark
- * default, Robins is light, Ladies is plum. Pick one with ?theme= or the switch
+ * default, Robins is light. Pick one with ?theme= or the switch
  * in the header; the choice is kept under the same storage key as the club site.
  */
 :root,
@@ -31,20 +31,6 @@
   --line: rgba(22, 20, 18, 0.12);
   --header: rgba(245, 245, 245, 0.92);
   --accent: #a00008;
-  --accent-ink: #ffffff;
-}
-
-:root[data-theme="ladies"] {
-  color-scheme: dark;
-  --bg: #1c1016;
-  --bg-raised: #2a1822;
-  --bg-sunken: #140c11;
-  --ink: #fafafa;
-  --muted: #c9a8b6;
-  --faint: #9a7d8a;
-  --line: rgba(255, 255, 255, 0.12);
-  --header: rgba(28, 16, 22, 0.92);
-  --accent: #c82a5f;
   --accent-ink: #ffffff;
 }
 
@@ -123,10 +109,6 @@
 
 :root[data-theme="robins"] {
   --crest: url("/images/robins.png");
-}
-
-:root[data-theme="ladies"] {
-  --crest: url("/images/ladies.png");
 }
 
 @layer components {
