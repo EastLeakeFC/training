@@ -1,5 +1,4 @@
 node_modules
-.vercel
 .tanstack
 screenshots
 artifacts
@@ -10,10 +9,6 @@ eng.traineddata
 .env
 .env.*
 .node_modules.lock
-
-# Preview host files. The auth flag is the one file the app needs locally.
-.grok/*
-!.grok/app-env.json
 
 # Sandbox agent notes, not part of the board.
 AGENTS.md

@@ -5,13 +5,12 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-/** Flat ESLint config for the TanStack Start app-builder template. */
+/** Flat ESLint config for the training board. */
 export default tseslint.config(
   {
     ignores: [
       "dist/**",
       ".output/**",
-      ".vercel/**",
       ".nitro/**",
       "node_modules/**",
       "src/routeTree.gen.ts",

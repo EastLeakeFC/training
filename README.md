@@ -34,7 +34,7 @@ npm run dev
 
 Then open [http://localhost:8080](http://localhost:8080).
 
-`npm run typecheck`, `npm run lint` and `npm test` check the project. The **Checks** workflow (`.github/workflows/checks.yml`) runs all three on every pull request and on `main`; `npm run build` runs in the Cloudflare build. Sign-in stays off. That flag lives in `.grok/app-env.json` (`VITE_AUTH_ENABLED` is `false`). Do not set a `DATABASE_URL` unless you mean to turn accounts on.
+`npm run typecheck`, `npm run lint` and `npm test` check the project. The **Checks** workflow (`.github/workflows/checks.yml`) runs all three on every pull request and on `main`; `npm run build` runs in the Cloudflare build.
 
 ## Deploys and previews
 
