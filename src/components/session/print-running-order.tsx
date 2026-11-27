@@ -6,15 +6,17 @@ export function PrintRunningOrder({
   session,
   rows,
   total,
+  name,
 }: {
   session: Session;
   rows: TimelineRow[];
   total: number;
+  name?: string;
 }) {
   return (
     <header className="hidden print:block">
       <p className="text-xs font-semibold tracking-widest text-accent uppercase">East Leake FC</p>
-      <h1 className="mt-1 font-display text-3xl font-extrabold">Training session</h1>
+      <h1 className="mt-1 font-display text-3xl font-extrabold">{name || "Training session"}</h1>
       <p className="mt-1 text-muted">
         {rows.length} {rows.length === 1 ? "activity" : "activities"} · {formatDuration(total)}
         {session.start ? ` · ${rows[0]?.from}–${rows[rows.length - 1]?.to}` : ""}

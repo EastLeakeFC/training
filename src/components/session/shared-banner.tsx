@@ -5,20 +5,21 @@ import { lookupDrill } from "@/lib/session-store";
 /** Shown when a shared session link is opened: the plan, and whether to take it on. */
 export function SharedBanner({
   shared,
-  replacing,
+  name,
   editedNames,
   overwrites,
-  onUse,
-  onKeep,
+  onSave,
+  onDismiss,
 }: {
   shared: Session;
-  replacing: boolean;
+  /** The sender's name for it, from the link; may be empty. */
+  name: string;
   /** Drills whose pitches come with edits in the link. */
   editedNames: string[];
   /** Of those, the ones this device has its own edits for, which would be replaced. */
   overwrites: string[];
-  onUse: () => void;
-  onKeep: () => void;
+  onSave: () => void;
+  onDismiss: () => void;
 }) {
   const rows = timeline(shared, lookupDrill);
   return (
@@ -28,6 +29,7 @@ export function SharedBanner({
     >
       <p className="text-xs font-semibold tracking-widest text-accent uppercase">Shared with you</p>
       <h2 className="mt-1 font-display text-lg font-bold">
+        {name ? `${name} · ` : ""}
         {rows.length} {rows.length === 1 ? "activity" : "activities"} ·{" "}
         {formatDuration(totalMinutes(shared))}
       </h2>
@@ -48,7 +50,7 @@ export function SharedBanner({
           {overwrites.length > 0 ? (
             <span className="font-semibold text-ink">
               {" "}
-              Using it replaces your own edits to {overwrites.join(", ")}.
+              Saving it replaces your own edits to {overwrites.join(", ")}.
             </span>
           ) : null}
         </p>
@@ -56,20 +58,18 @@ export function SharedBanner({
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={onUse}
+          onClick={onSave}
           className="min-h-11 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink"
         >
-          {replacing ? "Use this instead of mine" : "Use this session"}
+          Save as a new session
         </button>
-        {replacing ? (
-          <button
-            type="button"
-            onClick={onKeep}
-            className="min-h-11 px-3 text-sm font-semibold text-muted"
-          >
-            Keep mine
-          </button>
-        ) : null}
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="min-h-11 px-3 text-sm font-semibold text-muted"
+        >
+          Dismiss
+        </button>
       </div>
     </section>
   );
