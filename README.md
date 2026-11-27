@@ -43,6 +43,16 @@ A share link carries the plan and its name in its address, for example `/session
 
 Pitch edits are saved in this browser only (`localStorage`, key `elfc-pitch:<slug>`). There are no accounts, and nothing is written to a database.
 
+## Problems
+
+Every page ends with **Spotted a problem? Email digital@eastleakefc.co.uk**. If something crashes, the error screen offers **Email us about this** and **Reload**. Either way, the coach's email app opens with a message ready to send. It has space at the top for what happened, then details to help fix it:
+- the page address
+- the app version: the commit, plus the branch on a preview, taken from Cloudflare's `WORKERS_CI_COMMIT_SHA` and `WORKERS_CI_BRANCH` at build time, or from `git` locally
+- the time, browser, screen size and theme
+- the last five JavaScript errors on this visit
+
+The session itself isn't included. Errors are kept for the visit in `sessionStorage` (`elfc-errors`), so they survive a reload. The coach sees everything before sending and can edit it.
+
 ## Run it
 
 Node 22.

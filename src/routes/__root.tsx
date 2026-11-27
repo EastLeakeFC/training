@@ -1,6 +1,15 @@
-import { createRootRoute, HeadContent, Outlet, retainSearchParams, Scripts } from "@tanstack/react-router";
+import { useEffect } from "react";
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  retainSearchParams,
+  Scripts,
+} from "@tanstack/react-router";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestUrl } from "@tanstack/react-start/server";
+import { SiteFooter } from "@/components/site-footer";
+import { installErrorLog } from "@/lib/error-log";
 import appCss from "../styles.css?url";
 import { THEME_BOOT, themeFromParam, type ThemeId } from "@/lib/theme";
 
@@ -62,7 +71,12 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/icons/icon-180.png" },
     ],
   }),
-  component: () => (
+  component: RootDocument,
+});
+
+function RootDocument() {
+  useEffect(() => installErrorLog(), []);
+  return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
@@ -70,8 +84,9 @@ export const Route = createRootRoute({
       </head>
       <body>
         <Outlet />
+        <SiteFooter />
         <Scripts />
       </body>
     </html>
-  ),
-});
+  );
+}
