@@ -34,7 +34,7 @@ npm run dev
 
 Then open [http://localhost:8080](http://localhost:8080).
 
-`npm run typecheck` and `npm run build` check the project. Sign-in stays off. That flag lives in `.grok/app-env.json` (`VITE_AUTH_ENABLED` is `false`). Do not set a `DATABASE_URL` unless you mean to turn accounts on.
+`npm run typecheck`, `npm run lint` and `npm test` check the project. The **Checks** workflow (`.github/workflows/checks.yml`) runs all three on every pull request and on `main`; `npm run build` runs in the Cloudflare build. Sign-in stays off. That flag lives in `.grok/app-env.json` (`VITE_AUTH_ENABLED` is `false`). Do not set a `DATABASE_URL` unless you mean to turn accounts on.
 
 ## Deploys and previews
 
@@ -49,6 +49,7 @@ The board runs on Cloudflare Workers, built by Workers Builds. A push to `main` 
 | `src/data/drills.json` | The catalogue. 104 drills, their phase, and the elements tagged on each one. |
 | `src/data/layouts.json` | The mapped pitch (players, goals, zones, shape) and the coaching text read off the sheets. |
 | `public/drills/` | Original sheet images, plus a pitch crop used by Trace. |
+| `public/og.jpg` | The share-card image. The share-card tags (`og:*`, `twitter:card`) and the manifest link are set in `src/routes/__root.tsx`; the manifest is `public/manifest.webmanifest`. |
 | `public/images/` | Bantams and Robins crests, copied from eastleakefc. The one in the header is the theme switch. |
 | `attachments/` | The workbook the catalogue was converted from. |
 
