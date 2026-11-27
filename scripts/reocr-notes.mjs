@@ -206,9 +206,7 @@ function headingCount(notes) {
 }
 
 let updated = 0;
-let index = 0;
 for (const [slug, files] of bySlug) {
-  index += 1;
   const chunks = [];
   for (const file of files) {
     const { data } = await worker.recognize(file);

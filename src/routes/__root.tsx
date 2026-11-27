@@ -1,10 +1,23 @@
 import { createRootRoute, HeadContent, Outlet, retainSearchParams, Scripts } from "@tanstack/react-router";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestUrl } from "@tanstack/react-start/server";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 import { THEME_BOOT, themeFromParam, type ThemeId } from "@/lib/theme";
 
 const APP_NAME = "East Leake Training";
+const DESCRIPTION =
+  "Pick the coaching elements you want to work on and shortlist East Leake FC drills that match.";
+
+/**
+ * Share cards (WhatsApp, iMessage, Facebook) need an absolute og:image, and the
+ * board runs on production, branch previews and localhost. So the origin comes
+ * from the request on the server and from the address bar in the browser.
+ */
+const siteOrigin = createIsomorphicFn()
+  .server(() => getRequestUrl().origin)
+  .client(() => window.location.origin);
 
 export const Route = createRootRoute({
   // `?theme=` rides along on every in-app link, as on the club site.
@@ -15,17 +28,28 @@ export const Route = createRootRoute({
   search: {
     middlewares: [retainSearchParams(["theme"])],
   },
-  head: () => ({
+  loader: () => ({ origin: siteOrigin() }),
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_NAME },
-      {
-        name: "description",
-        content:
-          "Pick the coaching elements you want to work on and shortlist East Leake FC drills that match.",
-      },
+      { name: "description", content: DESCRIPTION },
       { name: "theme-color", content: "#0d0d0d" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: APP_NAME },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: APP_NAME },
+      { property: "og:title", content: APP_NAME },
+      { property: "og:description", content: DESCRIPTION },
+      ...(loaderData?.origin
+        ? [
+            { property: "og:image", content: `${loaderData.origin}/og.jpg` },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+          ]
+        : []),
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -36,8 +60,8 @@ export const Route = createRootRoute({
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/icon-180.png" },
     ],
   }),
   component: () => (
