@@ -28,6 +28,12 @@ Then open [http://localhost:8080](http://localhost:8080).
 
 `npm run typecheck` and `npm run build` check the project. Sign-in stays off. That flag lives in `.grok/app-env.json` (`VITE_AUTH_ENABLED` is `false`). Do not set a `DATABASE_URL` unless you mean to turn accounts on.
 
+## Deploys and previews
+
+The board runs on Cloudflare Workers, built by Workers Builds. A push to `main` deploys production. A push to any other branch runs `npx wrangler preview`, and the pull request gets a comment with its Preview URL, `https://<branch>-training.<subdomain>.workers.dev`. Later pushes to the branch update the same URL, so you can check a change before merging it.
+
+`wrangler.jsonc` turns on the Preview host (`preview_urls`) and the `previews` block. Wrangler is pinned in `devDependencies` because Worker Previews need 4.135 or later. In the Cloudflare dashboard (Workers & Pages → training → Settings → Builds), **Enable Preview Builds** must be ticked and the Preview command left as `npx wrangler preview`.
+
 ## What is in the repo
 
 | Path | What it is |
