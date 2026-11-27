@@ -1,6 +1,9 @@
 import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
 import { ChevronRight, Search, X } from "lucide-react";
+import { SessionToggle } from "@/components/session-toggle";
 import { SiteHeader } from "@/components/site-header";
+import { formatDuration, totalMinutes } from "@/lib/session";
+import { useSession } from "@/lib/session-store";
 import {
   PHASES,
   defaultSearch,
@@ -219,6 +222,30 @@ function Home() {
           </div>
         )}
       </main>
+      <SessionBar />
+    </div>
+  );
+}
+
+/** Shows once a drill is in the session: how much is in it and a way there. */
+function SessionBar() {
+  const session = useSession();
+  const count = session.items.length;
+  if (count === 0) return null;
+  return (
+    <div className="sticky bottom-0 z-30 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur">
+      <div className="mx-auto flex max-w-5xl items-center gap-3">
+        <p className="text-sm font-semibold tabular-nums" aria-live="polite">
+          {count} {count === 1 ? "activity" : "activities"} · {formatDuration(totalMinutes(session))}
+        </p>
+        <Link
+          to="/session"
+          className="ml-auto inline-flex min-h-11 items-center gap-1 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink"
+        >
+          View session
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </Link>
+      </div>
     </div>
   );
 }
@@ -271,27 +298,30 @@ function DrillRow({ drill, search, selected }: { drill: Drill; search: BoardSear
   const hits = hitCount(drill, selected);
   const labels = drill.elements.map(elementLabel);
   return (
-    <Link
-      to="/drills/$slug"
-      params={{ slug: drill.slug }}
-      search={search}
-      className="flex items-center gap-3 px-4 py-3 motion-safe:transition-colors hover:bg-bg"
-    >
-      <span className="min-w-0 flex-1">
-        <span className="block text-xs font-semibold tracking-widest text-accent uppercase">
-          {phaseLabel(drill.phase)}
-          {selected.length > 0 && search.match === "any" ? (
-            <span className="ml-2 tabular-nums text-muted">
-              {hits} of {selected.length}
-            </span>
-          ) : null}
+    <div className="flex items-center gap-1 pr-3 motion-safe:transition-colors hover:bg-bg">
+      <Link
+        to="/drills/$slug"
+        params={{ slug: drill.slug }}
+        search={search}
+        className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-4"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs font-semibold tracking-widest text-accent uppercase">
+            {phaseLabel(drill.phase)}
+            {selected.length > 0 && search.match === "any" ? (
+              <span className="ml-2 tabular-nums text-muted">
+                {hits} of {selected.length}
+              </span>
+            ) : null}
+          </span>
+          <span className="mt-0.5 block font-display text-base font-bold">{displayName(drill.short)}</span>
+          <span className="mt-1 block text-sm text-pretty text-muted">
+            {labels.length > 0 ? labels.join(" · ") : "No elements tagged"}
+          </span>
         </span>
-        <span className="mt-0.5 block font-display text-base font-bold">{displayName(drill.short)}</span>
-        <span className="mt-1 block text-sm text-pretty text-muted">
-          {labels.length > 0 ? labels.join(" · ") : "No elements tagged"}
-        </span>
-      </span>
-      <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden="true" />
-    </Link>
+        <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden="true" />
+      </Link>
+      <SessionToggle slug={drill.slug} name={displayName(drill.short)} compact />
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router
 import { ArrowLeft } from "lucide-react";
 import { CoachingNotes } from "@/components/coaching-notes";
 import { PitchBoard } from "@/components/pitch-board";
+import { SessionToggle } from "@/components/session-toggle";
 import { SiteHeader } from "@/components/site-header";
 import {
   defaultSearch,
@@ -68,6 +69,12 @@ function DrillPage() {
             <h1 className="mt-1 font-display text-3xl font-extrabold text-balance sm:text-4xl">
               {displayName(drill.short)}
             </h1>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <SessionToggle slug={drill.slug} name={displayName(drill.short)} />
+              <Link to="/session" className="text-sm font-semibold text-muted underline-offset-4 hover:underline">
+                View session
+              </Link>
+            </div>
             {drill.elements.length > 0 ? (
               <ul className="mt-4 flex flex-wrap gap-2" aria-label="Coaching elements">
                 {drill.elements.map((id) => {
