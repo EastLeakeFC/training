@@ -159,11 +159,21 @@ export function formatDuration(minutes: number) {
   return m === 0 ? `${h} hr` : `${h} hr ${m} min`;
 }
 
-/** Share link query: `s=slug~15,slug~20&t=18:00`. */
-export function encodeSession(session: Session) {
+export const MAX_NAME_LENGTH = 60;
+
+/** A session name as stored: whitespace collapsed, trimmed, capped. Blank gives "". */
+export function cleanName(value: unknown): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\s+/g, " ").trim().slice(0, MAX_NAME_LENGTH).trim();
+}
+
+/** Share link query: `s=slug~15,slug~20&t=18:00&n=U10%20Tuesday`. */
+export function encodeSession(session: Session, name?: string) {
   const params = new URLSearchParams();
   params.set("s", session.items.map((item) => `${item.slug}~${item.minutes}`).join(","));
   if (session.start) params.set("t", session.start);
+  const cleaned = cleanName(name);
+  if (cleaned) params.set("n", cleaned);
   return params.toString().replace(/%7E/gi, "~").replace(/%2C/gi, ",").replace(/%3A/gi, ":");
 }
 
@@ -191,10 +201,11 @@ const PHASE_SHORT: Record<Phase, string> = {
 };
 
 /** Plain text for WhatsApp, email or a note: one line per activity, then the link. */
-export function shareText(session: Session, lookup: Lookup, url: string) {
+export function shareText(session: Session, lookup: Lookup, url: string, name?: string) {
   const rows = timeline(session, lookup);
   const total = totalMinutes(session);
-  const lines = [`East Leake FC training session (${formatDuration(total)})`, ""];
+  const title = cleanName(name) || "East Leake FC training session";
+  const lines = [`${title} (${formatDuration(total)})`, ""];
   for (const row of rows) {
     lines.push(`${rowWhen(row)}  ${row.name} · ${PHASE_SHORT[row.phase]} (${row.minutes} min)`);
   }

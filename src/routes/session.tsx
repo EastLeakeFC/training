@@ -4,23 +4,33 @@ import { ActivityCard } from "@/components/session/activity-card";
 import { EmptySession } from "@/components/session/empty-session";
 import { PhaseBar, PhaseLegend } from "@/components/session/phase-bar";
 import { PrintRunningOrder } from "@/components/session/print-running-order";
+import { SessionPicker } from "@/components/session/session-picker";
 import { SessionSummary } from "@/components/session/session-summary";
 import { ShareButtons } from "@/components/session/share-buttons";
 import { SharedBanner } from "@/components/session/shared-banner";
 import { SiteHeader } from "@/components/site-header";
 import { defaultSearch } from "@/lib/catalog";
 import { applyPitchEdits } from "@/lib/pitch";
-import { decodeSession, sameSession, timeline, totalMinutes, type Session } from "@/lib/session";
-import { lookupDrill, sessionActions, useSession } from "@/lib/session-store";
+import {
+  EMPTY_SESSION,
+  cleanName,
+  decodeSession,
+  sameSession,
+  timeline,
+  totalMinutes,
+  type Session,
+} from "@/lib/session";
+import { libraryActions, lookupDrill, useSessionLibrary } from "@/lib/session-store";
 import { usePitchComparison, useSharedEdits } from "@/lib/use-shared-pitch-edits";
 
-type SessionSearch = { s?: string; t?: string; p?: string };
+type SessionSearch = { s?: string; t?: string; p?: string; n?: string };
 
 export const Route = createFileRoute("/session")({
   validateSearch: (search: Record<string, unknown>): SessionSearch => ({
     ...(typeof search.s === "string" && search.s ? { s: search.s.slice(0, 2000) } : {}),
     ...(typeof search.t === "string" && search.t ? { t: search.t.slice(0, 5) } : {}),
     ...(typeof search.p === "string" && search.p ? { p: search.p.slice(0, 8000) } : {}),
+    ...(typeof search.n === "string" && search.n ? { n: search.n.slice(0, 80) } : {}),
   }),
   component: SessionPage,
 });
@@ -28,8 +38,10 @@ export const Route = createFileRoute("/session")({
 function SessionPage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const session = useSession();
+  const library = useSessionLibrary();
+  const session: Session = library.current ?? EMPTY_SESSION;
   const shared = decodeSession(search.s, search.t, lookupDrill);
+  const sharedName = cleanName(search.n);
   const sharedSlugs = shared.items.map((item) => item.slug);
   const sharedEdits = useSharedEdits(search.p, sharedSlugs);
   const pitches = usePitchComparison(sharedEdits, sharedSlugs);
@@ -54,26 +66,28 @@ function SessionPage() {
 
         <div className="print:hidden">
           <h1 className="mt-4 font-display text-3xl font-extrabold text-balance sm:text-4xl">
-            Your session
+            {library.current?.name ?? "Your session"}
           </h1>
           <p className="mt-2 max-w-xl text-pretty text-muted">
-            Put the drills in running order and set rough times. It stays on this device. Send it,
-            or print it with a page per activity, when it’s ready.
+            Put the drills in running order and set rough times. Keep as many sessions as you like
+            on this device. Send one, or print it with a page per activity, when it’s ready.
           </p>
         </div>
+
+        <SessionPicker library={library} />
 
         {hasShared ? (
           <SharedBanner
             shared={shared}
-            replacing={session.items.length > 0}
+            name={sharedName}
             editedNames={pitches.editedNames}
             overwrites={pitches.overwrites}
-            onUse={() => {
-              sessionActions.replace(shared);
+            onSave={() => {
+              libraryActions.saveShared(shared, sharedName);
               applyPitchEdits(sharedEdits, sharedSlugs);
               dropSharedParams();
             }}
-            onKeep={dropSharedParams}
+            onDismiss={dropSharedParams}
           />
         ) : null}
 
@@ -82,21 +96,21 @@ function SessionPage() {
             <EmptySession />
           )
         ) : (
-          <Builder session={session} />
+          <Builder session={session} name={library.current?.name} />
         )}
       </main>
     </div>
   );
 }
 
-function Builder({ session }: { session: Session }) {
+function Builder({ session, name }: { session: Session; name?: string }) {
   const rows = timeline(session, lookupDrill);
   const total = totalMinutes(session);
   const hasArrival = rows.some((row) => row.phase === "arrival");
 
   return (
     <>
-      <PrintRunningOrder session={session} rows={rows} total={total} />
+      <PrintRunningOrder session={session} rows={rows} total={total} name={name} />
       <SessionSummary session={session} rows={rows} total={total} />
       <PhaseBar rows={rows} total={total} />
       <PhaseLegend />
@@ -120,7 +134,7 @@ function Builder({ session }: { session: Session }) {
         </p>
       ) : null}
 
-      <ShareButtons session={session} />
+      <ShareButtons session={session} name={name} />
     </>
   );
 }

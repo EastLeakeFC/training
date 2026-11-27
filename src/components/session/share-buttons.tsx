@@ -15,21 +15,21 @@ import { lookupDrill } from "@/lib/session-store";
 const PITCH_EDITS_LIMIT = 6000;
 
 /** The session link, carrying this device's edits to the session's pitches (`p`). */
-function shareUrl(session: Session) {
+function shareUrl(session: Session, name?: string) {
   const theme = document.documentElement.dataset.theme;
   const edits = fitBudget(
     collectPitchEdits(session.items.map((item) => item.slug)),
     PITCH_EDITS_LIMIT,
   );
   const query =
-    encodeSession(session) +
+    encodeSession(session, name) +
     (edits.encoded ? `&p=${edits.encoded}` : "") +
     (theme ? `&theme=${theme}` : "");
   return { url: `${window.location.origin}/session?${query}`, dropped: edits.dropped };
 }
 
 /** Share (phones only), WhatsApp, Email, Copy and Print. The message is the plan plus a link to it. */
-export function ShareButtons({ session }: { session: Session }) {
+export function ShareButtons({ session, name }: { session: Session; name?: string }) {
   const [canShare, setCanShare] = useState(false);
   const [copied, setCopied] = useState(false);
   const [text, setText] = useState("");
@@ -55,10 +55,10 @@ export function ShareButtons({ session }: { session: Session }) {
   }, []);
 
   useEffect(() => {
-    const { url, dropped } = shareUrl(session);
-    setText(shareText(session, lookupDrill, url));
+    const { url, dropped } = shareUrl(session, name);
+    setText(shareText(session, lookupDrill, url, name));
     setEditsDropped(dropped);
-  }, [session, pitchVersion]);
+  }, [session, name, pitchVersion]);
 
   useEffect(() => {
     if (!copied) return;
@@ -66,7 +66,7 @@ export function ShareButtons({ session }: { session: Session }) {
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  const subject = `Training session (${formatDuration(totalMinutes(session))})`;
+  const subject = `${name || "Training session"} (${formatDuration(totalMinutes(session))})`;
   const button =
     "inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-bg px-4 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-accent";
 
