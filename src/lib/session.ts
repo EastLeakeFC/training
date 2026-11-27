@@ -177,6 +177,13 @@ export function decodeSession(s: unknown, t: unknown, lookup: Lookup): Session {
   return cleanSession({ items, start: t }, lookup);
 }
 
+/** "18:00–18:15" with a start time, otherwise "0–15 min" from the start. */
+export function rowWhen(row: TimelineRow) {
+  return row.from && row.to
+    ? `${row.from}–${row.to}`
+    : `${row.offset}–${row.offset + row.minutes} min`;
+}
+
 const PHASE_SHORT: Record<Phase, string> = {
   arrival: "Arrival",
   game: "Game related",
@@ -189,11 +196,7 @@ export function shareText(session: Session, lookup: Lookup, url: string) {
   const total = totalMinutes(session);
   const lines = [`East Leake FC training session (${formatDuration(total)})`, ""];
   for (const row of rows) {
-    const when =
-      row.from && row.to
-        ? `${row.from}–${row.to}`
-        : `${row.offset}–${row.offset + row.minutes} min`;
-    lines.push(`${when}  ${row.name} · ${PHASE_SHORT[row.phase]} (${row.minutes} min)`);
+    lines.push(`${rowWhen(row)}  ${row.name} · ${PHASE_SHORT[row.phase]} (${row.minutes} min)`);
   }
   lines.push("", `Open the session: ${url}`);
   return lines.join("\n");

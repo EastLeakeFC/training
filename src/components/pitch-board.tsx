@@ -94,7 +94,21 @@ function toView(item: PitchItem, ratio: number): PitchItem {
   }
 }
 
-export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diagram; title?: string }) {
+/**
+ * `readOnly` draws the pitch as the coach last left it (saved edits included)
+ * with no edit controls, at a height that fits a printed page.
+ */
+export function PitchBoard({
+  slug,
+  layout,
+  title,
+  readOnly = false,
+}: {
+  slug: string;
+  layout: Diagram;
+  title?: string;
+  readOnly?: boolean;
+}) {
   const [items, setItems] = useState<PitchItem[]>(layout.items);
   const [editing, setEditing] = useState(false);
   const [tool, setTool] = useState<Tool>("select");
@@ -343,6 +357,7 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
           <h2 className="font-display text-sm font-bold tracking-widest text-muted uppercase">{title ?? "Pitch"}</h2>
           <p className="mt-1 text-sm text-muted">{counts || "Nothing mapped yet"}</p>
         </div>
+        {readOnly ? null : (
         <button
           type="button"
           onClick={() => {
@@ -360,6 +375,7 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
         >
           {editing ? "Done" : empty ? "Map this pitch" : "Edit pitch"}
         </button>
+        )}
       </div>
 
       {editing ? (
@@ -375,7 +391,11 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
         limiting width to height × aspect. Mobile is untouched.
       */}
       <div
-        className="relative mx-auto mt-3 w-full lg:max-w-[calc(max(100svh_-_15rem,26rem)*var(--board-ar))]"
+        className={
+          readOnly
+            ? "pitch-readonly relative mx-auto mt-3 w-full"
+            : "relative mx-auto mt-3 w-full lg:max-w-[calc(max(100svh_-_15rem,26rem)*var(--board-ar))]"
+        }
         style={
           {
             aspectRatio: `${viewWidth + pad * 2 * ratio} / ${100 + pad * 2}`,
@@ -387,9 +407,9 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
           ref={svgRef}
           viewBox={`${-pad * ratio} ${-pad} ${viewWidth + pad * 2 * ratio} ${100 + pad * 2}`}
           className="absolute inset-0 h-full w-full touch-none overflow-visible"
-          onPointerDown={onBackgroundDown}
-          onPointerMove={onBackgroundMove}
-          onPointerUp={onBackgroundUp}
+          onPointerDown={readOnly ? undefined : onBackgroundDown}
+          onPointerMove={readOnly ? undefined : onBackgroundMove}
+          onPointerUp={readOnly ? undefined : onBackgroundUp}
         >
           {trace && layout.trace ? (
             <image href={layout.trace} x="0" y="0" width={viewWidth} height="100" preserveAspectRatio="none" />
@@ -410,9 +430,9 @@ export function PitchBoard({ slug, layout, title }: { slug: string; layout: Diag
               unitPx={unitPx}
               viewWidth={viewWidth}
               markerId={`${slug}-${item.id}`}
-              onPointerDown={(event) => onItemDown(event, item)}
-              onPointerMove={onItemMove}
-              onPointerUp={onItemUp}
+              onPointerDown={readOnly ? undefined : (event) => onItemDown(event, item)}
+              onPointerMove={readOnly ? undefined : onItemMove}
+              onPointerUp={readOnly ? undefined : onItemUp}
             />
           ))}
         </svg>
@@ -611,9 +631,9 @@ function PitchMark({
   markerId: string;
   unitPx: number;
   viewWidth: number;
-  onPointerDown: (event: React.PointerEvent) => void;
-  onPointerMove: (event: React.PointerEvent) => void;
-  onPointerUp: (event: React.PointerEvent) => void;
+  onPointerDown?: (event: React.PointerEvent) => void;
+  onPointerMove?: (event: React.PointerEvent) => void;
+  onPointerUp?: (event: React.PointerEvent) => void;
 }) {
   const ring = selected ? "var(--color-accent)" : "var(--color-pitch-line)";
   const handlers = { onPointerDown, onPointerMove, onPointerUp };

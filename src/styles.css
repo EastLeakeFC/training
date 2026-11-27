@@ -301,3 +301,109 @@
     }
   }
 }
+
+/*
+ * Session sheet (/session/print). A read-only pitch is capped by height so a
+ * pitch and its coaching card share a printed page; two pitches get less each.
+ */
+.pitch-readonly {
+  max-width: calc(var(--pitch-max-h, 95mm) * var(--board-ar));
+}
+
+.print-pitches-many {
+  --pitch-max-h: 70mm;
+}
+
+.print-sheet-image {
+  max-height: 105mm;
+}
+
+@media print {
+  /* Always print light, whichever theme is on screen. */
+  :root,
+  :root[data-theme="bantams"],
+  :root[data-theme="robins"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-raised: #ffffff;
+    --bg-sunken: #f2f2f2;
+    --ink: #161412;
+    --muted: #5c564e;
+    --faint: #7a736a;
+    --line: rgba(22, 20, 18, 0.18);
+  }
+
+  /* Bantams orange is too light for text on white paper. */
+  :root,
+  :root[data-theme="bantams"] {
+    --accent: #b85c00;
+    --accent-ink: #ffffff;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .site-header {
+    display: none !important;
+  }
+
+  .print-sheet {
+    max-width: none;
+    padding: 0;
+  }
+
+  .print-activity {
+    break-before: page;
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .print-activity h2,
+  .print-pitches > section {
+    break-inside: avoid;
+  }
+
+  /* Keep a pitch and its card on one sheet of A4. */
+  .print-pitches {
+    --pitch-max-h: 85mm;
+  }
+
+  .print-pitches-many {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4mm;
+    --pitch-max-h: 95mm;
+  }
+
+  .print-pitches > section,
+  .print-notes > section {
+    padding: 3mm;
+  }
+
+  .print-notes p,
+  .print-notes li {
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  .print-notes h3 {
+    font-size: 10pt;
+  }
+
+  .print-sheet-image {
+    max-height: 85mm;
+  }
+
+  .pitch-readonly,
+  .pitch-readonly svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

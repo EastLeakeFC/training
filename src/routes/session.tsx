@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Minus,
   Plus,
+  Printer,
   Share2,
   Trash2,
   X,
@@ -22,6 +23,7 @@ import {
   decodeSession,
   encodeSession,
   formatDuration,
+  rowWhen,
   sameSession,
   shareText,
   timeline,
@@ -142,7 +144,7 @@ function SharedBanner({
       <ol className="mt-3 space-y-1 text-sm">
         {rows.map((row) => (
           <li key={row.slug} className="flex gap-3">
-            <span className="w-24 shrink-0 tabular-nums text-muted">{when(row)}</span>
+            <span className="w-24 shrink-0 tabular-nums text-muted">{rowWhen(row)}</span>
             <span className="min-w-0">
               <span className="font-semibold">{row.name}</span>
               <span className="text-muted"> · {phaseLabel(row.phase)}</span>
@@ -170,12 +172,6 @@ function SharedBanner({
       </div>
     </section>
   );
-}
-
-function when(row: TimelineRow) {
-  return row.from && row.to
-    ? `${row.from}–${row.to}`
-    : `${row.offset}–${row.offset + row.minutes} min`;
 }
 
 function Builder({ session }: { session: Session }) {
@@ -225,12 +221,19 @@ function Builder({ session }: { session: Session }) {
             ) : null}
           </p>
         </div>
+        <Link
+          to="/session/print"
+          className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-bg px-4 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-accent"
+        >
+          <Printer className="size-4" aria-hidden="true" />
+          Print sheet
+        </Link>
         <button
           type="button"
           onClick={() => {
             if (window.confirm("Clear every activity from this session?")) sessionActions.clear();
           }}
-          className="ml-auto min-h-11 px-2 text-sm font-semibold text-muted"
+          className="min-h-11 px-2 text-sm font-semibold text-muted"
         >
           Clear session
         </button>
@@ -257,7 +260,7 @@ function Builder({ session }: { session: Session }) {
       <ol className="mt-4 divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
         {rows.map((row, index) => (
           <li key={row.slug} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-            <div className="w-24 shrink-0 text-sm font-semibold tabular-nums">{when(row)}</div>
+            <div className="w-24 shrink-0 text-sm font-semibold tabular-nums">{rowWhen(row)}</div>
             <div className="min-w-0 flex-1 basis-40">
               <span className="block text-xs font-semibold tracking-widest text-accent uppercase">
                 {phaseLabel(row.phase)}
@@ -454,6 +457,10 @@ function ShareBox({ session }: { session: Session }) {
           <Copy className="size-4" aria-hidden="true" />
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
+        <Link to="/session/print" className={button}>
+          <Printer className="size-4" aria-hidden="true" />
+          Print or PDF
+        </Link>
       </div>
       <pre className="mt-4 overflow-x-auto rounded-lg bg-bg p-3 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted">
         {text}
