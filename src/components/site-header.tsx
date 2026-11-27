@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ExternalLink, Menu, X } from "lucide-react";
 import { defaultSearch, type BoardSearch } from "@/lib/catalog";
+import { useSession } from "@/lib/session-store";
 import {
   THEME_LABEL,
   THEME_PARAM,
@@ -120,6 +121,21 @@ function DrillsLink({ className, onClick }: { className: string; onClick?: () =>
   );
 }
 
+/** Count badge appears once the session has something in it. */
+function SessionLink({ className, onClick }: { className: string; onClick?: () => void }) {
+  const count = useSession().items.length;
+  return (
+    <Link to="/session" className={className} activeProps={{ className: "active" }} onClick={onClick}>
+      Session
+      {count > 0 ? (
+        <span className="session-count" aria-label={`, ${count} ${count === 1 ? "activity" : "activities"}`}>
+          {count}
+        </span>
+      ) : null}
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
@@ -172,6 +188,7 @@ export function SiteHeader() {
         <div className="bar-end">
           <nav className="desktop-nav" aria-label="Primary">
             <DrillsLink className={linkClass} />
+            <SessionLink className="nav-link" />
             <ClubSiteLink theme={theme} className="nav-link" />
           </nav>
           <ThemeSwitch theme={theme} />
@@ -191,6 +208,7 @@ export function SiteHeader() {
         ? createPortal(
             <nav id="site-menu" className="mobile-nav" aria-label="Menu">
               <DrillsLink className={linkClass} onClick={closeMenu} />
+              <SessionLink className="nav-link" onClick={closeMenu} />
               <ClubSiteLink theme={theme} className="nav-link" onClick={closeMenu} />
             </nav>,
             document.body,

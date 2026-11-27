@@ -216,6 +216,20 @@
     vertical-align: -0.125em;
   }
 
+  .session-count {
+    margin-left: 0.4em;
+    min-width: 1.5em;
+    padding: 0 0.4em;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
   .theme-switch {
     width: 44px;
     height: 44px;

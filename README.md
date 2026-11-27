@@ -13,6 +13,14 @@ The club workbook is the source. Each drill is tagged with the same coaching ele
 5. **Edit pitch** if a marker is off. Drag what is there, or add a player, ball, cone, goal, zone, or arrow. Recolour a bib by selecting a player and tapping a colour. **Trace** lays the original diagram underneath. **Reset** puts the mapped version back.
 6. Open **Original sheet** if you want the scan.
 
+### Building a session
+
+1. Tap **+** on a drill in the shortlist, or **Add to session** on a drill page. A bar at the bottom shows how many activities you have and the total time.
+2. Open **Session** in the header. Each activity starts with a rough time: 15 minutes for an arrival activity, 20 for game related or advanced. Change it in 5-minute steps, put the activities in order, and set a start time if you want clock times.
+3. **Send it** by WhatsApp, email, the phone's share sheet, or Copy. The message lists the plan and ends with a link. Opening the link shows the shared session, and **Use this session** puts it on that device.
+
+The session is saved in this browser (`localStorage`, key `elfc-session:v1`). Each device holds one. A share link carries the plan in its address, for example `/session?s=<slug>~15,<slug>~20&t=18:00`, so nothing is stored on a server.
+
 Pitch edits are saved in this browser only (`localStorage`, key `elfc-pitch:<slug>`). There are no accounts, and nothing is written to a database.
 
 ## Run it
