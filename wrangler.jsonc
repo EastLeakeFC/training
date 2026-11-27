@@ -14,6 +14,13 @@
     "binding": "ASSETS"
   },
   "observability": { "enabled": true },
-  // Required by `wrangler preview` (Workers Builds non-production branches).
-  "previews": {}
+  // Deploy previews. Workers Builds runs `npx wrangler preview` on every
+  // non-production branch (Wrangler 4.135+, pinned in devDependencies) and
+  // comments the Preview URL on the pull request. The `previews` block holds
+  // Preview-only settings (none needed: the board has no bindings or secrets).
+  "previews": {},
+  // Serve Previews on <branch>-training.<subdomain>.workers.dev. Without a
+  // Preview host the build succeeds but the PR shows "No Preview URL".
+  // Applied by the next production `wrangler deploy`.
+  "preview_urls": true
 }
