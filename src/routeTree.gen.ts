@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SessionRouteImport } from './routes/session'
 import { Route as DrillsSlugRouteImport } from './routes/drills.$slug'
-import { Route as SessionPrintRouteImport } from './routes/session_.print'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,44 +28,35 @@ const DrillsSlugRoute = DrillsSlugRouteImport.update({
   path: '/drills/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SessionPrintRoute = SessionPrintRouteImport.update({
-  id: '/session_/print',
-  path: '/session/print',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/session': typeof SessionRoute
   '/drills/$slug': typeof DrillsSlugRoute
-  '/session/print': typeof SessionPrintRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/session': typeof SessionRoute
   '/drills/$slug': typeof DrillsSlugRoute
-  '/session/print': typeof SessionPrintRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/session': typeof SessionRoute
   '/drills/$slug': typeof DrillsSlugRoute
-  '/session_/print': typeof SessionPrintRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/session' | '/drills/$slug' | '/session/print'
+  fullPaths: '/' | '/session' | '/drills/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/session' | '/drills/$slug' | '/session/print'
-  id: '__root__' | '/' | '/session' | '/drills/$slug' | '/session_/print'
+  to: '/' | '/session' | '/drills/$slug'
+  id: '__root__' | '/' | '/session' | '/drills/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SessionRoute: typeof SessionRoute
   DrillsSlugRoute: typeof DrillsSlugRoute
-  SessionPrintRoute: typeof SessionPrintRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -92,13 +82,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DrillsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/session_/print': {
-      id: '/session_/print'
-      path: '/session/print'
-      fullPath: '/session/print'
-      preLoaderRoute: typeof SessionPrintRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -106,7 +89,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SessionRoute: SessionRoute,
   DrillsSlugRoute: DrillsSlugRoute,
-  SessionPrintRoute: SessionPrintRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

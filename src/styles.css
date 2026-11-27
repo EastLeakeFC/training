@@ -303,19 +303,28 @@
 }
 
 /*
- * Session sheet (/session/print). A read-only pitch is capped by height so a
- * pitch and its coaching card share a printed page; two pitches get less each.
+ * Session page previews. A read-only pitch is capped by height: smallish on
+ * screen so the list stays easy to reorder, and in print so a pitch and its
+ * coaching card share a page. A drill's two pitches sit side by side.
  */
 .pitch-readonly {
-  max-width: calc(var(--pitch-max-h, 95mm) * var(--board-ar));
+  max-width: calc(var(--pitch-max-h, 70mm) * var(--board-ar));
 }
 
-.print-pitches-many {
+.print-pitches {
   --pitch-max-h: 70mm;
 }
 
+@media (min-width: 640px) {
+  .print-pitches-many {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
 .print-sheet-image {
-  max-height: 105mm;
+  max-height: 70mm;
 }
 
 @media print {
@@ -360,9 +369,10 @@
 
   .print-activity {
     break-before: page;
-    margin-top: 0;
-    border-top: 0;
-    padding-top: 0;
+    margin-top: 0 !important;
+    border: 0;
+    padding: 0;
+    background: none;
   }
 
   .print-activity h2,

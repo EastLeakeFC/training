@@ -8,14 +8,25 @@ import {
   Mail,
   MessageCircle,
   Minus,
+  ChevronDown,
   Plus,
   Printer,
   Share2,
   Trash2,
   X,
 } from "lucide-react";
+import { CoachingNotes } from "@/components/coaching-notes";
+import { PitchBoard } from "@/components/pitch-board";
 import { SiteHeader } from "@/components/site-header";
-import { defaultSearch, phaseLabel, type Phase } from "@/lib/catalog";
+import {
+  defaultSearch,
+  displayName,
+  findDrill,
+  phaseHeading,
+  phaseLabel,
+  type Phase,
+} from "@/lib/catalog";
+import { diagramsFor, layoutFor } from "@/lib/pitch";
 import {
   MAX_MINUTES,
   MIN_MINUTES,
@@ -63,23 +74,25 @@ function SessionPage() {
   return (
     <div className="min-h-screen">
       <SiteHeader />
-      <main id="content" className="mx-auto max-w-3xl px-4 pt-4 pb-16">
+      <main id="content" className="print-sheet mx-auto max-w-3xl px-4 pt-4 pb-16">
         <Link
           to="/"
           search={(prev) => ({ ...defaultSearch, ...prev })}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink print:hidden"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to drills
         </Link>
 
-        <h1 className="mt-4 font-display text-3xl font-extrabold text-balance sm:text-4xl">
-          Your session
-        </h1>
-        <p className="mt-2 max-w-xl text-pretty text-muted">
-          Put the drills in running order and set rough times. It stays on this device. Send it on
-          when it’s ready.
-        </p>
+        <div className="print:hidden">
+          <h1 className="mt-4 font-display text-3xl font-extrabold text-balance sm:text-4xl">
+            Your session
+          </h1>
+          <p className="mt-2 max-w-xl text-pretty text-muted">
+            Put the drills in running order and set rough times. It stays on this device. Send it,
+            or print it with a page per activity, when it’s ready.
+          </p>
+        </div>
 
         {hasShared ? (
           <SharedBanner
@@ -134,7 +147,7 @@ function SharedBanner({
   return (
     <section
       aria-label="Shared session"
-      className="mt-6 rounded-card border border-accent bg-surface p-4"
+      className="mt-6 rounded-card border border-accent bg-surface p-4 print:hidden"
     >
       <p className="text-xs font-semibold tracking-widest text-accent uppercase">Shared with you</p>
       <h2 className="mt-1 font-display text-lg font-bold">
@@ -181,7 +194,9 @@ function Builder({ session }: { session: Session }) {
 
   return (
     <>
-      <div className="mt-6 flex flex-wrap items-end gap-4 rounded-card border border-line bg-surface p-4">
+      <PrintRunningOrder session={session} rows={rows} total={total} />
+
+      <div className="mt-6 flex flex-wrap items-end gap-4 rounded-card border border-line bg-surface p-4 print:hidden">
         <div>
           <label
             htmlFor="session-start"
@@ -221,25 +236,21 @@ function Builder({ session }: { session: Session }) {
             ) : null}
           </p>
         </div>
-        <Link
-          to="/session/print"
-          className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-bg px-4 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-accent"
-        >
-          <Printer className="size-4" aria-hidden="true" />
-          Print sheet
-        </Link>
         <button
           type="button"
           onClick={() => {
             if (window.confirm("Clear every activity from this session?")) sessionActions.clear();
           }}
-          className="min-h-11 px-2 text-sm font-semibold text-muted"
+          className="ml-auto min-h-11 px-2 text-sm font-semibold text-muted"
         >
           Clear session
         </button>
       </div>
 
-      <div className="mt-4 flex h-3 overflow-hidden rounded-full bg-sunken" aria-hidden="true">
+      <div
+        className="mt-4 flex h-3 overflow-hidden rounded-full bg-sunken print:hidden"
+        aria-hidden="true"
+      >
         {rows.map((row) => (
           <span
             key={row.slug}
@@ -248,7 +259,10 @@ function Builder({ session }: { session: Session }) {
           />
         ))}
       </div>
-      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-hidden="true">
+      <p
+        className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted print:hidden"
+        aria-hidden="true"
+      >
         {(["arrival", "game", "advanced"] as Phase[]).map((phase) => (
           <span key={phase} className="inline-flex items-center gap-1.5">
             <span className={`size-2.5 rounded-full ${PHASE_BAR[phase]}`} />
@@ -257,52 +271,63 @@ function Builder({ session }: { session: Session }) {
         ))}
       </p>
 
-      <ol className="mt-4 divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
+      <ol className="mt-4 space-y-4">
         {rows.map((row, index) => (
-          <li key={row.slug} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-            <div className="w-24 shrink-0 text-sm font-semibold tabular-nums">{rowWhen(row)}</div>
-            <div className="min-w-0 flex-1 basis-40">
-              <span className="block text-xs font-semibold tracking-widest text-accent uppercase">
-                {phaseLabel(row.phase)}
-              </span>
-              <Link
-                to="/drills/$slug"
-                params={{ slug: row.slug }}
-                search={defaultSearch}
-                className="font-display text-base font-bold underline-offset-4 hover:underline"
-              >
-                {row.name}
-              </Link>
+          <li
+            key={row.slug}
+            className="print-activity rounded-card border border-line bg-surface p-4"
+          >
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <div className="w-24 shrink-0 text-sm font-semibold tabular-nums print:hidden">
+                {rowWhen(row)}
+              </div>
+              <div className="min-w-0 flex-1 basis-40">
+                <span className="block text-xs font-semibold tracking-widest text-accent uppercase print:hidden">
+                  {phaseLabel(row.phase)}
+                </span>
+                <span className="hidden text-sm font-semibold tabular-nums text-muted print:block">
+                  {index + 1}. {rowWhen(row)} · {phaseHeading(row.phase)} · {row.minutes} min
+                </span>
+                <Link
+                  to="/drills/$slug"
+                  params={{ slug: row.slug }}
+                  search={defaultSearch}
+                  className="font-display text-base font-bold underline-offset-4 hover:underline print:text-2xl print:font-extrabold"
+                >
+                  {row.name}
+                </Link>
+              </div>
+              <div className="flex items-center gap-1 print:hidden">
+                <Stepper row={row} />
+                <IconButton
+                  label={`Move ${row.name} earlier`}
+                  disabled={index === 0}
+                  onClick={() => sessionActions.move(row.slug, -1)}
+                >
+                  <ArrowUp className="size-4" aria-hidden="true" />
+                </IconButton>
+                <IconButton
+                  label={`Move ${row.name} later`}
+                  disabled={index === rows.length - 1}
+                  onClick={() => sessionActions.move(row.slug, 1)}
+                >
+                  <ArrowDown className="size-4" aria-hidden="true" />
+                </IconButton>
+                <IconButton
+                  label={`Remove ${row.name}`}
+                  onClick={() => sessionActions.remove(row.slug)}
+                >
+                  <Trash2 className="size-4" aria-hidden="true" />
+                </IconButton>
+              </div>
             </div>
-            <div className="flex items-center gap-1">
-              <Stepper row={row} />
-              <IconButton
-                label={`Move ${row.name} earlier`}
-                disabled={index === 0}
-                onClick={() => sessionActions.move(row.slug, -1)}
-              >
-                <ArrowUp className="size-4" aria-hidden="true" />
-              </IconButton>
-              <IconButton
-                label={`Move ${row.name} later`}
-                disabled={index === rows.length - 1}
-                onClick={() => sessionActions.move(row.slug, 1)}
-              >
-                <ArrowDown className="size-4" aria-hidden="true" />
-              </IconButton>
-              <IconButton
-                label={`Remove ${row.name}`}
-                onClick={() => sessionActions.remove(row.slug)}
-              >
-                <Trash2 className="size-4" aria-hidden="true" />
-              </IconButton>
-            </div>
+            <ActivityPreview slug={row.slug} />
           </li>
         ))}
       </ol>
 
       {!hasArrival ? (
-        <p className="mt-3 text-sm text-pretty text-muted">
+        <p className="mt-3 text-sm text-pretty text-muted print:hidden">
           No arrival activity yet. One gets players moving while the rest turn up.{" "}
           <Link
             to="/"
@@ -316,6 +341,104 @@ function Builder({ session }: { session: Session }) {
 
       <ShareBox session={session} />
     </>
+  );
+}
+
+/** Page 1 of the printout: the running order. Hidden on screen, where the cards show it. */
+function PrintRunningOrder({
+  session,
+  rows,
+  total,
+}: {
+  session: Session;
+  rows: TimelineRow[];
+  total: number;
+}) {
+  return (
+    <header className="hidden print:block">
+      <p className="text-xs font-semibold tracking-widest text-accent uppercase">East Leake FC</p>
+      <h1 className="mt-1 font-display text-3xl font-extrabold">Training session</h1>
+      <p className="mt-1 text-muted">
+        {rows.length} {rows.length === 1 ? "activity" : "activities"} · {formatDuration(total)}
+        {session.start ? ` · ${rows[0]?.from}–${rows[rows.length - 1]?.to}` : ""}
+      </p>
+      <table className="mt-4 w-full border-collapse text-left text-sm">
+        <thead>
+          <tr className="border-b border-line text-xs tracking-widest text-muted uppercase">
+            <th className="py-2 pr-3 font-semibold">Time</th>
+            <th className="py-2 pr-3 font-semibold">Activity</th>
+            <th className="py-2 pr-3 font-semibold">Part</th>
+            <th className="py-2 text-right font-semibold">Mins</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.slug} className="border-b border-line">
+              <td className="py-2 pr-3 whitespace-nowrap tabular-nums">{rowWhen(row)}</td>
+              <td className="py-2 pr-3 font-semibold">{row.name}</td>
+              <td className="py-2 pr-3 text-muted">{phaseLabel(row.phase)}</td>
+              <td className="py-2 text-right tabular-nums">{row.minutes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </header>
+  );
+}
+
+/**
+ * The drill's pitch (as the coach last edited it) and its coaching card. On
+ * screen the card sits behind "How to run it"; the printout always has it in full.
+ */
+function ActivityPreview({ slug }: { slug: string }) {
+  const drill = findDrill(slug);
+  if (!drill) return null;
+  const layout = layoutFor(slug);
+  const diagrams = layout.pitch ? diagramsFor(slug, layout) : [];
+  const name = displayName(drill.short);
+  const sheet = drill.images.length > 0;
+
+  return (
+    <div className="mt-3">
+      {drill.sheetNote ? (
+        <p className="mb-3 text-sm text-pretty text-muted">{drill.sheetNote}</p>
+      ) : null}
+      <div className={diagrams.length > 1 ? "print-pitches print-pitches-many" : "print-pitches"}>
+        {diagrams.length > 0 ? (
+          diagrams.map(({ key, diagram }, i) => (
+            <PitchBoard
+              key={key}
+              slug={key}
+              layout={diagram}
+              readOnly
+              title={diagram.title ?? (diagrams.length > 1 ? `Pitch ${i + 1}` : undefined)}
+            />
+          ))
+        ) : drill.images[0] ? (
+          <img
+            src={drill.images[0]}
+            alt={`${name} original sheet`}
+            className="print-sheet-image mx-auto w-full rounded-card border border-line object-contain"
+          />
+        ) : null}
+      </div>
+
+      <details className="group mt-3 print:hidden">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+          <ChevronDown
+            className="size-4 transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          />
+          How to run it
+        </summary>
+        <div className="mt-2">
+          <CoachingNotes notes={layout.notes} pitch={false} sheet={sheet} />
+        </div>
+      </details>
+      <div className="print-notes mt-3 hidden print:block">
+        <CoachingNotes notes={layout.notes} pitch={false} sheet={sheet} />
+      </div>
+    </div>
   );
 }
 
@@ -415,18 +538,8 @@ function ShareBox({ session }: { session: Session }) {
   }
 
   return (
-    <section
-      aria-labelledby="share-heading"
-      className="mt-8 rounded-card border border-line bg-surface p-4"
-    >
-      <h2 id="share-heading" className="font-display text-lg font-bold">
-        Send it
-      </h2>
-      <p className="mt-1 text-sm text-pretty text-muted">
-        To yourself or another coach. The message lists the plan and has a link that opens this
-        session.
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+    <section aria-label="Send the session" className="mt-6 print:hidden">
+      <div className="flex flex-wrap gap-2">
         {canShare ? (
           <button
             type="button"
@@ -457,14 +570,11 @@ function ShareBox({ session }: { session: Session }) {
           <Copy className="size-4" aria-hidden="true" />
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
-        <Link to="/session/print" className={button}>
+        <button type="button" onClick={() => window.print()} className={button}>
           <Printer className="size-4" aria-hidden="true" />
-          Print or PDF
-        </Link>
+          Print
+        </button>
       </div>
-      <pre className="mt-4 overflow-x-auto rounded-lg bg-bg p-3 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted">
-        {text}
-      </pre>
     </section>
   );
 }
