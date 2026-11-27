@@ -9,15 +9,18 @@ import { ShareButtons } from "@/components/session/share-buttons";
 import { SharedBanner } from "@/components/session/shared-banner";
 import { SiteHeader } from "@/components/site-header";
 import { defaultSearch } from "@/lib/catalog";
+import { applyPitchEdits } from "@/lib/pitch";
 import { decodeSession, sameSession, timeline, totalMinutes, type Session } from "@/lib/session";
 import { lookupDrill, sessionActions, useSession } from "@/lib/session-store";
+import { usePitchComparison, useSharedEdits } from "@/lib/use-shared-pitch-edits";
 
-type SessionSearch = { s?: string; t?: string };
+type SessionSearch = { s?: string; t?: string; p?: string };
 
 export const Route = createFileRoute("/session")({
   validateSearch: (search: Record<string, unknown>): SessionSearch => ({
     ...(typeof search.s === "string" && search.s ? { s: search.s.slice(0, 2000) } : {}),
     ...(typeof search.t === "string" && search.t ? { t: search.t.slice(0, 5) } : {}),
+    ...(typeof search.p === "string" && search.p ? { p: search.p.slice(0, 8000) } : {}),
   }),
   component: SessionPage,
 });
@@ -27,7 +30,10 @@ function SessionPage() {
   const navigate = Route.useNavigate();
   const session = useSession();
   const shared = decodeSession(search.s, search.t, lookupDrill);
-  const hasShared = shared.items.length > 0 && !sameSession(shared, session);
+  const sharedSlugs = shared.items.map((item) => item.slug);
+  const sharedEdits = useSharedEdits(search.p, sharedSlugs);
+  const pitches = usePitchComparison(sharedEdits, sharedSlugs);
+  const hasShared = shared.items.length > 0 && (!sameSession(shared, session) || pitches.differs);
 
   function dropSharedParams() {
     void navigate({ search: {}, replace: true });
@@ -60,8 +66,11 @@ function SessionPage() {
           <SharedBanner
             shared={shared}
             replacing={session.items.length > 0}
+            editedNames={pitches.editedNames}
+            overwrites={pitches.overwrites}
             onUse={() => {
               sessionActions.replace(shared);
+              applyPitchEdits(sharedEdits, sharedSlugs);
               dropSharedParams();
             }}
             onKeep={dropSharedParams}

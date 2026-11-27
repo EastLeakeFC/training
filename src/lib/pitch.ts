@@ -1,4 +1,5 @@
 import raw from "@/data/layouts.json";
+import { applyDiff, diffItems, type PitchEdits } from "./pitch-share";
 
 export const BIB_COLORS = ["red", "blue", "cyan", "yellow", "green", "lime", "purple", "orange", "white"] as const;
 
@@ -308,12 +309,58 @@ export function readPitchOverride(slug: string): PitchItem[] | null {
   }
 }
 
+/** Fired with the pitch key whenever a saved pitch changes, so open boards can redraw. */
+export const PITCH_CHANGE_EVENT = "elfc-pitch";
+
+function announce(key: string) {
+  window.dispatchEvent(new CustomEvent(PITCH_CHANGE_EVENT, { detail: key }));
+}
+
 export function writePitchOverride(slug: string, items: PitchItem[]) {
   window.localStorage.setItem(storageKey(slug), JSON.stringify(items));
+  announce(slug);
 }
 
 export function clearPitchOverride(slug: string) {
   window.localStorage.removeItem(storageKey(slug));
+  announce(slug);
+}
+
+/** The storage key's pitch key, for `storage` events from other tabs. */
+export function pitchKeyFromStorage(storageKeyValue: string | null) {
+  const prefix = "elfc-pitch:v2:";
+  return storageKeyValue?.startsWith(prefix) ? storageKeyValue.slice(prefix.length) : null;
+}
+
+/** Every pitch of these drills, keyed as the board saves them, with the mapped items. */
+export function pitchBases(slugs: string[]) {
+  const bases = new Map<string, { slug: string; items: PitchItem[] }>();
+  for (const slug of slugs) {
+    const layout = layoutFor(slug);
+    if (!layout.pitch) continue;
+    for (const { key, diagram } of diagramsFor(slug, layout)) bases.set(key, { slug, items: diagram.items });
+  }
+  return bases;
+}
+
+/** This device's edits to these drills' pitches, as changes against the mapped pitch. */
+export function collectPitchEdits(slugs: string[]): PitchEdits {
+  const edits: PitchEdits = {};
+  for (const [key, base] of pitchBases(slugs)) {
+    const saved = readPitchOverride(key);
+    const diff = saved ? diffItems(base.items, saved) : null;
+    if (diff) edits[key] = diff;
+  }
+  return edits;
+}
+
+/** Save shared edits on this device, replacing any of its own for the same pitches. */
+export function applyPitchEdits(edits: PitchEdits, slugs: string[]) {
+  const bases = pitchBases(slugs);
+  for (const [key, diff] of Object.entries(edits)) {
+    const base = bases.get(key);
+    if (base) writePitchOverride(key, applyDiff(base.items, diff));
+  }
 }
 
 const BIB_FILL: Record<BibColor, string> = {
