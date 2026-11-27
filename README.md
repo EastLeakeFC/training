@@ -19,6 +19,8 @@ The club workbook is the source. Each drill is tagged with the same coaching ele
 2. Open **Session** in the header. Each activity starts with a rough time: 15 minutes for an arrival activity, 20 for game related or advanced. Change it in 5-minute steps, put the activities in order, and set a start time if you want clock times.
 3. **Send it** by WhatsApp, email, the phone's share sheet, or Copy. The message lists the plan and ends with a link. Opening the link shows the shared session, and **Use this session** puts it on that device.
 
+Each activity on the session page shows its pitch (with your edits), and **How to run it** opens the coaching card. **Print** (or Save as PDF) gives the running order on the first page, then a page per activity with its pitch and full card.
+
 The session is saved in this browser (`localStorage`, key `elfc-session:v1`). Each device holds one. A share link carries the plan in its address, for example `/session?s=<slug>~15,<slug>~20&t=18:00`, so nothing is stored on a server.
 
 Pitch edits are saved in this browser only (`localStorage`, key `elfc-pitch:<slug>`). There are no accounts, and nothing is written to a database.

@@ -1,34 +1,15 @@
-import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowUp,
-  Copy,
-  Mail,
-  MessageCircle,
-  Minus,
-  Plus,
-  Share2,
-  Trash2,
-  X,
-} from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { ActivityCard } from "@/components/session/activity-card";
+import { EmptySession } from "@/components/session/empty-session";
+import { PhaseBar, PhaseLegend } from "@/components/session/phase-bar";
+import { PrintRunningOrder } from "@/components/session/print-running-order";
+import { SessionSummary } from "@/components/session/session-summary";
+import { ShareButtons } from "@/components/session/share-buttons";
+import { SharedBanner } from "@/components/session/shared-banner";
 import { SiteHeader } from "@/components/site-header";
-import { defaultSearch, phaseLabel, type Phase } from "@/lib/catalog";
-import {
-  MAX_MINUTES,
-  MIN_MINUTES,
-  STEP_MINUTES,
-  decodeSession,
-  encodeSession,
-  formatDuration,
-  sameSession,
-  shareText,
-  timeline,
-  totalMinutes,
-  type Session,
-  type TimelineRow,
-} from "@/lib/session";
+import { defaultSearch } from "@/lib/catalog";
+import { decodeSession, sameSession, timeline, totalMinutes, type Session } from "@/lib/session";
 import { lookupDrill, sessionActions, useSession } from "@/lib/session-store";
 
 type SessionSearch = { s?: string; t?: string };
@@ -40,12 +21,6 @@ export const Route = createFileRoute("/session")({
   }),
   component: SessionPage,
 });
-
-const PHASE_BAR: Record<Phase, string> = {
-  arrival: "bg-accent",
-  game: "bg-pitch",
-  advanced: "bg-ink",
-};
 
 function SessionPage() {
   const search = Route.useSearch();
@@ -61,23 +36,25 @@ function SessionPage() {
   return (
     <div className="min-h-screen">
       <SiteHeader />
-      <main id="content" className="mx-auto max-w-3xl px-4 pt-4 pb-16">
+      <main id="content" className="print-sheet mx-auto max-w-3xl px-4 pt-4 pb-16">
         <Link
           to="/"
           search={(prev) => ({ ...defaultSearch, ...prev })}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink print:hidden"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to drills
         </Link>
 
-        <h1 className="mt-4 font-display text-3xl font-extrabold text-balance sm:text-4xl">
-          Your session
-        </h1>
-        <p className="mt-2 max-w-xl text-pretty text-muted">
-          Put the drills in running order and set rough times. It stays on this device. Send it on
-          when it’s ready.
-        </p>
+        <div className="print:hidden">
+          <h1 className="mt-4 font-display text-3xl font-extrabold text-balance sm:text-4xl">
+            Your session
+          </h1>
+          <p className="mt-2 max-w-xl text-pretty text-muted">
+            Put the drills in running order and set rough times. It stays on this device. Send it,
+            or print it with a page per activity, when it’s ready.
+          </p>
+        </div>
 
         {hasShared ? (
           <SharedBanner
@@ -93,21 +70,7 @@ function SessionPage() {
 
         {session.items.length === 0 ? (
           hasShared ? null : (
-            <div className="mt-6 rounded-card border border-line bg-surface px-5 py-8">
-              <p className="font-display text-xl font-bold">No activities yet</p>
-              <p className="mt-2 max-w-md text-pretty text-muted">
-                Tap <Plus className="inline size-4 align-[-2px]" aria-label="add" /> on a drill in
-                the shortlist, or Add to session on a drill page. An arrival activity and one or two
-                game related drills make a good session.
-              </p>
-              <Link
-                to="/"
-                search={(prev) => ({ ...defaultSearch, ...prev })}
-                className="mt-4 inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink"
-              >
-                Pick drills
-              </Link>
-            </div>
+            <EmptySession />
           )
         ) : (
           <Builder session={session} />
@@ -117,67 +80,6 @@ function SessionPage() {
   );
 }
 
-function SharedBanner({
-  shared,
-  replacing,
-  onUse,
-  onKeep,
-}: {
-  shared: Session;
-  replacing: boolean;
-  onUse: () => void;
-  onKeep: () => void;
-}) {
-  const rows = timeline(shared, lookupDrill);
-  return (
-    <section
-      aria-label="Shared session"
-      className="mt-6 rounded-card border border-accent bg-surface p-4"
-    >
-      <p className="text-xs font-semibold tracking-widest text-accent uppercase">Shared with you</p>
-      <h2 className="mt-1 font-display text-lg font-bold">
-        {rows.length} {rows.length === 1 ? "activity" : "activities"} ·{" "}
-        {formatDuration(totalMinutes(shared))}
-      </h2>
-      <ol className="mt-3 space-y-1 text-sm">
-        {rows.map((row) => (
-          <li key={row.slug} className="flex gap-3">
-            <span className="w-24 shrink-0 tabular-nums text-muted">{when(row)}</span>
-            <span className="min-w-0">
-              <span className="font-semibold">{row.name}</span>
-              <span className="text-muted"> · {phaseLabel(row.phase)}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={onUse}
-          className="min-h-11 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink"
-        >
-          {replacing ? "Use this instead of mine" : "Use this session"}
-        </button>
-        {replacing ? (
-          <button
-            type="button"
-            onClick={onKeep}
-            className="min-h-11 px-3 text-sm font-semibold text-muted"
-          >
-            Keep mine
-          </button>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
-function when(row: TimelineRow) {
-  return row.from && row.to
-    ? `${row.from}–${row.to}`
-    : `${row.offset}–${row.offset + row.minutes} min`;
-}
-
 function Builder({ session }: { session: Session }) {
   const rows = timeline(session, lookupDrill);
   const total = totalMinutes(session);
@@ -185,121 +87,19 @@ function Builder({ session }: { session: Session }) {
 
   return (
     <>
-      <div className="mt-6 flex flex-wrap items-end gap-4 rounded-card border border-line bg-surface p-4">
-        <div>
-          <label
-            htmlFor="session-start"
-            className="block text-xs font-semibold tracking-widest text-muted uppercase"
-          >
-            Start time
-          </label>
-          <div className="mt-1 flex items-center gap-1">
-            <input
-              id="session-start"
-              type="time"
-              step={300}
-              value={session.start ?? ""}
-              onChange={(event) => sessionActions.setStart(event.target.value || undefined)}
-              className="min-h-11 rounded-lg border border-line bg-bg px-3 text-sm text-ink tabular-nums"
-            />
-            {session.start ? (
-              <button
-                type="button"
-                onClick={() => sessionActions.setStart(undefined)}
-                aria-label="Clear start time"
-                className="flex size-11 items-center justify-center rounded-full text-muted"
-              >
-                <X className="size-4" aria-hidden="true" />
-              </button>
-            ) : null}
-          </div>
-        </div>
-        <div>
-          <p className="text-xs font-semibold tracking-widest text-muted uppercase">Total</p>
-          <p className="mt-1 font-display text-2xl font-extrabold tabular-nums" aria-live="polite">
-            {formatDuration(total)}
-            {session.start ? (
-              <span className="ml-2 text-base font-semibold text-muted">
-                {rows[0]?.from}–{rows[rows.length - 1]?.to}
-              </span>
-            ) : null}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            if (window.confirm("Clear every activity from this session?")) sessionActions.clear();
-          }}
-          className="ml-auto min-h-11 px-2 text-sm font-semibold text-muted"
-        >
-          Clear session
-        </button>
-      </div>
+      <PrintRunningOrder session={session} rows={rows} total={total} />
+      <SessionSummary session={session} rows={rows} total={total} />
+      <PhaseBar rows={rows} total={total} />
+      <PhaseLegend />
 
-      <div className="mt-4 flex h-3 overflow-hidden rounded-full bg-sunken" aria-hidden="true">
-        {rows.map((row) => (
-          <span
-            key={row.slug}
-            className={`${PHASE_BAR[row.phase]} border-r-2 border-bg last:border-r-0`}
-            style={{ width: `${(row.minutes / total) * 100}%` }}
-          />
-        ))}
-      </div>
-      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-hidden="true">
-        {(["arrival", "game", "advanced"] as Phase[]).map((phase) => (
-          <span key={phase} className="inline-flex items-center gap-1.5">
-            <span className={`size-2.5 rounded-full ${PHASE_BAR[phase]}`} />
-            {phaseLabel(phase)}
-          </span>
-        ))}
-      </p>
-
-      <ol className="mt-4 divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
+      <ol className="mt-4 space-y-4">
         {rows.map((row, index) => (
-          <li key={row.slug} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-            <div className="w-24 shrink-0 text-sm font-semibold tabular-nums">{when(row)}</div>
-            <div className="min-w-0 flex-1 basis-40">
-              <span className="block text-xs font-semibold tracking-widest text-accent uppercase">
-                {phaseLabel(row.phase)}
-              </span>
-              <Link
-                to="/drills/$slug"
-                params={{ slug: row.slug }}
-                search={defaultSearch}
-                className="font-display text-base font-bold underline-offset-4 hover:underline"
-              >
-                {row.name}
-              </Link>
-            </div>
-            <div className="flex items-center gap-1">
-              <Stepper row={row} />
-              <IconButton
-                label={`Move ${row.name} earlier`}
-                disabled={index === 0}
-                onClick={() => sessionActions.move(row.slug, -1)}
-              >
-                <ArrowUp className="size-4" aria-hidden="true" />
-              </IconButton>
-              <IconButton
-                label={`Move ${row.name} later`}
-                disabled={index === rows.length - 1}
-                onClick={() => sessionActions.move(row.slug, 1)}
-              >
-                <ArrowDown className="size-4" aria-hidden="true" />
-              </IconButton>
-              <IconButton
-                label={`Remove ${row.name}`}
-                onClick={() => sessionActions.remove(row.slug)}
-              >
-                <Trash2 className="size-4" aria-hidden="true" />
-              </IconButton>
-            </div>
-          </li>
+          <ActivityCard key={row.slug} row={row} index={index} count={rows.length} />
         ))}
       </ol>
 
       {!hasArrival ? (
-        <p className="mt-3 text-sm text-pretty text-muted">
+        <p className="mt-3 text-sm text-pretty text-muted print:hidden">
           No arrival activity yet. One gets players moving while the rest turn up.{" "}
           <Link
             to="/"
@@ -311,153 +111,7 @@ function Builder({ session }: { session: Session }) {
         </p>
       ) : null}
 
-      <ShareBox session={session} />
+      <ShareButtons session={session} />
     </>
-  );
-}
-
-function Stepper({ row }: { row: TimelineRow }) {
-  return (
-    <div
-      className="flex items-center rounded-full border border-line bg-bg"
-      role="group"
-      aria-label={`${row.name} minutes`}
-    >
-      <button
-        type="button"
-        aria-label={`${STEP_MINUTES} minutes less`}
-        disabled={row.minutes <= MIN_MINUTES}
-        onClick={() => sessionActions.setMinutes(row.slug, row.minutes - STEP_MINUTES)}
-        className="flex size-11 items-center justify-center rounded-full text-ink disabled:opacity-30"
-      >
-        <Minus className="size-4" aria-hidden="true" />
-      </button>
-      <span className="w-14 text-center text-sm font-semibold tabular-nums" aria-live="polite">
-        {row.minutes} min
-      </span>
-      <button
-        type="button"
-        aria-label={`${STEP_MINUTES} minutes more`}
-        disabled={row.minutes >= MAX_MINUTES}
-        onClick={() => sessionActions.setMinutes(row.slug, row.minutes + STEP_MINUTES)}
-        className="flex size-11 items-center justify-center rounded-full text-ink disabled:opacity-30"
-      >
-        <Plus className="size-4" aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
-
-function IconButton({
-  label,
-  disabled,
-  onClick,
-  children,
-}: {
-  label: string;
-  disabled?: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      disabled={disabled}
-      onClick={onClick}
-      className="flex size-11 items-center justify-center rounded-full text-muted hover:text-ink disabled:opacity-30"
-    >
-      {children}
-    </button>
-  );
-}
-
-function shareUrl(session: Session) {
-  const theme = document.documentElement.dataset.theme;
-  const query = encodeSession(session) + (theme ? `&theme=${theme}` : "");
-  return `${window.location.origin}/session?${query}`;
-}
-
-function ShareBox({ session }: { session: Session }) {
-  const [canShare, setCanShare] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [text, setText] = useState("");
-
-  useEffect(() => {
-    setCanShare(typeof navigator.share === "function");
-  }, []);
-
-  useEffect(() => {
-    setText(shareText(session, lookupDrill, shareUrl(session)));
-  }, [session]);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 2000);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const subject = `Training session (${formatDuration(totalMinutes(session))})`;
-  const button =
-    "inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-bg px-4 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-accent";
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-    } catch {
-      window.prompt("Copy the session", text);
-    }
-  }
-
-  return (
-    <section
-      aria-labelledby="share-heading"
-      className="mt-8 rounded-card border border-line bg-surface p-4"
-    >
-      <h2 id="share-heading" className="font-display text-lg font-bold">
-        Send it
-      </h2>
-      <p className="mt-1 text-sm text-pretty text-muted">
-        To yourself or another coach. The message lists the plan and has a link that opens this
-        session.
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {canShare ? (
-          <button
-            type="button"
-            onClick={() => void navigator.share({ title: subject, text }).catch(() => {})}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink"
-          >
-            <Share2 className="size-4" aria-hidden="true" />
-            Share…
-          </button>
-        ) : null}
-        <a
-          href={`https://wa.me/?text=${encodeURIComponent(text)}`}
-          target="_blank"
-          rel="noreferrer"
-          className={button}
-        >
-          <MessageCircle className="size-4" aria-hidden="true" />
-          WhatsApp
-        </a>
-        <a
-          href={`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`}
-          className={button}
-        >
-          <Mail className="size-4" aria-hidden="true" />
-          Email
-        </a>
-        <button type="button" onClick={() => void copy()} className={button}>
-          <Copy className="size-4" aria-hidden="true" />
-          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-        </button>
-      </div>
-      <pre className="mt-4 overflow-x-auto rounded-lg bg-bg p-3 font-sans text-xs leading-relaxed whitespace-pre-wrap text-muted">
-        {text}
-      </pre>
-    </section>
   );
 }
