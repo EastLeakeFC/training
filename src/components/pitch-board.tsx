@@ -20,6 +20,8 @@ import {
   lineStroke,
   fillOpacity,
   clearPitchOverride,
+  PITCH_CHANGE_EVENT,
+  pitchKeyFromStorage,
   readPitchOverride,
   writePitchOverride,
   type BibColor,
@@ -146,6 +148,25 @@ export function PitchBoard({
     setTool("select");
     setDraft(null);
     setTrace(false);
+  }, [slug, layout.items]);
+
+  // A shared session can save edits for this pitch while it's on screen (or
+  // another tab can). Redraw from storage then, unless the coach is mid-edit.
+  const editingRef = useRef(editing);
+  editingRef.current = editing;
+  useEffect(() => {
+    const reload = (key: string | null) => {
+      if (key !== slug || editingRef.current) return;
+      setItems(readPitchOverride(slug) ?? layout.items);
+    };
+    const onChange = (event: Event) => reload((event as CustomEvent<string>).detail);
+    const onStorage = (event: StorageEvent) => reload(pitchKeyFromStorage(event.key));
+    window.addEventListener(PITCH_CHANGE_EVENT, onChange);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(PITCH_CHANGE_EVENT, onChange);
+      window.removeEventListener("storage", onStorage);
+    };
   }, [slug, layout.items]);
 
   function commit(next: PitchItem[]) {

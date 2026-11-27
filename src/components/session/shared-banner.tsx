@@ -6,11 +6,17 @@ import { lookupDrill } from "@/lib/session-store";
 export function SharedBanner({
   shared,
   replacing,
+  editedNames,
+  overwrites,
   onUse,
   onKeep,
 }: {
   shared: Session;
   replacing: boolean;
+  /** Drills whose pitches come with edits in the link. */
+  editedNames: string[];
+  /** Of those, the ones this device has its own edits for, which would be replaced. */
+  overwrites: string[];
   onUse: () => void;
   onKeep: () => void;
 }) {
@@ -36,6 +42,17 @@ export function SharedBanner({
           </li>
         ))}
       </ol>
+      {editedNames.length > 0 ? (
+        <p className="mt-3 text-sm text-pretty text-muted">
+          Includes edited pitches for {editedNames.join(", ")}.
+          {overwrites.length > 0 ? (
+            <span className="font-semibold text-ink">
+              {" "}
+              Using it replaces your own edits to {overwrites.join(", ")}.
+            </span>
+          ) : null}
+        </p>
+      ) : null}
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"

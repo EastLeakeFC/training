@@ -7,12 +7,25 @@ import {
   totalMinutes,
   type Session,
 } from "@/lib/session";
+import { PITCH_CHANGE_EVENT, collectPitchEdits, pitchKeyFromStorage } from "@/lib/pitch";
+import { fitBudget } from "@/lib/pitch-share";
 import { lookupDrill } from "@/lib/session-store";
 
+/** Room for pitch edits in the link; WhatsApp and email both cope well below this. */
+const PITCH_EDITS_LIMIT = 6000;
+
+/** The session link, carrying this device's edits to the session's pitches (`p`). */
 function shareUrl(session: Session) {
   const theme = document.documentElement.dataset.theme;
-  const query = encodeSession(session) + (theme ? `&theme=${theme}` : "");
-  return `${window.location.origin}/session?${query}`;
+  const edits = fitBudget(
+    collectPitchEdits(session.items.map((item) => item.slug)),
+    PITCH_EDITS_LIMIT,
+  );
+  const query =
+    encodeSession(session) +
+    (edits.encoded ? `&p=${edits.encoded}` : "") +
+    (theme ? `&theme=${theme}` : "");
+  return { url: `${window.location.origin}/session?${query}`, dropped: edits.dropped };
 }
 
 /** Share (phones only), WhatsApp, Email, Copy and Print. The message is the plan plus a link to it. */
@@ -20,14 +33,32 @@ export function ShareButtons({ session }: { session: Session }) {
   const [canShare, setCanShare] = useState(false);
   const [copied, setCopied] = useState(false);
   const [text, setText] = useState("");
+  const [editsDropped, setEditsDropped] = useState(false);
+  const [pitchVersion, setPitchVersion] = useState(0);
 
   useEffect(() => {
     setCanShare(typeof navigator.share === "function");
   }, []);
 
+  // Rebuild the message when the session or any saved pitch changes.
   useEffect(() => {
-    setText(shareText(session, lookupDrill, shareUrl(session)));
-  }, [session]);
+    const bump = () => setPitchVersion((n) => n + 1);
+    const onStorage = (event: StorageEvent) => {
+      if (pitchKeyFromStorage(event.key)) bump();
+    };
+    window.addEventListener(PITCH_CHANGE_EVENT, bump);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(PITCH_CHANGE_EVENT, bump);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
+
+  useEffect(() => {
+    const { url, dropped } = shareUrl(session);
+    setText(shareText(session, lookupDrill, url));
+    setEditsDropped(dropped);
+  }, [session, pitchVersion]);
 
   useEffect(() => {
     if (!copied) return;
@@ -86,6 +117,11 @@ export function ShareButtons({ session }: { session: Session }) {
           Print
         </button>
       </div>
+      {editsDropped ? (
+        <p className="mt-2 text-sm text-muted">
+          Some pitch edits were too big to include in the link.
+        </p>
+      ) : null}
     </section>
   );
 }

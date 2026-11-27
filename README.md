@@ -21,6 +21,8 @@ The club workbook is the source. Each drill is tagged with the same coaching ele
 
 Each activity on the session page shows its pitch (with your edits), and **How to run it** opens the coaching card. **Print** (or Save as PDF) gives the running order on the first page, then a page per activity with its pitch and full card.
 
+The link also carries any pitch edits you've made to the drills in the session. Whoever opens it sees your corrected pitches, and **Use this session** saves them on their device, replacing their own edits to those pitches (the banner says which first).
+
 The session is saved in this browser (`localStorage`, key `elfc-session:v1`). Each device holds one. A share link carries the plan in its address, for example `/session?s=<slug>~15,<slug>~20&t=18:00`, so nothing is stored on a server.
 
 Pitch edits are saved in this browser only (`localStorage`, key `elfc-pitch:<slug>`). There are no accounts, and nothing is written to a database.
