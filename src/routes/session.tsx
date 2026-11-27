@@ -7,6 +7,7 @@ import { PrintRunningOrder } from "@/components/session/print-running-order";
 import { SessionPicker } from "@/components/session/session-picker";
 import { SessionSummary } from "@/components/session/session-summary";
 import { ShareButtons } from "@/components/session/share-buttons";
+import { StartSessionButton } from "@/components/session/start-session-button";
 import { SharedBanner } from "@/components/session/shared-banner";
 import { SiteHeader } from "@/components/site-header";
 import { defaultSearch } from "@/lib/catalog";
@@ -96,14 +97,14 @@ function SessionPage() {
             <EmptySession />
           )
         ) : (
-          <Builder session={session} name={library.current?.name} />
+          <Builder session={session} name={library.current?.name} id={library.current?.id} />
         )}
       </main>
     </div>
   );
 }
 
-function Builder({ session, name }: { session: Session; name?: string }) {
+function Builder({ session, name, id }: { session: Session; name?: string; id?: string }) {
   const rows = timeline(session, lookupDrill);
   const total = totalMinutes(session);
   const hasArrival = rows.some((row) => row.phase === "arrival");
@@ -132,6 +133,12 @@ function Builder({ session, name }: { session: Session; name?: string }) {
             Find one
           </Link>
         </p>
+      ) : null}
+
+      {id ? (
+        <div className="mt-6">
+          <StartSessionButton sessionId={id} count={rows.length} />
+        </div>
       ) : null}
 
       <ShareButtons session={session} name={name} />
