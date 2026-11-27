@@ -1,4 +1,3 @@
-import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { ActivityCard } from "@/components/session/activity-card";
@@ -10,16 +9,10 @@ import { ShareButtons } from "@/components/session/share-buttons";
 import { SharedBanner } from "@/components/session/shared-banner";
 import { SiteHeader } from "@/components/site-header";
 import { defaultSearch } from "@/lib/catalog";
-import {
-  PITCH_CHANGE_EVENT,
-  applyPitchEdits,
-  collectPitchEdits,
-  pitchBases,
-  pitchKeyFromStorage,
-} from "@/lib/pitch";
-import { decodePitchEdits, sameEdits, type PitchEdits } from "@/lib/pitch-share";
+import { applyPitchEdits } from "@/lib/pitch";
 import { decodeSession, sameSession, timeline, totalMinutes, type Session } from "@/lib/session";
 import { lookupDrill, sessionActions, useSession } from "@/lib/session-store";
+import { usePitchComparison, useSharedEdits } from "@/lib/use-shared-pitch-edits";
 
 type SessionSearch = { s?: string; t?: string; p?: string };
 
@@ -94,62 +87,6 @@ function SessionPage() {
       </main>
     </div>
   );
-}
-
-/** Pitch edits in the link, kept only for pitches of drills in the shared session. */
-function useSharedEdits(param: string | undefined, slugs: string[]): PitchEdits {
-  const key = slugs.join(",");
-  return useMemo(() => {
-    const bases = pitchBases(key ? key.split(",") : []);
-    const all = decodePitchEdits(param);
-    return Object.fromEntries(Object.entries(all).filter(([pitch]) => bases.has(pitch)));
-  }, [param, key]);
-}
-
-/**
- * How the link's pitch edits compare with this device's own. Read after
- * mount (and on any pitch change) because saved pitches live in the browser.
- */
-function usePitchComparison(edits: PitchEdits, slugs: string[]) {
-  const [state, setState] = useState({
-    differs: false,
-    editedNames: [] as string[],
-    overwrites: [] as string[],
-  });
-  const key = slugs.join(",");
-  useEffect(() => {
-    const compare = () => {
-      const list = key ? key.split(",") : [];
-      const bases = pitchBases(list);
-      const local = collectPitchEdits(list);
-      const nameOf = (pitch: string) => lookupDrill(bases.get(pitch)?.slug ?? "")?.name ?? pitch;
-      const editedNames = new Set<string>();
-      const overwrites = new Set<string>();
-      let differs = false;
-      // Only pitches the link carries edits for; the device's other edits are left alone.
-      for (const [pitch, diff] of Object.entries(edits)) {
-        const base = bases.get(pitch);
-        if (!base) continue;
-        editedNames.add(nameOf(pitch));
-        if (!sameEdits(base.items, diff, local[pitch])) {
-          differs = true;
-          if (local[pitch]) overwrites.add(nameOf(pitch));
-        }
-      }
-      setState({ differs, editedNames: [...editedNames], overwrites: [...overwrites] });
-    };
-    compare();
-    const onStorage = (event: StorageEvent) => {
-      if (pitchKeyFromStorage(event.key)) compare();
-    };
-    window.addEventListener(PITCH_CHANGE_EVENT, compare);
-    window.addEventListener("storage", onStorage);
-    return () => {
-      window.removeEventListener(PITCH_CHANGE_EVENT, compare);
-      window.removeEventListener("storage", onStorage);
-    };
-  }, [edits, key]);
-  return state;
 }
 
 function Builder({ session }: { session: Session }) {

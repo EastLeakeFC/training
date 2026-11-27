@@ -185,3 +185,52 @@ export function sameEdits(base: PitchItem[], a: PitchDiff | undefined, b: PitchD
     JSON.stringify((diff ? applyDiff(base, diff) : base).map(normalise));
   return draw(a) === draw(b);
 }
+
+/** The link's edits (`p=`), kept only for these pitches: the shared session's drills. */
+export function sharedEditsFor(param: unknown, pitchKeys: Iterable<string>): PitchEdits {
+  const keys = new Set(pitchKeys);
+  if (keys.size === 0) return {};
+  return Object.fromEntries(
+    Object.entries(decodePitchEdits(param)).filter(([pitch]) => keys.has(pitch)),
+  );
+}
+
+export type PitchComparison = {
+  /** True when using the link would change at least one of this device's pitches. */
+  differs: boolean;
+  /** Drills whose pitches come with edits in the link, each named once. */
+  editedNames: string[];
+  /** Of those, drills where this device has its own, different edits that would be replaced. */
+  overwrites: string[];
+};
+
+/**
+ * How the link's pitch edits compare with this device's own. Only pitches the
+ * link carries edits for count; the device's other edits are left alone.
+ */
+export function comparePitchEdits({
+  edits,
+  bases,
+  local,
+  nameOf,
+}: {
+  edits: PitchEdits;
+  bases: Map<string, { slug: string; items: PitchItem[] }>;
+  local: PitchEdits;
+  nameOf: (slug: string) => string;
+}): PitchComparison {
+  const editedNames = new Set<string>();
+  const overwrites = new Set<string>();
+  let differs = false;
+  for (const [pitch, diff] of Object.entries(edits)) {
+    const base = bases.get(pitch);
+    if (!base) continue;
+    const name = nameOf(base.slug);
+    editedNames.add(name);
+    if (!sameEdits(base.items, diff, local[pitch])) {
+      differs = true;
+      if (local[pitch]) overwrites.add(name);
+    }
+  }
+  return { differs, editedNames: [...editedNames], overwrites: [...overwrites] };
+}
