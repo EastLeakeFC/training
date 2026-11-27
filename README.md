@@ -25,6 +25,18 @@ The link also carries any pitch edits you've made to the drills in the session. 
 
 Keep as many sessions as you like. At the top of the session page you can name the open one, switch to another, or start, duplicate and delete sessions. **Add to session** adds to whichever is open, and starts "Session 1" if none is.
 
+### Running a session
+
+**Start session** on the session page opens run mode, made for a phone at the touchline. It shows one activity at a time:
+- the activity's name and part, with a big countdown for its minutes
+- its pitch, with How to run it
+- what's next
+- Pause, Next, Previous, +1 min and End session
+
+When time's up the phone buzzes and beeps once, and the clock counts over time until you tap Next. The screen stays awake while run mode is open.
+
+The timer works from clock time, so it stays right if the phone locks. A run in progress is saved (`localStorage`, key `elfc-run:v1`): reloading, or leaving and tapping **Resume session**, carries on where you were. Running a session never changes the plan, and +1 min only adds time to this run. **End session** shows how long each activity took against the plan.
+
 Sessions are saved in this browser, one `localStorage` key per session: `elfc-session:v2:<id>`. Each is a record with `id`, `name`, `createdAt`, `updatedAt`, the drills and the start time. `elfc-sessions:v2` holds the device's order and which session is open. A session saved before named sessions existed (`elfc-session:v1`) becomes "My session" the first time the page loads. Storage sits behind the `SessionRepository` interface in `src/lib/session-repository.ts`, so sessions can move to a database later without changing the components.
 
 A share link carries the plan and its name in its address, for example `/session?s=<slug>~15,<slug>~20&t=18:00&n=U10%20Tuesday`, so nothing is stored on a server.
