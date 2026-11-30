@@ -61,7 +61,7 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "icon", type: "image/webp", href: "/images/bantams.webp" },
+      { rel: "icon", type: "image/png", href: "/favicon-bantams.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -70,7 +70,7 @@ export const Route = createRootRoute({
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/images/bantams.webp" },
+      { rel: "apple-touch-icon", href: "/favicon-bantams.png" },
     ],
   }),
   component: RootDocument,
