@@ -19,15 +19,15 @@ export const THEME_COLOR: Record<ThemeId, string> = {
   robins: "#f5f5f5",
 };
 
-// Use the actual crests — SVG favicons are ignored or cached too aggressively by many browsers.
+// Square padded crests so the browser does not stretch them in the tab.
 export const THEME_FAVICON: Record<ThemeId, string> = {
-  bantams: "/images/bantams.webp",
-  robins: "/images/robins.png",
+  bantams: "/favicon-bantams.png",
+  robins: "/favicon-robins.png",
 };
 
 export const THEME_TOUCH: Record<ThemeId, string> = {
-  bantams: "/images/bantams.webp",
-  robins: "/images/robins.png",
+  bantams: "/favicon-bantams.png",
+  robins: "/favicon-robins.png",
 };
 
 export function isThemeId(value: string | null | undefined): value is ThemeId {
@@ -58,7 +58,7 @@ function setFavicon(theme: ThemeId) {
     icon.rel = "icon";
     document.head.appendChild(icon);
   }
-  icon.type = theme === "bantams" ? "image/webp" : "image/png";
+  icon.type = "image/png";
   icon.href = faviconHref(theme);
 
   const apple = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
@@ -69,7 +69,7 @@ function setFavicon(theme: ThemeId) {
  * Runs before paint so the page never flashes the wrong theme. A ?theme= value
  * wins and is remembered; otherwise the saved choice; otherwise Bantams.
  */
-export const THEME_BOOT = `(function(){var t='bantams',c=${JSON.stringify(THEME_COLOR)},f=${JSON.stringify(THEME_FAVICON)},a=${JSON.stringify(THEME_TOUCH)};try{var q=(new URLSearchParams(location.search).get('theme')||'').trim().toLowerCase();var s=localStorage.getItem('${THEME_KEY}');if(q==='bantams'||q==='robins')t=q;else if(s==='bantams'||s==='robins')t=s;else if(s==='light')t='robins';localStorage.setItem('${THEME_KEY}',t)}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c[t]);var i=document.querySelector('link[rel="icon"]');if(!i){i=document.createElement('link');i.rel='icon';document.head.appendChild(i)}i.type=t==='bantams'?'image/webp':'image/png';i.href=f[t]+'?t='+t;var p=document.querySelector('link[rel="apple-touch-icon"]');if(p)p.href=a[t]})();`;
+export const THEME_BOOT = `(function(){var t='bantams',c=${JSON.stringify(THEME_COLOR)},f=${JSON.stringify(THEME_FAVICON)},a=${JSON.stringify(THEME_TOUCH)};try{var q=(new URLSearchParams(location.search).get('theme')||'').trim().toLowerCase();var s=localStorage.getItem('${THEME_KEY}');if(q==='bantams'||q==='robins')t=q;else if(s==='bantams'||s==='robins')t=s;else if(s==='light')t='robins';localStorage.setItem('${THEME_KEY}',t)}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c[t]);var i=document.querySelector('link[rel="icon"]');if(!i){i=document.createElement('link');i.rel='icon';document.head.appendChild(i)}i.type='image/png';i.href=f[t]+'?t='+t;var p=document.querySelector('link[rel="apple-touch-icon"]');if(p)p.href=a[t]})();`;
 
 export function applyTheme(theme: ThemeId) {
   document.documentElement.dataset.theme = theme;
