@@ -1,5 +1,5 @@
-const CACHE = "elfc-training-v1";
-const PRECACHE = ["/", "/manifest.webmanifest", "/favicon-bantams.svg", "/favicon-robins.svg"];
+const CACHE = "elfc-training-v2";
+const PRECACHE = ["/", "/manifest.webmanifest", "/favicon-bantams.png", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
