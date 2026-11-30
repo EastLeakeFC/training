@@ -19,6 +19,16 @@ export const THEME_COLOR: Record<ThemeId, string> = {
   robins: "#f5f5f5",
 };
 
+export const THEME_FAVICON: Record<ThemeId, string> = {
+  bantams: "/favicon-bantams.svg",
+  robins: "/favicon-robins.svg",
+};
+
+export const THEME_TOUCH: Record<ThemeId, string> = {
+  bantams: "/images/bantams.webp",
+  robins: "/images/robins.png",
+};
+
 export function isThemeId(value: string | null | undefined): value is ThemeId {
   return value === "bantams" || value === "robins";
 }
@@ -36,15 +46,23 @@ export function themeFromParam(value: unknown): ThemeId | null {
   return isThemeId(theme) ? theme : null;
 }
 
+function setFavicon(theme: ThemeId) {
+  const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (icon) icon.href = THEME_FAVICON[theme];
+  const apple = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+  if (apple) apple.href = THEME_TOUCH[theme];
+}
+
 /**
  * Runs before paint so the page never flashes the wrong theme. A ?theme= value
  * wins and is remembered; otherwise the saved choice; otherwise Bantams.
  */
-export const THEME_BOOT = `(function(){var t='bantams',c=${JSON.stringify(THEME_COLOR)};try{var q=(new URLSearchParams(location.search).get('theme')||'').trim().toLowerCase();var s=localStorage.getItem('${THEME_KEY}');if(q==='bantams'||q==='robins')t=q;else if(s==='bantams'||s==='robins')t=s;else if(s==='light')t='robins';localStorage.setItem('${THEME_KEY}',t)}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c[t])})();`;
+export const THEME_BOOT = `(function(){var t='bantams',c=${JSON.stringify(THEME_COLOR)},f=${JSON.stringify(THEME_FAVICON)},a=${JSON.stringify(THEME_TOUCH)};try{var q=(new URLSearchParams(location.search).get('theme')||'').trim().toLowerCase();var s=localStorage.getItem('${THEME_KEY}');if(q==='bantams'||q==='robins')t=q;else if(s==='bantams'||s==='robins')t=s;else if(s==='light')t='robins';localStorage.setItem('${THEME_KEY}',t)}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c[t]);var i=document.querySelector('link[rel="icon"]');if(i)i.href=f[t];var p=document.querySelector('link[rel="apple-touch-icon"]');if(p)p.href=a[t]})();`;
 
 export function applyTheme(theme: ThemeId) {
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[theme]);
+  setFavicon(theme);
   try {
     window.localStorage.setItem(THEME_KEY, theme);
   } catch {

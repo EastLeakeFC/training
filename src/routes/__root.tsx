@@ -44,7 +44,9 @@ export const Route = createRootRoute({
       { name: "description", content: DESCRIPTION },
       { name: "theme-color", content: "#0d0d0d" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: APP_NAME },
+      { name: "mobile-web-app-capable", content: "yes" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: APP_NAME },
       { property: "og:title", content: APP_NAME },
@@ -59,7 +61,7 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon-bantams.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -68,14 +70,21 @@ export const Route = createRootRoute({
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/icons/icon-180.png" },
+      { rel: "apple-touch-icon", href: "/images/bantams.webp" },
     ],
   }),
   component: RootDocument,
 });
 
 function RootDocument() {
-  useEffect(() => installErrorLog(), []);
+  useEffect(() => {
+    installErrorLog();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        /* Registration is best-effort. */
+      });
+    }
+  }, []);
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
