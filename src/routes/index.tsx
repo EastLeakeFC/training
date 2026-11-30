@@ -59,7 +59,7 @@ function Home() {
       : [{ id: search.phase, label: phaseHeading(search.phase), rows }];
 
   return (
-    <div className="min-h-screen">
+    <div>
       <SiteHeader />
       <main id="content" className="mx-auto max-w-5xl px-4 pb-16 pt-6">
         <h1 className="max-w-xl font-display text-3xl font-extrabold leading-tight text-balance sm:text-4xl">

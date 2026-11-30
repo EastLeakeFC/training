@@ -82,7 +82,7 @@ function RootDocument() {
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
-      <body>
+      <body className="flex min-h-screen flex-col">
         <Outlet />
         <SiteFooter />
         <Scripts />

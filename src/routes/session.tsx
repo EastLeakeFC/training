@@ -47,13 +47,14 @@ function SessionPage() {
   const sharedEdits = useSharedEdits(search.p, sharedSlugs);
   const pitches = usePitchComparison(sharedEdits, sharedSlugs);
   const hasShared = shared.items.length > 0 && (!sameSession(shared, session) || pitches.differs);
+  const itemCount = session.items.length;
 
   function dropSharedParams() {
     void navigate({ search: {}, replace: true });
   }
 
   return (
-    <div className="min-h-screen">
+    <div>
       <SiteHeader />
       <main id="content" className="print-sheet mx-auto max-w-3xl px-4 pt-4 pb-16">
         <Link
@@ -66,9 +67,14 @@ function SessionPage() {
         </Link>
 
         <div className="print:hidden">
-          <h1 className="mt-4 font-display text-3xl font-extrabold text-balance sm:text-4xl">
-            {library.current?.name ?? "Your session"}
-          </h1>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h1 className="font-display text-3xl font-extrabold text-balance sm:text-4xl">
+              {library.current?.name ?? "Your session"}
+            </h1>
+            {library.current?.id && itemCount > 0 ? (
+              <StartSessionButton sessionId={library.current.id} count={itemCount} />
+            ) : null}
+          </div>
           <p className="mt-2 max-w-xl text-pretty text-muted">
             Put the drills in running order and set rough times. Keep as many sessions as you like
             on this device. Send one, or print it with a page per activity, when it’s ready.
@@ -76,6 +82,10 @@ function SessionPage() {
         </div>
 
         <SessionPicker library={library} />
+
+        {itemCount > 0 ? (
+          <ShareButtons session={session} name={library.current?.name} />
+        ) : null}
 
         {hasShared ? (
           <SharedBanner
@@ -92,7 +102,7 @@ function SessionPage() {
           />
         ) : null}
 
-        {session.items.length === 0 ? (
+        {itemCount === 0 ? (
           hasShared ? null : (
             <EmptySession />
           )
@@ -134,14 +144,6 @@ function Builder({ session, name, id }: { session: Session; name?: string; id?: 
           </Link>
         </p>
       ) : null}
-
-      {id ? (
-        <div className="mt-6">
-          <StartSessionButton sessionId={id} count={rows.length} />
-        </div>
-      ) : null}
-
-      <ShareButtons session={session} name={name} />
     </>
   );
 }
