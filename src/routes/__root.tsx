@@ -13,7 +13,7 @@ import { installErrorLog } from "@/lib/error-log";
 import appCss from "../styles.css?url";
 import { THEME_BOOT, themeFromParam, type ThemeId } from "@/lib/theme";
 
-const APP_NAME = "East Leake Training";
+const APP_NAME = "East Leake FC Training";
 const DESCRIPTION =
   "Pick the coaching elements you want to work on and shortlist East Leake FC drills that match.";
 
@@ -70,7 +70,7 @@ export const Route = createRootRoute({
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/favicon-bantams.png" },
+      { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
     ],
   }),
   component: RootDocument,
