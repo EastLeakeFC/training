@@ -10,7 +10,7 @@ export function StartSessionButton({ sessionId, count }: { sessionId: string; co
     <Link
       to="/session/run"
       onClick={() => primeAudio()}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink print:hidden"
+      className="inline-flex w-fit min-h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink print:hidden"
     >
       <Play className="size-4" aria-hidden="true" />
       {resuming ? "Resume session" : "Start session"}

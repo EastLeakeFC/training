@@ -68,7 +68,7 @@ export function ShareButtons({ session, name }: { session: Session; name?: strin
 
   const subject = `${name || "Training session"} (${formatDuration(totalMinutes(session))})`;
   const button =
-    "inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-bg px-4 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-accent";
+    "inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-bg px-3.5 text-sm font-semibold text-ink motion-safe:transition-colors hover:border-accent";
 
   async function copy() {
     try {
@@ -80,13 +80,13 @@ export function ShareButtons({ session, name }: { session: Session; name?: strin
   }
 
   return (
-    <section aria-label="Send the session" className="mt-6 print:hidden">
-      <div className="flex flex-wrap gap-2">
+    <section aria-label="Send the session" className="mt-4 print:hidden">
+      <div className="flex flex-wrap items-center gap-2">
         {canShare ? (
           <button
             type="button"
             onClick={() => void navigator.share({ title: subject, text }).catch(() => {})}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-accent px-3.5 text-sm font-semibold text-accent-ink"
           >
             <Share2 className="size-4" aria-hidden="true" />
             Share…

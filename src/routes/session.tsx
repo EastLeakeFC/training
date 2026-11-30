@@ -56,7 +56,7 @@ function SessionPage() {
   return (
     <div>
       <SiteHeader />
-      <main id="content" className="print-sheet mx-auto max-w-3xl px-4 pt-4 pb-16">
+      <main id="content" className="print-sheet mx-auto max-w-5xl px-4 pt-4 pb-16">
         <Link
           to="/"
           search={(prev) => ({ ...defaultSearch, ...prev })}
@@ -67,7 +67,7 @@ function SessionPage() {
         </Link>
 
         <div className="print:hidden">
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <h1 className="font-display text-3xl font-extrabold text-balance sm:text-4xl">
               {library.current?.name ?? "Your session"}
             </h1>
@@ -75,7 +75,7 @@ function SessionPage() {
               <StartSessionButton sessionId={library.current.id} count={itemCount} />
             ) : null}
           </div>
-          <p className="mt-2 max-w-xl text-pretty text-muted">
+          <p className="mt-2 max-w-2xl text-pretty text-muted">
             Put the drills in running order and set rough times. Keep as many sessions as you like
             on this device. Send one, or print it with a page per activity, when it’s ready.
           </p>
