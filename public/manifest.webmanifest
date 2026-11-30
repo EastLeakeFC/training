@@ -1,5 +1,5 @@
 {
-  "name": "East Leake Training",
+  "name": "East Leake FC Training",
   "short_name": "ELFC Training",
   "description": "Shortlist East Leake FC drills by coaching element and build a session.",
   "start_url": "/",
@@ -8,8 +8,9 @@
   "background_color": "#0d0d0d",
   "theme_color": "#0d0d0d",
   "icons": [
-    { "src": "/icons/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
-    { "src": "/images/bantams.webp", "sizes": "any", "type": "image/webp", "purpose": "any" },
-    { "src": "/favicon-bantams.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon-bantams.png", "sizes": "any", "type": "image/png", "purpose": "any" }
   ]
 }
