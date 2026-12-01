@@ -95,6 +95,12 @@ function RootDocument() {
         <Outlet />
         <SiteFooter />
         <Scripts />
+        {/* Cloudflare Web Analytics */}
+        <script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "c22ec78e9ed54671b2d776bf525faa2e"}'
+        />
       </body>
     </html>
   );
